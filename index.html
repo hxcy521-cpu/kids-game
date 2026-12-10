@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="星际机甲格斗王" />
-  <title>星际机甲格斗王 | STAR MECHA CLASH</title>
+  <title>星际机甲格斗王 V3.5 | STAR MECHA CLASH</title>
   <style>
     * {
       box-sizing: border-box;
@@ -105,10 +105,11 @@
     .sel-main {
       flex: 1;
       display: grid;
-      grid-template-columns: 25% 1fr 25%;
-      gap: 14px;
+      grid-template-columns: minmax(195px, 24%) minmax(0, 1fr) minmax(195px, 24%);
+      gap: 10px;
       align-items: stretch;
       min-height: 0;
+      width: 100%;
       padding: 6px 0;
     }
 
@@ -141,18 +142,22 @@
     .p2-color { color: #f472b6; }
 
     .mecha-art-box {
-      flex: 1;
+      flex: 1 1 auto;
       width: 100%;
+      height: 180px;
+      min-height: 110px;
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 70px;
       position: relative;
+      overflow: hidden;
     }
 
     .mecha-art-box svg, .mecha-art-box img {
-      max-width: 88%;
-      max-height: 88%;
+      width: 85%;
+      height: 85%;
+      max-width: 190px;
+      max-height: 190px;
       object-fit: contain;
       filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.6));
     }
@@ -229,6 +234,7 @@
       gap: 7px;
       min-height: 0;
       min-width: 0;
+      overflow-y: auto;
     }
 
     .roster-card {
@@ -564,12 +570,16 @@
     .fighter-visual {
       width: 100%;
       height: 100%;
+      min-width: 130px;
+      min-height: 140px;
       display: flex;
       align-items: flex-end;
       justify-content: center;
     }
 
     .fighter-visual svg, .fighter-visual img {
+      width: 100%;
+      height: 100%;
       max-width: 100%;
       max-height: 100%;
       object-fit: contain;
@@ -1304,7 +1314,7 @@
         : `<polygon points="100,14 91,36 109,36" fill="${m.visor}" stroke="#090d16" stroke-width="3.5"/>`;
 
       return `
-        <svg viewBox="0 0 200 210" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 200 210" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="display:block;width:100%;height:100%;max-width:100%;max-height:100%;" xmlns="http://www.w3.org/2000/svg">
           ${wing}
           <rect x="66" y="144" width="24" height="36" rx="8" fill="${m.c2}" stroke="#090d16" stroke-width="4"/>
           <rect x="110" y="144" width="24" height="36" rx="8" fill="${m.c2}" stroke="#090d16" stroke-width="4"/>
