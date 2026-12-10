@@ -29,7 +29,7 @@
 
     .hidden { display: none !important; }
 
-    /* ================= 1. 选人界面 (Select Screen) ================= */
+    /* ================= 1. 选人界面 (默认桌面/iPad横屏三栏) ================= */
     #select-screen {
       position: fixed;
       inset: 0;
@@ -37,33 +37,36 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: max(12px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+      padding: max(10px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
       background: radial-gradient(circle at 50% 25%, #162347 0%, #090e21 65%, #050814 100%);
+      overflow-y: auto;
+      overflow-x: hidden;
     }
 
     .sel-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      height: 48px;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 44px;
+      flex-shrink: 0;
     }
 
     .sel-title {
-      font-size: clamp(20px, 2.4vw, 30px);
+      font-size: clamp(17px, 2.2vw, 28px);
       font-weight: 900;
-      letter-spacing: 2px;
+      letter-spacing: 1.5px;
       background: linear-gradient(90deg, #38bdf8, #fde047, #f472b6);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      text-shadow: 0 2px 12px rgba(56, 189, 248, 0.25);
     }
 
     .mode-switch {
       display: flex;
-      gap: 8px;
-      background: rgba(15, 23, 42, 0.8);
-      padding: 4px;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.85);
+      padding: 3px;
       border-radius: 999px;
       border: 1px solid rgba(148, 163, 184, 0.25);
     }
@@ -72,11 +75,12 @@
       border: none;
       background: transparent;
       color: #94a3b8;
-      padding: 6px 14px;
+      padding: 5px 12px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .mode-btn.active {
@@ -87,37 +91,37 @@
     .star-badge {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-size: 14px;
+      gap: 8px;
+      font-size: 13px;
       font-weight: 800;
       color: #fde047;
       background: rgba(15, 23, 42, 0.85);
-      padding: 6px 14px;
+      padding: 5px 12px;
       border-radius: 999px;
       border: 1px solid rgba(250, 204, 21, 0.35);
+      white-space: nowrap;
     }
 
-    /* 主体三栏：1P预览 + 20机甲网格 + 2P预览 */
     .sel-main {
       flex: 1;
       display: grid;
-      grid-template-columns: 24% 1fr 24%;
-      gap: 16px;
-      align-items: center;
+      grid-template-columns: 25% 1fr 25%;
+      gap: 14px;
+      align-items: stretch;
       min-height: 0;
-      padding: 8px 0;
+      padding: 6px 0;
     }
 
     .preview-panel {
-      height: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 12px;
-      border-radius: 18px;
-      background: rgba(15, 23, 42, 0.65);
+      padding: 10px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.72);
       border: 2px solid rgba(56, 189, 248, 0.4);
+      min-width: 0;
     }
 
     .preview-panel.p2 {
@@ -130,7 +134,7 @@
       justify-content: space-between;
       align-items: center;
       font-weight: 900;
-      font-size: 16px;
+      font-size: 14px;
     }
 
     .p1-color { color: #38bdf8; }
@@ -142,15 +146,15 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 0;
+      min-height: 70px;
       position: relative;
     }
 
     .mecha-art-box svg, .mecha-art-box img {
-      max-width: 90%;
-      max-height: 90%;
+      max-width: 88%;
+      max-height: 88%;
       object-fit: contain;
-      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.6));
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.6));
     }
 
     .preview-panel.p2 .mecha-art-box svg,
@@ -159,36 +163,37 @@
     }
 
     .mecha-name-display {
-      font-size: clamp(16px, 1.6vw, 22px);
+      font-size: clamp(15px, 1.5vw, 20px);
       font-weight: 900;
-      letter-spacing: 1px;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .cfg-group {
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
     .cfg-row {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
       gap: 4px;
-      justify-content: center;
     }
 
     .pill-btn {
-      flex: 1;
-      padding: 5px 4px;
-      font-size: 12px;
-      font-weight: 700;
-      border-radius: 8px;
+      padding: 5px 2px;
+      font-size: 11px;
+      font-weight: 800;
+      border-radius: 7px;
       border: 1px solid rgba(148, 163, 184, 0.3);
-      background: rgba(30, 41, 59, 0.8);
+      background: rgba(30, 41, 59, 0.85);
       color: #cbd5e1;
       cursor: pointer;
       text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .pill-btn.active {
@@ -203,25 +208,27 @@
     }
 
     .upload-label {
-      display: inline-block;
+      display: block;
       width: 100%;
       text-align: center;
-      padding: 5px 8px;
-      font-size: 12px;
+      padding: 4px 6px;
+      font-size: 11px;
       color: #94a3b8;
       border: 1px dashed rgba(148, 163, 184, 0.4);
-      border-radius: 8px;
+      border-radius: 7px;
       cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    /* 中央 4x5 机甲网格 */
     .roster-grid {
-      height: 100%;
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       grid-template-rows: repeat(4, 1fr);
-      gap: 8px;
+      gap: 7px;
       min-height: 0;
+      min-width: 0;
     }
 
     .roster-card {
@@ -230,22 +237,23 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      border-radius: 12px;
-      background: rgba(15, 23, 42, 0.85);
+      border-radius: 11px;
+      background: rgba(15, 23, 42, 0.88);
       border: 2px solid rgba(71, 85, 105, 0.5);
       cursor: pointer;
       padding: 4px;
+      min-height: 62px;
       overflow: hidden;
     }
 
     .roster-card svg, .roster-card img {
-      width: 68%;
-      height: 68%;
+      width: 64%;
+      height: 64%;
       object-fit: contain;
     }
 
     .roster-card span {
-      font-size: clamp(10px, 1vw, 12px);
+      font-size: clamp(10px, 0.95vw, 12px);
       font-weight: 800;
       color: #e2e8f0;
       margin-top: 2px;
@@ -254,68 +262,67 @@
 
     .roster-card.sel-1p {
       border-color: #38bdf8;
-      box-shadow: inset 0 0 14px rgba(56, 189, 248, 0.45);
+      box-shadow: inset 0 0 12px rgba(56, 189, 248, 0.45);
     }
 
     .roster-card.sel-2p {
       border-color: #f472b6;
-      box-shadow: inset 0 0 14px rgba(244, 114, 182, 0.45);
+      box-shadow: inset 0 0 12px rgba(244, 114, 182, 0.45);
     }
 
     .roster-card.sel-both {
       border-color: #fde047;
-      box-shadow: inset 0 0 16px rgba(250, 204, 21, 0.5);
+      box-shadow: inset 0 0 14px rgba(250, 204, 21, 0.5);
     }
 
     .cursor-badge {
       position: absolute;
-      top: 3px;
-      font-size: 10px;
+      top: 2px;
+      font-size: 9px;
       font-weight: 900;
-      padding: 1px 5px;
+      padding: 1px 4px;
       border-radius: 4px;
     }
-    .badge-1p { left: 3px; background: #0284c7; color: #fff; }
-    .badge-2p { right: 3px; background: #db2777; color: #fff; }
+    .badge-1p { left: 2px; background: #0284c7; color: #fff; }
+    .badge-2p { right: 2px; background: #db2777; color: #fff; }
 
-    /* 底部开战栏 */
     .sel-footer {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 16px;
-      height: 54px;
+      gap: 12px;
+      min-height: 48px;
+      flex-shrink: 0;
+      padding-top: 4px;
     }
 
     .target-btn {
-      padding: 10px 18px;
-      border-radius: 12px;
+      padding: 9px 14px;
+      border-radius: 11px;
       border: 1px solid rgba(148, 163, 184, 0.35);
-      background: rgba(15, 23, 42, 0.85);
+      background: rgba(15, 23, 42, 0.9);
       color: #cbd5e1;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 800;
       cursor: pointer;
     }
 
     .start-btn {
-      padding: 12px 44px;
-      border-radius: 14px;
+      padding: 10px 34px;
+      border-radius: 12px;
       border: none;
       background: linear-gradient(90deg, #0284c7, #2563eb, #db2777);
       color: #fff;
-      font-size: 20px;
+      font-size: clamp(16px, 1.8vw, 20px);
       font-weight: 900;
-      letter-spacing: 3px;
+      letter-spacing: 2px;
       cursor: pointer;
-      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.45);
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.45);
     }
 
-    .start-btn:active {
-      transform: scale(0.97);
-    }
+    .start-btn:active { transform: scale(0.97); }
 
-    /* ================= 2. 战斗界面 (Battle Screen: 12% / 44% / 44%) ================= */
+    /* ================= 2. 战斗界面 (桌面 & iPad 横屏默认 12% / 44% / 44%) ================= */
     #battle-screen {
       position: fixed;
       inset: 0;
@@ -324,39 +331,43 @@
       width: 100%;
       height: 100dvh;
       background: #060a17;
+      overflow: hidden;
     }
 
-    /* 顶部 12% HUD */
     .hud-top {
       height: 12%;
-      min-height: 66px;
+      min-height: 60px;
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      gap: 16px;
-      padding: max(6px, env(safe-area-inset-top)) 20px 4px;
+      gap: 12px;
+      padding: max(4px, env(safe-area-inset-top)) 16px 4px;
       background: #090e20;
       border-bottom: 1px solid rgba(148, 163, 184, 0.18);
       z-index: 5;
+      flex-shrink: 0;
     }
 
     .hud-side {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
+      min-width: 0;
     }
 
     .hud-info {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: clamp(13px, 1.3vw, 17px);
+      font-size: clamp(12px, 1.3vw, 16px);
       font-weight: 900;
+      white-space: nowrap;
+      gap: 6px;
     }
 
     .hp-track {
       width: 100%;
-      height: 16px;
+      height: 14px;
       background: #1e293b;
       border-radius: 999px;
       overflow: hidden;
@@ -374,17 +385,15 @@
 
     .sp-row {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       align-items: center;
     }
 
-    .hud-side.right .sp-row {
-      justify-content: flex-end;
-    }
+    .hud-side.right .sp-row { justify-content: flex-end; }
 
     .sp-pip {
-      height: 10px;
-      width: 44px;
+      height: 8px;
+      width: clamp(22px, 3vw, 42px);
       border-radius: 4px;
       background: #1e293b;
       border: 1px solid rgba(250, 204, 21, 0.35);
@@ -399,32 +408,32 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
     }
 
     .vs-badge {
-      font-size: clamp(20px, 2.2vw, 28px);
+      font-size: clamp(18px, 2vw, 26px);
       font-weight: 900;
       color: #fde047;
-      letter-spacing: 2px;
       line-height: 1;
     }
 
     .hud-ctrl-row {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       align-items: center;
     }
 
     .back-mini-btn {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
-      padding: 3px 10px;
+      padding: 3px 8px;
       border-radius: 999px;
       border: 1px solid rgba(148, 163, 184, 0.35);
-      background: rgba(15, 23, 42, 0.8);
+      background: rgba(15, 23, 42, 0.85);
       color: #cbd5e1;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .back-mini-btn.voice-on {
@@ -432,7 +441,7 @@
       color: #38bdf8;
     }
 
-    /* 中部 44% 100%静止稳固的深空星际擂台 */
+    /* 中部 100%静止稳固的深空星际擂台 */
     .arena-stage {
       position: relative;
       height: 44%;
@@ -443,6 +452,7 @@
         radial-gradient(circle at 78% 28%, rgba(244, 114, 182, 0.14) 0%, transparent 32%),
         linear-gradient(180deg, #070c1d 0%, #0e1836 68%, #152247 100%);
       border-bottom: 2px solid rgba(56, 189, 248, 0.25);
+      flex-shrink: 0;
     }
 
     .arena-planet {
@@ -450,8 +460,8 @@
       top: 8%;
       left: 50%;
       transform: translateX(-50%);
-      width: 120px;
-      height: 120px;
+      width: 110px;
+      height: 110px;
       border-radius: 50%;
       background: radial-gradient(circle at 35% 35%, #38bdf8 0%, #1d4ed8 55%, #0f172a 100%);
       opacity: 0.22;
@@ -480,8 +490,8 @@
     .fighter-slot {
       position: absolute;
       bottom: 12%;
-      width: clamp(140px, 19vw, 230px);
-      height: clamp(140px, 31vh, 235px);
+      width: clamp(110px, 18vw, 220px);
+      height: clamp(110px, 29vh, 225px);
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -489,8 +499,8 @@
       z-index: 3;
     }
 
-    #fighter-1p { left: 16%; }
-    #fighter-2p { right: 16%; }
+    #fighter-1p { left: 15%; }
+    #fighter-2p { right: 15%; }
 
     .fighter-slot.idle-breathe {
       animation: gentleBreathe 2.8s ease-in-out infinite;
@@ -513,11 +523,11 @@
 
     .fighter-slot.hit-flash {
       filter: brightness(2.4) saturate(0.2);
-      transform: translateX(-18px) rotate(-5deg) !important;
+      transform: translateX(-16px) rotate(-5deg) !important;
     }
 
     #fighter-2p.hit-flash {
-      transform: translateX(18px) rotate(5deg) !important;
+      transform: translateX(16px) rotate(5deg) !important;
     }
 
     .fighter-slot.overheat-dim {
@@ -536,7 +546,7 @@
       max-width: 100%;
       max-height: 100%;
       object-fit: contain;
-      filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.65));
+      filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.65));
     }
 
     #fighter-2p .fighter-visual svg,
@@ -549,8 +559,8 @@
       top: 28%;
       left: 50%;
       transform: translate(-50%, -50%) scale(0.6);
-      width: 210px;
-      height: 210px;
+      width: 190px;
+      height: 190px;
       pointer-events: none;
       opacity: 0;
       z-index: 7;
@@ -568,8 +578,8 @@
 
     .dmg-popup {
       position: absolute;
-      top: 22%;
-      font-size: clamp(26px, 3.2vw, 40px);
+      top: 20%;
+      font-size: clamp(22px, 3vw, 38px);
       font-weight: 900;
       color: #fde047;
       text-shadow: 0 3px 0 #991b1b, 0 0 14px rgba(250, 204, 21, 0.8);
@@ -591,18 +601,19 @@
     #super-banner {
       position: absolute;
       inset: 0;
-      background: rgba(6, 10, 23, 0.86);
+      background: rgba(6, 10, 23, 0.88);
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 28px;
+      gap: 20px;
+      padding: 12px;
       z-index: 15;
       pointer-events: none;
     }
 
     #super-banner .super-art {
-      width: 195px;
-      height: 195px;
+      width: clamp(110px, 18vw, 185px);
+      height: clamp(110px, 18vw, 185px);
     }
 
     #super-banner .super-art svg,
@@ -615,32 +626,33 @@
     .super-text-box {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
     }
 
     .super-kicker {
-      font-size: 18px;
+      font-size: clamp(13px, 1.5vw, 18px);
       font-weight: 900;
       color: #38bdf8;
-      letter-spacing: 3px;
-    }
-
-    .super-title {
-      font-size: clamp(32px, 4.5vw, 54px);
-      font-weight: 900;
-      color: #fde047;
-      text-shadow: 0 4px 0 #b45309;
       letter-spacing: 2px;
     }
 
-    /* ================= 底部 44% 超大题干 + 巨无霸无底色直接点选双人答题区 ================= */
+    .super-title {
+      font-size: clamp(24px, 4vw, 50px);
+      font-weight: 900;
+      color: #fde047;
+      text-shadow: 0 4px 0 #b45309;
+    }
+
+    /* ================= 底部 44% 超大题干 + 巨无霸无底色直接点选答题区 ================= */
     .quiz-deck {
+      flex: 1;
       height: 44%;
       width: 100%;
       display: grid;
       grid-template-columns: 1fr 2px 1fr;
       background: #070b19;
       padding-bottom: env(safe-area-inset-bottom);
+      min-height: 0;
     }
 
     .deck-divider {
@@ -653,7 +665,9 @@
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      padding: 8px 16px 12px;
+      padding: 6px 12px 10px;
+      min-width: 0;
+      min-height: 0;
     }
 
     .quiz-meta {
@@ -661,52 +675,49 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 800;
       color: #94a3b8;
+      flex-shrink: 0;
     }
 
-    /* 超大号题干（点击可重听语音解说） */
     .question-prompt-wrap {
       flex: 1;
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 10px;
       cursor: pointer;
-      padding: 2px 6px;
+      padding: 2px 4px;
+      min-height: 0;
     }
 
     .question-prompt {
       text-align: center;
-      font-size: clamp(36px, 4.8vw, 64px);
+      font-size: clamp(28px, 4.4vw, 60px);
       font-weight: 900;
       color: #ffffff;
-      letter-spacing: 1.5px;
+      letter-spacing: 1px;
       line-height: 1.15;
       text-shadow: 0 4px 16px rgba(0, 0, 0, 0.65);
+      word-break: keep-all;
     }
 
     .speak-icon {
-      font-size: clamp(22px, 2.6vw, 32px);
-      opacity: 0.75;
+      font-size: clamp(20px, 2.4vw, 30px);
+      opacity: 0.78;
       flex-shrink: 0;
     }
 
-    .question-prompt-wrap:active .speak-icon {
-      transform: scale(1.2);
-      opacity: 1;
-    }
-
-    /* 巨无霸答案区：彻底无方块底色，超大字号直接点选 */
     .answers-row {
       width: 100%;
       height: 50%;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 6px;
       align-items: center;
+      min-height: 0;
     }
 
     .clean-answer-btn {
@@ -723,19 +734,19 @@
       justify-content: center;
       cursor: pointer;
       color: #f8fafc;
-      font-size: clamp(50px, 6.4vw, 86px);
+      font-size: clamp(42px, 5.8vw, 82px);
       font-weight: 900;
       line-height: 1.05;
       transition: transform 0.08s ease, color 0.12s ease, text-shadow 0.12s ease;
+      padding: 0 2px;
     }
 
-    /* 中文/英文单词选项自动微调字号避免换行溢出 */
     .clean-answer-btn.text-opt {
-      font-size: clamp(32px, 4.2vw, 56px);
+      font-size: clamp(24px, 3.6vw, 50px);
     }
 
     .clean-answer-btn .key-tip {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       color: rgba(148, 163, 184, 0.45);
       margin-top: 2px;
@@ -745,11 +756,10 @@
       transform: scale(0.92);
     }
 
-    /* 点选时的强对比放大高亮反馈（依然无方块底色） */
     .clean-answer-btn.correct-flash {
       color: #4ade80 !important;
       text-shadow: 0 0 28px rgba(74, 222, 128, 0.95), 0 0 8px #ffffff;
-      transform: scale(1.22);
+      transform: scale(1.2);
     }
 
     .clean-answer-btn.wrong-flash {
@@ -758,20 +768,21 @@
       transform: scale(0.95);
     }
 
-    /* 1.2秒过热锁定提示 */
     .overheat-overlay {
       position: absolute;
       inset: 0;
-      background: rgba(7, 11, 25, 0.85);
+      background: rgba(7, 11, 25, 0.88);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 4px;
       z-index: 10;
       color: #fca5a5;
-      font-size: 22px;
+      font-size: 18px;
       font-weight: 900;
+      text-align: center;
+      padding: 8px;
     }
 
     /* ================= 3. 结算与错题维修站弹窗 ================= */
@@ -783,24 +794,24 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 16px;
     }
 
     .result-card {
-      width: min(700px, 95vw);
+      width: min(680px, 95vw);
       background: #0f172a;
       border: 2px solid rgba(56, 189, 248, 0.45);
-      border-radius: 22px;
-      padding: 24px;
+      border-radius: 20px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
       text-align: center;
     }
 
     .winner-banner {
-      font-size: clamp(26px, 3vw, 38px);
+      font-size: clamp(24px, 3vw, 36px);
       font-weight: 900;
       color: #fde047;
     }
@@ -809,46 +820,201 @@
       width: 100%;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      gap: 12px;
     }
 
     .stat-box {
       background: rgba(30, 41, 59, 0.7);
-      border-radius: 14px;
-      padding: 12px;
-      font-size: 15px;
-      line-height: 1.7;
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 14px;
+      line-height: 1.65;
     }
 
     .repair-box {
       width: 100%;
       background: rgba(30, 41, 59, 0.85);
       border: 1px solid rgba(250, 204, 21, 0.4);
-      border-radius: 14px;
-      padding: 16px;
+      border-radius: 12px;
+      padding: 14px;
     }
 
     .repair-opts {
       display: flex;
       justify-content: center;
-      gap: 32px;
-      margin-top: 12px;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-top: 10px;
     }
 
     .repair-opt-btn {
       background: transparent;
       border: none;
       color: #38bdf8;
-      font-size: 42px;
+      font-size: clamp(28px, 4vw, 40px);
       font-weight: 900;
       cursor: pointer;
-      padding: 6px 18px;
+      padding: 4px 12px;
     }
 
     .modal-actions {
       display: flex;
-      gap: 14px;
-      margin-top: 4px;
+      gap: 12px;
+    }
+
+    /* ================= 4. 手机竖屏响应式适配 (width <= 767px 且竖屏) ================= */
+    @media (max-width: 767px) and (orientation: portrait) {
+      .sel-header {
+        justify-content: center;
+      }
+      .sel-title {
+        width: 100%;
+        text-align: center;
+        font-size: 18px;
+      }
+      /* 选人界面改为上下流式：顶部双人紧凑预览 + 下方4列机甲网格 */
+      .sel-main {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        overflow-y: auto;
+      }
+      .preview-panel {
+        flex-direction: row;
+        flex-wrap: wrap;
+        padding: 8px 10px;
+        gap: 8px;
+      }
+      .player-tag {
+        width: 100%;
+        font-size: 13px;
+      }
+      .mecha-art-box {
+        width: 76px;
+        height: 76px;
+        flex: none;
+      }
+      .mecha-name-display {
+        display: none;
+      }
+      .cfg-group {
+        flex: 1;
+        min-width: 180px;
+      }
+      .roster-grid {
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: auto;
+        flex: none;
+      }
+      .roster-card {
+        height: 76px;
+      }
+
+      /* 战斗界面在手机竖屏下重排，彻底防止左右挤压重叠 */
+      .hud-top {
+        height: auto;
+        min-height: 58px;
+        padding: max(6px, env(safe-area-inset-top)) 10px 6px;
+        gap: 8px;
+      }
+      .sp-pip { width: 16px; }
+      .arena-stage {
+        height: 30%;
+      }
+      .fighter-slot {
+        width: 108px;
+        height: 118px;
+        bottom: 10%;
+      }
+      #fighter-1p { left: 8%; }
+      #fighter-2p { right: 8%; }
+      #fighter-1p.attack-dash { transform: translateX(30vw) scale(1.06) !important; }
+      #fighter-2p.attack-dash { transform: translateX(-30vw) scale(1.06) !important; }
+
+      /* 手机竖屏单人模式：底部全宽单人超大答题台 */
+      .quiz-deck.single-pve {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+      .quiz-deck.single-pve .deck-divider,
+      .quiz-deck.single-pve #zone-2p {
+        display: none;
+      }
+      .quiz-deck.single-pve .question-prompt {
+        font-size: 38px;
+      }
+      .quiz-deck.single-pve .clean-answer-btn {
+        font-size: 54px;
+      }
+      .quiz-deck.single-pve .clean-answer-btn.text-opt {
+        font-size: 30px;
+      }
+
+      /* 手机竖屏双人对战：底部改为上下双层全宽答题台，绝不横向挤压 */
+      .quiz-deck.dual-pvp {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 2px 1fr;
+        height: auto;
+      }
+      .quiz-deck.dual-pvp .deck-divider {
+        background: linear-gradient(90deg, rgba(56, 189, 248, 0.45), rgba(244, 114, 182, 0.45));
+      }
+      .quiz-deck.dual-pvp .player-quiz-zone {
+        padding: 4px 10px 6px;
+      }
+      .quiz-deck.dual-pvp .question-prompt {
+        font-size: 26px;
+      }
+      .quiz-deck.dual-pvp .clean-answer-btn {
+        font-size: 36px;
+      }
+      .quiz-deck.dual-pvp .clean-answer-btn.text-opt {
+        font-size: 22px;
+      }
+      .key-tip { display: none; }
+    }
+
+    /* ================= 5. 手机横屏矮屏适配 (height <= 460px 且横屏) ================= */
+    @media (max-height: 460px) and (orientation: landscape) {
+      #select-screen {
+        padding: 6px 12px;
+      }
+      .sel-header {
+        min-height: 32px;
+      }
+      .sel-title { font-size: 16px; }
+      .sel-main {
+        grid-template-columns: 28% 1fr 28%;
+        gap: 8px;
+        padding: 4px 0;
+      }
+      .mecha-art-box { min-height: 44px; }
+      .mecha-name-display { display: none; }
+      .roster-grid {
+        grid-template-columns: repeat(5, 1fr);
+        overflow-y: auto;
+      }
+      .roster-card { min-height: 46px; }
+      .sel-footer { min-height: 36px; }
+      .start-btn { padding: 6px 24px; font-size: 15px; }
+
+      .hud-top {
+        height: 15%;
+        min-height: 46px;
+        padding: 2px 12px;
+      }
+      .hp-track { height: 10px; }
+      .arena-stage { height: 39%; }
+      .fighter-slot {
+        width: 96px;
+        height: 105px;
+      }
+      .quiz-deck { height: 46%; }
+      .player-quiz-zone { padding: 3px 10px 4px; }
+      .question-prompt { font-size: 24px; }
+      .clean-answer-btn { font-size: 34px; }
+      .clean-answer-btn.text-opt { font-size: 20px; }
+      .key-tip { display: none; }
     }
   </style>
 </head>
@@ -873,24 +1039,25 @@
       <div class="preview-panel p1">
         <div class="player-tag">
           <span class="p1-color">1P 蓝方</span>
-          <span style="font-size:12px;color:#94a3b8;">键盘 A / S / D</span>
+          <span style="font-size:11px;color:#94a3b8;">A / S / D</span>
         </div>
         <div class="mecha-art-box" id="p1-preview-art"></div>
         <div class="mecha-name-display p1-color" id="p1-preview-name">音速小飞</div>
         <div class="cfg-group">
           <div class="cfg-row" id="p1-diff-row">
-            <button class="pill-btn active" onclick="setPlayerDiff(1,'L1')">L1 (3-4岁)</button>
-            <button class="pill-btn" onclick="setPlayerDiff(1,'L2')">L2 (5-6岁)</button>
-            <button class="pill-btn" onclick="setPlayerDiff(1,'L3')">L3 (7-8岁)</button>
+            <button class="pill-btn active" onclick="setPlayerDiff(1,'L1')">L1(3-4岁)</button>
+            <button class="pill-btn" onclick="setPlayerDiff(1,'L2')">L2(5-6岁)</button>
+            <button class="pill-btn" onclick="setPlayerDiff(1,'L3')">L3(7-8岁)</button>
+            <button class="pill-btn" onclick="setPlayerDiff(1,'L4')">L4(8-15岁)</button>
           </div>
           <div class="cfg-row" id="p1-subj-row">
             <button class="pill-btn active" onclick="setPlayerSubj(1,'all')">全科</button>
-            <button class="pill-btn" onclick="setPlayerSubj(1,'math')">算术</button>
+            <button class="pill-btn" onclick="setPlayerSubj(1,'math')">数学</button>
             <button class="pill-btn" onclick="setPlayerSubj(1,'logic')">逻辑</button>
             <button class="pill-btn" onclick="setPlayerSubj(1,'eng')">英语</button>
           </div>
           <label class="upload-label">
-            🖼️ 导入 1P 自定义立绘 (PNG/JPG)
+            🖼️ 导入 1P 立绘 (PNG/JPG)
             <input type="file" accept="image/*" class="hidden" onchange="handleCustomArt(1, event)" />
           </label>
         </div>
@@ -903,24 +1070,25 @@
       <div class="preview-panel p2">
         <div class="player-tag">
           <span class="p2-color" id="p2-role-label">2P 红方</span>
-          <span style="font-size:12px;color:#94a3b8;">键盘 J / K / L</span>
+          <span style="font-size:11px;color:#94a3b8;">J / K / L</span>
         </div>
         <div class="mecha-art-box" id="p2-preview-art"></div>
         <div class="mecha-name-display p2-color" id="p2-preview-name">星梦·莉莉</div>
         <div class="cfg-group">
           <div class="cfg-row" id="p2-diff-row">
-            <button class="pill-btn active" onclick="setPlayerDiff(2,'L1')">L1 (3-4岁)</button>
-            <button class="pill-btn" onclick="setPlayerDiff(2,'L2')">L2 (5-6岁)</button>
-            <button class="pill-btn" onclick="setPlayerDiff(2,'L3')">L3 (7-8岁)</button>
+            <button class="pill-btn active" onclick="setPlayerDiff(2,'L1')">L1(3-4岁)</button>
+            <button class="pill-btn" onclick="setPlayerDiff(2,'L2')">L2(5-6岁)</button>
+            <button class="pill-btn" onclick="setPlayerDiff(2,'L3')">L3(7-8岁)</button>
+            <button class="pill-btn" onclick="setPlayerDiff(2,'L4')">L4(8-15岁)</button>
           </div>
           <div class="cfg-row" id="p2-subj-row">
             <button class="pill-btn active" onclick="setPlayerSubj(2,'all')">全科</button>
-            <button class="pill-btn" onclick="setPlayerSubj(2,'math')">算术</button>
+            <button class="pill-btn" onclick="setPlayerSubj(2,'math')">数学</button>
             <button class="pill-btn" onclick="setPlayerSubj(2,'logic')">逻辑</button>
             <button class="pill-btn" onclick="setPlayerSubj(2,'eng')">英语</button>
           </div>
           <label class="upload-label">
-            🖼️ 导入 2P 自定义立绘 (PNG/JPG)
+            🖼️ 导入 2P 立绘 (PNG/JPG)
             <input type="file" accept="image/*" class="hidden" onchange="handleCustomArt(2, event)" />
           </label>
         </div>
@@ -928,14 +1096,13 @@
     </div>
 
     <footer class="sel-footer">
-      <button class="target-btn" id="pick-turn-btn" onclick="togglePickTarget()">当前点击选人：1P 蓝方</button>
+      <button class="target-btn" id="pick-turn-btn" onclick="togglePickTarget()">当前选人：1P 蓝方</button>
       <button class="start-btn" onclick="startBattle()">开始对决 FIGHT!</button>
     </footer>
   </section>
 
-  <!-- ==================== 2. 战斗界面 (12% / 44% / 44%) ==================== -->
+  <!-- ==================== 2. 战斗界面 ==================== -->
   <main id="battle-screen" class="hidden">
-    <!-- 顶部 12% HUD -->
     <header class="hud-top">
       <div class="hud-side left">
         <div class="hud-info">
@@ -944,7 +1111,7 @@
         </div>
         <div class="hp-track"><div class="hp-fill hp-1p" id="hud-p1-hp"></div></div>
         <div class="sp-row">
-          <span style="font-size:11px;color:#fde047;font-weight:800;">大招能量</span>
+          <span style="font-size:11px;color:#fde047;font-weight:800;">能量</span>
           <div class="sp-pip" id="p1-pip-1"></div>
           <div class="sp-pip" id="p1-pip-2"></div>
           <div class="sp-pip" id="p1-pip-3"></div>
@@ -969,12 +1136,12 @@
           <div class="sp-pip" id="p2-pip-1"></div>
           <div class="sp-pip" id="p2-pip-2"></div>
           <div class="sp-pip" id="p2-pip-3"></div>
-          <span style="font-size:11px;color:#fde047;font-weight:800;">大招能量</span>
+          <span style="font-size:11px;color:#fde047;font-weight:800;">能量</span>
         </div>
       </div>
     </header>
 
-    <!-- 中部 44% 100%静止稳固的深空星际擂台 -->
+    <!-- 中部 100%静止稳固的深空星际擂台 -->
     <section class="arena-stage">
       <div class="arena-planet"></div>
       <div class="arena-floor"></div>
@@ -992,8 +1159,8 @@
         <path d="M 65 40 Q 160 100 65 160 Q 125 100 65 40 Z" fill="#ffffff" />
       </svg>
 
-      <div class="dmg-popup" id="dmg-1p" style="left:20%;">-15!</div>
-      <div class="dmg-popup" id="dmg-2p" style="right:20%;">-15!</div>
+      <div class="dmg-popup" id="dmg-1p" style="left:18%;">-15!</div>
+      <div class="dmg-popup" id="dmg-2p" style="right:18%;">-15!</div>
 
       <div id="super-banner" class="hidden">
         <div class="super-art" id="super-art-slot"></div>
@@ -1004,9 +1171,8 @@
       </div>
     </section>
 
-    <!-- 底部 44% 超大题干 + 巨无霸无底色直接点选双人答题台 -->
-    <section class="quiz-deck">
-      <!-- 左下 1P 独立答题区 -->
+    <!-- 底部超大题干 + 巨无霸无底色直接点选答题台 -->
+    <section class="quiz-deck dual-pvp" id="quiz-deck">
       <div class="player-quiz-zone" id="zone-1p">
         <div class="quiz-meta">
           <span class="p1-color" id="q1-tag">1P · L1 全科</span>
@@ -1023,13 +1189,12 @@
         </div>
         <div class="overheat-overlay hidden" id="overheat-1p">
           <span>⚠️ 机甲过热冷却中 (1.2s)</span>
-          <span style="font-size:15px;color:#94a3b8;">听清题目再点答案哦！</span>
+          <span style="font-size:13px;color:#94a3b8;">听清题目再点答案哦！</span>
         </div>
       </div>
 
       <div class="deck-divider"></div>
 
-      <!-- 右下 2P 独立答题区 -->
       <div class="player-quiz-zone" id="zone-2p">
         <div class="quiz-meta">
           <span class="p2-color" id="q2-tag">2P · L1 全科</span>
@@ -1046,7 +1211,7 @@
         </div>
         <div class="overheat-overlay hidden" id="overheat-2p">
           <span>⚠️ 机甲过热冷却中 (1.2s)</span>
-          <span style="font-size:15px;color:#94a3b8;">听清题目再点答案哦！</span>
+          <span style="font-size:13px;color:#94a3b8;">听清题目再点答案哦！</span>
         </div>
       </div>
     </section>
@@ -1059,20 +1224,19 @@
       <div class="stats-grid" id="result-stats"></div>
 
       <div class="repair-box hidden" id="repair-section">
-        <div style="font-weight:900;color:#fde047;font-size:17px;">🔧 机甲维修站 · 修复错题额外奖励 +2 ⭐</div>
-        <div id="repair-prompt" style="font-size:32px;font-weight:900;margin-top:10px;cursor:pointer;" onclick="speakRepair()"></div>
+        <div style="font-weight:900;color:#fde047;font-size:16px;">🔧 机甲维修站 · 修复错题额外奖励 +2 ⭐</div>
+        <div id="repair-prompt" style="font-size:28px;font-weight:900;margin-top:8px;cursor:pointer;" onclick="speakRepair()"></div>
         <div class="repair-opts" id="repair-opts"></div>
       </div>
 
       <div class="modal-actions">
         <button class="target-btn" onclick="returnToSelect()">返回选人</button>
-        <button class="start-btn" style="padding:10px 30px;font-size:16px;" onclick="startBattle()">再来一局</button>
+        <button class="start-btn" style="padding:10px 28px;font-size:16px;" onclick="startBattle()">再来一局</button>
       </div>
     </div>
   </div>
 
   <script>
-    /* ================= 1. 20名街机机甲数据与高清矢量原画生成器 ================= */
     const ROSTER = [
       { id: 0,  name: '音速小飞',   team: 'jet',    c1: '#ef4444', c2: '#f8fafc', visor: '#38bdf8', skill: '音速流星冲！' },
       { id: 1,  name: '极光蓝鹰',   team: 'jet',    c1: '#0284c7', c2: '#e0f2fe', visor: '#fde047', skill: '极光螺旋斩！' },
@@ -1095,6 +1259,9 @@
       { id: 18, name: '银河领主',   team: 'elite',  c1: '#eab308', c2: '#f8fafc', visor: '#38bdf8', skill: '银河超新星！' },
       { id: 19, name: '时空零号',   team: 'elite',  c1: '#475569', c2: '#38bdf8', visor: '#f43f5e', skill: '时空静止斩！' }
     ];
+
+    const LOGIC_BANK = {"L1": [{"prompt": "🔴 🔵 🔴 [ ? ]", "speech": "红球、蓝球、红球，下一个是什么颜色？", "options": ["🔵", "🟡", "🟢"], "answer": 0}, {"prompt": "找出三角形", "speech": "请找出哪一个是三角形？", "options": ["🔺", "⬛", "⚪"], "answer": 0}, {"prompt": "哪一个更大？", "speech": "比一比，哪一个动物更大？", "options": ["🐘 大象", "🐜 蚂蚁", "🐝 蜜蜂"], "answer": 0}, {"prompt": "晚上有什么？", "speech": "白天有太阳，晚上有什么？", "options": ["🌙 月亮", "🌈 彩虹", "☀️ 太阳"], "answer": 0}, {"prompt": "谁在水里游？", "speech": "找一找，哪一个小动物在水里游泳？", "options": ["🐟 小鱼", "🐦 小鸟", "🐰 小兔"], "answer": 0}, {"prompt": "下雨要打什么？", "speech": "下雨天出门要打什么？", "options": ["☂️ 雨伞", "🕶️ 墨镜", "🧣 围巾"], "answer": 0}, {"prompt": "谁在天上飞？", "speech": "哪一个能在天上飞？", "options": ["✈️ 飞机", "🚢 轮船", "🚗 汽车"], "answer": 0}, {"prompt": "香蕉是什么颜色？", "speech": "成熟的香蕉是什么颜色的？", "options": ["🟡 黄色", "🔵 蓝色", "🟣 紫色"], "answer": 0}, {"prompt": "哪一个是圆形？", "speech": "请找出哪一个是圆形？", "options": ["⚪", "🔺", "⬛"], "answer": 0}, {"prompt": "冬天会下什么？", "speech": "寒冷的冬天常常会下什么？", "options": ["❄️ 雪花", "🌸 桃花", "🍉 西瓜"], "answer": 0}], "L2": [{"prompt": "⭐ ⭐ 🌙 ⭐ ⭐ [ ? ]", "speech": "星星、星星、月亮，接下来应该是什么？", "options": ["🌙", "⭐", "☀️"], "answer": 0}, {"prompt": "哪个不属于水果？", "speech": "找一找，哪一个不属于水果？", "options": ["🚗 汽车", "🍎 苹果", "🍌 香蕉"], "answer": 0}, {"prompt": "2, 4, 6, [ ? ]", "speech": "按规律填数字：2，4，6，下一个是几？", "options": ["8", "7", "9"], "answer": 0}, {"prompt": "10, 20, 30, [ ? ]", "speech": "按规律填数字：10，20，30，下一个是多少？", "options": ["40", "35", "50"], "answer": 0}, {"prompt": "哪个不是交通工具？", "speech": "找一找，哪一个不是交通工具？", "options": ["🥦 西兰花", "🚂 火车", "🚌 公交车"], "answer": 0}, {"prompt": "正方形有几条边？", "speech": "一个正方形一共有几条相等的边？", "options": ["4", "3", "5"], "answer": 0}, {"prompt": "一年有几个季节？", "speech": "春夏秋冬，一年一共有几个季节？", "options": ["4", "3", "5"], "answer": 0}, {"prompt": "一周有几天？", "speech": "星期一到星期日，一周一共有几天？", "options": ["7", "5", "6"], "answer": 0}, {"prompt": "时钟短针指 3 叫？", "speech": "长针指 12，短针指 3，现在是几点整？", "options": ["3点", "12点", "6点"], "answer": 0}, {"prompt": "大熊猫最爱吃？", "speech": "国宝大熊猫最喜欢吃什么？", "options": ["🎋 竹子", "🥩 骨头", "🧀 奶酪"], "answer": 0}], "L3": [{"prompt": "1, 3, 6, 10, [ ? ]", "speech": "找规律：1，3，6，10，下一个数字是多少？", "options": ["15", "12", "14"], "answer": 0}, {"prompt": "哪个不是行星？", "speech": "太阳系里，哪一个不是行星？", "options": ["🌙 月球", "🪐 土星", "🌍 地球"], "answer": 0}, {"prompt": "“光明”的反义词", "speech": "“光明”的反义词是什么？", "options": ["黑暗", "明亮", "阳光"], "answer": 0}, {"prompt": "三角形有几条边？", "speech": "一个三角形一共有几条边？", "options": ["3", "4", "5"], "answer": 0}, {"prompt": "1 小时等于多少分？", "speech": "一小时等于多少分钟？", "options": ["60", "100", "30"], "answer": 0}, {"prompt": "太阳从哪边升起？", "speech": "每天早上，太阳从哪个方向升起？", "options": ["东方", "西方", "北方"], "answer": 0}, {"prompt": "2, 4, 8, 16, [ ? ]", "speech": "找规律：2，4，8，16，下一个是多少？", "options": ["32", "24", "20"], "answer": 0}, {"prompt": "“谦虚”的反义词", "speech": "“谦虚”的反义词是什么？", "options": ["骄傲", "认真", "礼貌"], "answer": 0}, {"prompt": "直角是多少度？", "speech": "几何中，一个直角是多少度？", "options": ["90°", "180°", "60°"], "answer": 0}, {"prompt": "水在多少度结冰？", "speech": "在标准大气压下，水在摄氏多少度结冰？", "options": ["0℃", "100℃", "50℃"], "answer": 0}], "L4": [{"prompt": "1, 1, 2, 3, 5, [ ? ]", "speech": "斐波那契数列：1，1，2，3，5，下一个数是多少？", "options": ["8", "7", "9"], "answer": 0}, {"prompt": "三角形内角和", "speech": "任意一个平面三角形的内角和是多少度？", "options": ["180°", "360°", "90°"], "answer": 0}, {"prompt": "声音在真空中传播？", "speech": "物理学常识：声音能在真空中传播吗？", "options": ["不能", "能", "有时能"], "answer": 0}, {"prompt": "光速约每秒多少？", "speech": "光在真空中的传播速度大约是每秒多少万千米？", "options": ["30万千米", "3万千米", "300万千米"], "answer": 0}, {"prompt": "《水调歌头》作者", "speech": "名句“但愿人长久，千里共婵娟”的作者是谁？", "options": ["苏轼", "李白", "杜甫"], "answer": 0}, {"prompt": "正方形对角线关系", "speech": "正方形的两条对角线互相垂直且怎样？", "options": ["相等", "不相等", "平行"], "answer": 0}, {"prompt": "地球自转一周多久？", "speech": "地球自转一周大约需要多少小时？", "options": ["24小时", "12小时", "365小时"], "answer": 0}, {"prompt": "最小的两位质数", "speech": "数学常识：最小的两位质数是多少？", "options": ["11", "10", "13"], "answer": 0}, {"prompt": "《史记》的作者", "speech": "中国第一部纪传体通史《史记》的作者是谁？", "options": ["司马迁", "司马光", "班固"], "answer": 0}, {"prompt": "光年是什么单位？", "speech": "天文学中，“光年”是用来衡量什么的单位？", "options": ["距离", "时间", "速度"], "answer": 0}, {"prompt": "正六边形内角和", "speech": "一个正六边形的内角和是多少度？", "options": ["720°", "540°", "360°"], "answer": 0}, {"prompt": "人体最大的器官", "speech": "生物学常识：人体表面积最大的器官是什么？", "options": ["皮肤", "肝脏", "心脏"], "answer": 0}]};
+    const ENG_BANK = {"L1": [{"prompt": "Apple", "speech": "Apple 是哪一个水果？", "options": ["🍎", "🍌", "🍇"], "answer": 0}, {"prompt": "Cat", "speech": "Cat 是哪一只小动物？", "options": ["🐱", "🐶", "🐰"], "answer": 0}, {"prompt": "Dog", "speech": "Dog 是哪一只小动物？", "options": ["🐶", "🐱", "🐼"], "answer": 0}, {"prompt": "Star", "speech": "Star 是哪一个？", "options": ["⭐", "🌙", "☀️"], "answer": 0}, {"prompt": "Car", "speech": "Car 是哪一个交通工具？", "options": ["🚗", "🚌", "🚲"], "answer": 0}, {"prompt": "Banana", "speech": "Banana 是哪一个水果？", "options": ["🍌", "🍎", "🍓"], "answer": 0}, {"prompt": "Rabbit", "speech": "Rabbit 是哪一只小动物？", "options": ["🐰", "🐯", "🐸"], "answer": 0}, {"prompt": "Moon", "speech": "Moon 是哪一个？", "options": ["🌙", "☀️", "⭐"], "answer": 0}, {"prompt": "Book", "speech": "Book 是哪一个学习用品？", "options": ["📘", "✏️", "🎒"], "answer": 0}, {"prompt": "Milk", "speech": "Milk 是哪一种饮品？", "options": ["🥛", "🧃", "🍵"], "answer": 0}], "L2": [{"prompt": "Red", "speech": "英文单词 Red 代表什么颜色？", "options": ["🔴 红色", "🔵 蓝色", "🟢 绿色"], "answer": 0}, {"prompt": "Blue", "speech": "英文单词 Blue 代表什么颜色？", "options": ["🔵 蓝色", "🟡 黄色", "🔴 红色"], "answer": 0}, {"prompt": "Three", "speech": "英文单词 Three 是数字几？", "options": ["3", "2", "5"], "answer": 0}, {"prompt": "Seven", "speech": "英文单词 Seven 是数字几？", "options": ["7", "6", "8"], "answer": 0}, {"prompt": "Sun", "speech": "英文单词 Sun 是什么？", "options": ["☀️ 太阳", "🌧️ 下雨", "❄️ 下雪"], "answer": 0}, {"prompt": "Fish", "speech": "英文单词 Fish 是哪一个？", "options": ["🐟", "🐦", "🐢"], "answer": 0}, {"prompt": "Tree", "speech": "英文单词 Tree 是什么？", "options": ["🌳 大树", "🌸 花朵", "🍄 蘑菇"], "answer": 0}, {"prompt": "Water", "speech": "英文单词 Water 是什么意思？", "options": ["水", "火", "风"], "answer": 0}, {"prompt": "Happy", "speech": "英文单词 Happy 是什么心情？", "options": ["开心", "难过", "生气"], "answer": 0}, {"prompt": "Tiger", "speech": "英文单词 Tiger 是哪一只动物？", "options": ["🐯 老虎", "🦁 狮子", "🐘 大象"], "answer": 0}], "L3": [{"prompt": "“宇宙”的英文", "speech": "“宇宙”的英文单词是哪一个？", "options": ["Space", "Ocean", "Forest"], "answer": 0}, {"prompt": "Twelve", "speech": "英文单词 Twelve 是数字几？", "options": ["12", "20", "11"], "answer": 0}, {"prompt": "Twenty", "speech": "英文单词 Twenty 是数字几？", "options": ["20", "12", "30"], "answer": 0}, {"prompt": "Fast 的反义词", "speech": "Fast 的反义词是哪一个？", "options": ["Slow", "High", "Big"], "answer": 0}, {"prompt": "Robot 的意思", "speech": "英文单词 Robot 是什么意思？", "options": ["机器人", "小火箭", "宇航员"], "answer": 0}, {"prompt": "Library 的意思", "speech": "英文单词 Library 是什么地方？", "options": ["图书馆", "电影院", "动物园"], "answer": 0}, {"prompt": "Autumn 的意思", "speech": "英文单词 Autumn 是哪个季节？", "options": ["秋天", "春天", "冬天"], "answer": 0}, {"prompt": "Heavy 的反义词", "speech": "Heavy 的反义词是哪一个？", "options": ["Light", "Tall", "Long"], "answer": 0}, {"prompt": "Breakfast 的意思", "speech": "英文单词 Breakfast 是指什么？", "options": ["早餐", "午餐", "晚餐"], "answer": 0}, {"prompt": "Mountain 的意思", "speech": "英文单词 Mountain 是什么意思？", "options": ["高山", "河流", "沙漠"], "answer": 0}], "L4": [{"prompt": "Ancient 的意思", "speech": "初中词汇：Ancient 是什么意思？", "options": ["古老的", "现代的", "未来的"], "answer": 0}, {"prompt": "Enormous 的意思", "speech": "初中词汇：Enormous 是什么意思？", "options": ["巨大的", "微小的", "普通的"], "answer": 0}, {"prompt": "Fragile 的意思", "speech": "初中词汇：Fragile 是什么意思？", "options": ["易碎的", "坚固的", "沉重的"], "answer": 0}, {"prompt": "Courage 的意思", "speech": "初中词汇：Courage 是什么意思？", "options": ["勇气", "恐惧", "懒惰"], "answer": 0}, {"prompt": "Explore 的意思", "speech": "初中词汇：Explore 是什么意思？", "options": ["探索", "放弃", "隐藏"], "answer": 0}, {"prompt": "Gravity 的意思", "speech": "初中科学词汇：Gravity 是什么意思？", "options": ["重力", "浮力", "磁力"], "answer": 0}, {"prompt": "Temperature", "speech": "初中词汇：Temperature 是什么意思？", "options": ["温度", "湿度", "长度"], "answer": 0}, {"prompt": "Environment", "speech": "初中词汇：Environment 是什么意思？", "options": ["环境", "政府", "实验"], "answer": 0}, {"prompt": "Achieve 的意思", "speech": "初中词汇：Achieve 是什么意思？", "options": ["实现；达成", "失败；失去", "犹豫；怀疑"], "answer": 0}, {"prompt": "Necessary 的意思", "speech": "初中词汇：Necessary 是什么意思？", "options": ["必要的", "多余的", "危险的"], "answer": 0}, {"prompt": "Silent 的反义词", "speech": "初中词汇：Silent 的反义词是哪一个？", "options": ["Noisy", "Quiet", "Calm"], "answer": 0}, {"prompt": "Invent 的名词形式", "speech": "初中词性转换：动词 Invent 的名词形式是什么？", "options": ["Invention", "Inventoried", "Inventive"], "answer": 0}]};
 
     function buildMechaSVG(m) {
       const wing = m.team === 'fairy'
@@ -1130,18 +1297,14 @@
         </svg>`;
     }
 
-    /* ================= 2. 语音解说引擎 (iPad Safari & 桌面端优化 + 防堆积) ================= */
-    const voiceState = {
-      enabled: true,
-      zhVoice: null
-    };
+    /* ================= 语音解说引擎 ================= */
+    const voiceState = { enabled: true, zhVoice: null };
 
     function initVoices() {
       if (!('speechSynthesis' in window)) return;
       const pickBestVoice = () => {
         const list = window.speechSynthesis.getVoices();
         if (!list.length) return;
-        // 优先挑自然度高的中文语音（如 iOS Ting-Ting / Siri / Edge Xiaoxiao）
         voiceState.zhVoice =
           list.find(v => v.lang.includes('zh') && (v.name.includes('Ting-Ting') || v.name.includes('Xiaoxiao') || v.name.includes('Siri'))) ||
           list.find(v => v.lang.includes('zh-CN')) ||
@@ -1154,12 +1317,12 @@
     function speakText(text) {
       if (!voiceState.enabled || !('speechSynthesis' in window) || !text) return;
       try {
-        window.speechSynthesis.cancel(); // 立即打断旧语音，杜绝排队串音
+        window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(text);
         utter.lang = 'zh-CN';
         if (voiceState.zhVoice) utter.voice = voiceState.zhVoice;
-        utter.rate = 0.96;  // 语速略放慢，适合儿童听清
-        utter.pitch = 1.08; // 柔和亲切音调
+        utter.rate = 0.96;
+        utter.pitch = 1.08;
         window.speechSynthesis.speak(utter);
       } catch (e) {}
     }
@@ -1185,101 +1348,134 @@
       if (state.wrongLogs[0]) speakText(state.wrongLogs[0].speech);
     }
 
-    /* ================= 3. 题库生成引擎 (含专属自然语言语音播报稿 speech) ================= */
-    function generateQuestion(diff, subj) {
+    /* ================= 题库生成引擎 (L1-L4 含8-15岁初中数学/逻辑/英语) ================= */
+    const recentPrompts = { 1: [], 2: [] };
+
+    function generateQuestion(diff, subj, p = 1) {
+      for (let attempt = 0; attempt < 8; attempt++) {
+        const q = buildRawQuestion(diff, subj);
+        if (!recentPrompts[p].includes(q.prompt)) {
+          recentPrompts[p].push(q.prompt);
+          if (recentPrompts[p].length > 8) recentPrompts[p].shift();
+          return q;
+        }
+      }
+      return buildRawQuestion(diff, subj);
+    }
+
+    function buildRawQuestion(diff, subj) {
       const pool = subj === 'all' ? ['math', 'logic', 'eng'] : [subj];
       const pick = pool[Math.floor(Math.random() * pool.length)];
 
       if (pick === 'math') {
         if (diff === 'L1') {
-          const count = 1 + Math.floor(Math.random() * 5);
-          const items = [
-            { icon: '🍎', name: '苹果' },
-            { icon: '⭐', name: '小星星' },
-            { icon: '🚀', name: '小火箭' },
-            { icon: '🐼', name: '小熊猫' },
-            { icon: '🍓', name: '小草莓' }
-          ];
-          const it = items[Math.floor(Math.random() * items.length)];
-          const opts = makeNumOpts(count, 1, 6);
-          return {
-            prompt: `${it.icon.repeat(count)}`,
-            speech: `数一数，一共有几个${it.name}？`,
-            options: opts.map(String),
-            answer: opts.indexOf(count)
-          };
-        } else if (diff === 'L2') {
-          const a = 1 + Math.floor(Math.random() * 6);
-          const b = 1 + Math.floor(Math.random() * 4);
-          const ans = a + b;
-          const opts = makeNumOpts(ans, 2, 10);
-          return {
-            prompt: `${a} + ${b} = ?`,
-            speech: `${a} 加 ${b} 等于多少？`,
-            options: opts.map(String),
-            answer: opts.indexOf(ans)
-          };
+          if (Math.random() < 0.65) {
+            const count = 1 + Math.floor(Math.random() * 6);
+            const items = [
+              { icon: '🍎', name: '苹果' },
+              { icon: '⭐', name: '小星星' },
+              { icon: '🚀', name: '小火箭' },
+              { icon: '🐼', name: '小熊猫' },
+              { icon: '🍓', name: '小草莓' },
+              { icon: '🦕', name: '小恐龙' }
+            ];
+            const it = items[Math.floor(Math.random() * items.length)];
+            const opts = makeNumOpts(count, 1, 7);
+            return { prompt: it.icon.repeat(count), speech: `数一数，一共有几个${it.name}？`, options: opts.map(String), answer: opts.indexOf(count) };
+          } else {
+            const a = 1 + Math.floor(Math.random() * 4);
+            const b = 1 + Math.floor(Math.random() * 3);
+            const ans = a + b;
+            const opts = makeNumOpts(ans, 2, 8);
+            return { prompt: `${a} + ${b} = ?`, speech: `${a} 加 ${b} 等于几？`, options: opts.map(String), answer: opts.indexOf(ans) };
+          }
+        }
+        if (diff === 'L2') {
+          const mode = Math.floor(Math.random() * 3);
+          if (mode === 0) {
+            const a = 2 + Math.floor(Math.random() * 7);
+            const b = 1 + Math.floor(Math.random() * 5);
+            const ans = a + b;
+            const opts = makeNumOpts(ans, 3, 13);
+            return { prompt: `${a} + ${b} = ?`, speech: `${a} 加 ${b} 等于多少？`, options: opts.map(String), answer: opts.indexOf(ans) };
+          } else if (mode === 1) {
+            const a = 5 + Math.floor(Math.random() * 6);
+            const b = 1 + Math.floor(Math.random() * 4);
+            const ans = a - b;
+            const opts = makeNumOpts(ans, 1, 10);
+            return { prompt: `${a} - ${b} = ?`, speech: `${a} 减 ${b} 等于多少？`, options: opts.map(String), answer: opts.indexOf(ans) };
+          } else {
+            const a = 1 + Math.floor(Math.random() * 8);
+            const ans = 10 - a;
+            const opts = makeNumOpts(ans, 1, 9);
+            return { prompt: `${a} + [ ? ] = 10`, speech: `凑十法：${a} 加几等于 10？`, options: opts.map(String), answer: opts.indexOf(ans) };
+          }
+        }
+        if (diff === 'L3') {
+          const mode = Math.floor(Math.random() * 3);
+          if (mode === 0) {
+            const a = 2 + Math.floor(Math.random() * 8);
+            const b = 2 + Math.floor(Math.random() * 8);
+            const ans = a * b;
+            const opts = makeNumOpts(ans, 4, 81);
+            return { prompt: `${a} × ${b} = ?`, speech: `乘法口诀：${a} 乘 ${b} 等于多少？`, options: opts.map(String), answer: opts.indexOf(ans) };
+          } else if (mode === 1) {
+            const a = 12 + Math.floor(Math.random() * 18);
+            const b = 5 + Math.floor(Math.random() * 14);
+            const ans = a + b;
+            const opts = makeNumOpts(ans, 17, 45);
+            return { prompt: `${a} + ${b} = ?`, speech: `${a} 加 ${b} 等于多少？`, options: opts.map(String), answer: opts.indexOf(ans) };
+          } else {
+            const a = 20 + Math.floor(Math.random() * 15);
+            const b = 6 + Math.floor(Math.random() * 12);
+            const ans = a - b;
+            const opts = makeNumOpts(ans, 8, 30);
+            return { prompt: `${a} - ${b} = ?`, speech: `${a} 减 ${b} 等于多少？`, options: opts.map(String), answer: opts.indexOf(ans) };
+          }
+        }
+        // L4 (8-15岁 初中数学：一元一次方程、有理数负数、平方根、幂运算)
+        const mode = Math.floor(Math.random() * 4);
+        if (mode === 0) {
+          const x = 2 + Math.floor(Math.random() * 8);
+          const a = 2 + Math.floor(Math.random() * 4);
+          const b = 1 + Math.floor(Math.random() * 9);
+          const c = a * x + b;
+          const opts = makeNumOpts(x, 1, 12);
+          return { prompt: `${a}x + ${b} = ${c}, x=?`, speech: `解方程：${a} x 加 ${b} 等于 ${c}，x 等于多少？`, options: opts.map(String), answer: opts.indexOf(x) };
+        } else if (mode === 1) {
+          const a = 3 + Math.floor(Math.random() * 9);
+          const b = a + 2 + Math.floor(Math.random() * 8);
+          const ans = a - b;
+          const opts = [ans, b - a, ans - 2];
+          return shuffleOptions({ prompt: `${a} - ${b} = ?`, speech: `有理数减法：${a} 减 ${b} 等于多少？`, options: opts.map(String), answer: 0 });
+        } else if (mode === 2) {
+          const base = 4 + Math.floor(Math.random() * 9);
+          const sq = base * base;
+          const opts = makeNumOpts(base, 3, 14);
+          return { prompt: `√${sq} = ?`, speech: `算术平方根：根号下 ${sq} 等于多少？`, options: opts.map(String), answer: opts.indexOf(base) };
         } else {
-          const isAdd = Math.random() > 0.45;
-          const a = 8 + Math.floor(Math.random() * 11);
-          const b = 3 + Math.floor(Math.random() * 7);
-          const ans = isAdd ? a + b : a - b;
-          const opts = makeNumOpts(ans, 1, 25);
-          return {
-            prompt: `${a} ${isAdd ? '+' : '-'} ${b} = ?`,
-            speech: `${a} ${isAdd ? '加' : '减'} ${b} 等于多少？`,
-            options: opts.map(String),
-            answer: opts.indexOf(ans)
-          };
+          const a = -1 * (2 + Math.floor(Math.random() * 6));
+          const b = -1 * (2 + Math.floor(Math.random() * 5));
+          const ans = a * b;
+          const opts = [ans, -ans, ans + 4];
+          return shuffleOptions({ prompt: `(${a}) × (${b}) = ?`, speech: `有理数乘法：负${Math.abs(a)} 乘 负${Math.abs(b)} 等于多少？`, options: opts.map(String), answer: 0 });
         }
       }
 
       if (pick === 'logic') {
-        const bank = diff === 'L1' ? [
-          { prompt: '🔴 🔵 🔴 [ ? ]', speech: '红球、蓝球、红球，下一个是什么颜色？', options: ['🔵', '🟡', '🟢'], answer: 0 },
-          { prompt: '找三角形', speech: '请找出哪一个是三角形？', options: ['🔺', '⬛', '⚪'], answer: 0 },
-          { prompt: '谁更大？', speech: '比一比，哪一个动物更大？', options: ['🐘 大象', '🐜 蚂蚁', '🐝 蜜蜂'], answer: 0 },
-          { prompt: '晚上有？', speech: '白天有太阳，晚上有什么？', options: ['🌙 月亮', '🌈 彩虹', '☁️ 白云'], answer: 0 }
-        ] : diff === 'L2' ? [
-          { prompt: '⭐ ⭐ 🌙 ⭐ ⭐ [ ? ]', speech: '星星、星星、月亮，接下来应该是什么？', options: ['🌙', '⭐', '☀️'], answer: 0 },
-          { prompt: '谁不是水果？', speech: '找一找，哪一个不属于水果？', options: ['🚗 汽车', '🍎 苹果', '🍌 香蕉'], answer: 0 },
-          { prompt: '谁在天上飞？', speech: '哪一个交通工具能在天上飞？', options: ['✈️ 飞机', '🚢 轮船', '🚂 火车'], answer: 0 },
-          { prompt: '2, 4, 6, [ ? ]', speech: '按规律填数字：2，4，6，下一个是几？', options: ['8', '7', '9'], answer: 0 }
-        ] : [
-          { prompt: '1, 3, 6, 10, [ ? ]', speech: '找规律：1，3，6，10，下一个数字是多少？', options: ['15', '12', '14'], answer: 0 },
-          { prompt: '谁不是行星？', speech: '太阳系里，哪一个不是行星？', options: ['🌙 月球', '🪐 土星', '🌍 地球'], answer: 0 },
-          { prompt: '“光明”反义词', speech: '“光明”的反义词是什么？', options: ['黑暗', '明亮', '阳光'], answer: 0 },
-          { prompt: '三角形几条边', speech: '一个三角形一共有几条边？', options: ['3', '4', '5'], answer: 0 }
-        ];
-        const raw = bank[Math.floor(Math.random() * bank.length)];
-        return shuffleOptions(raw);
+        const list = LOGIC_BANK[diff] || LOGIC_BANK.L1;
+        return shuffleOptions(list[Math.floor(Math.random() * list.length)]);
       }
 
-      // eng
-      const engBank = diff === 'L1' ? [
-        { prompt: 'Apple', speech: '听一听，Apple 是哪一个？', options: ['🍎', '🍌', '🍇'], answer: 0 },
-        { prompt: 'Cat', speech: '听一听，Cat 是哪一只小动物？', options: ['🐱', '🐶', '🐰'], answer: 0 },
-        { prompt: 'Star', speech: '听一听，Star 是哪一个？', options: ['⭐', '🌙', '☀️'], answer: 0 },
-        { prompt: 'Car', speech: '听一听，Car 是哪一个？', options: ['🚗', '🚌', '🚲'], answer: 0 }
-      ] : diff === 'L2' ? [
-        { prompt: 'Red', speech: '英文单词 Red 代表什么颜色？', options: ['🔴 红色', '🔵 蓝色', '🟢 绿色'], answer: 0 },
-        { prompt: 'Three', speech: '英文单词 Three 是数字几？', options: ['3', '2', '5'], answer: 0 },
-        { prompt: 'Sun', speech: '英文单词 Sun 是什么？', options: ['☀️ 太阳', '🌧️ 下雨', '❄️ 下雪'], answer: 0 },
-        { prompt: 'Fish', speech: '听一听，Fish 是哪一个？', options: ['🐟', '🐦', '🐢'], answer: 0 }
-      ] : [
-        { prompt: '“宇宙”英文', speech: '“宇宙”的英文单词是哪一个？', options: ['Space', 'Ocean', 'Forest'], answer: 0 },
-        { prompt: 'Twelve', speech: '英文单词 Twelve 是数字几？', options: ['12', '20', '11'], answer: 0 },
-        { prompt: 'Fast 反义词', speech: 'Fast 的反义词是哪一个？', options: ['Slow', 'High', 'Big'], answer: 0 },
-        { prompt: 'Robot 意思', speech: '英文单词 Robot 是什么意思？', options: ['机器人', '小火箭', '宇航员'], answer: 0 }
-      ];
-      return shuffleOptions(engBank[Math.floor(Math.random() * engBank.length)]);
+      const list = ENG_BANK[diff] || ENG_BANK.L1;
+      return shuffleOptions(list[Math.floor(Math.random() * list.length)]);
     }
 
     function makeNumOpts(ans, min, max) {
       const set = new Set([ans]);
       while (set.size < 3) {
         const delta = (Math.floor(Math.random() * 5) - 2) || 1;
-        const candidate = Math.max(min, Math.min(max + 3, ans + delta));
+        const candidate = Math.max(min, Math.min(max + 4, ans + delta));
         set.add(candidate);
       }
       return Array.from(set).sort(() => Math.random() - 0.5);
@@ -1296,7 +1492,7 @@
       };
     }
 
-    /* ================= 4. 全局状态与持久化存档 ================= */
+    /* ================= 全局状态与存档 ================= */
     const state = {
       mode: 'pvp',
       pickTarget: 1,
@@ -1315,7 +1511,6 @@
       document.getElementById('rank-title').textContent = rank;
     }
 
-    /* ================= 5. 选人界面渲染与交互 ================= */
     function initRoster() {
       const grid = document.getElementById('roster-grid');
       grid.innerHTML = '';
@@ -1342,7 +1537,7 @@
     function togglePickTarget() {
       state.pickTarget = state.pickTarget === 1 ? 2 : 1;
       const btn = document.getElementById('pick-turn-btn');
-      btn.textContent = state.pickTarget === 1 ? '当前点击选人：1P 蓝方' : '当前点击选人：2P 红方';
+      btn.textContent = state.pickTarget === 1 ? '当前选人：1P 蓝方' : '当前选人：2P 红方';
     }
 
     function selectCharacter(id) {
@@ -1355,7 +1550,7 @@
         state.p2.customImg = null;
         state.pickTarget = 1;
       }
-      document.getElementById('pick-turn-btn').textContent = state.pickTarget === 1 ? '当前点击选人：1P 蓝方' : '当前点击选人：2P 红方';
+      document.getElementById('pick-turn-btn').textContent = state.pickTarget === 1 ? '当前选人：1P 蓝方' : '当前选人：2P 红方';
       refreshSelectUI();
     }
 
@@ -1371,7 +1566,7 @@
     function setPlayerSubj(p, subj) {
       const obj = p === 1 ? state.p1 : state.p2;
       obj.subj = subj;
-      const map = { all: '全科', math: '算术', logic: '逻辑', eng: '英语' };
+      const map = { all: '全科', math: '数学', logic: '逻辑', eng: '英语' };
       const row = document.getElementById(`p${p}-subj-row`);
       Array.from(row.children).forEach(btn => {
         btn.classList.toggle('active', btn.textContent === map[subj]);
@@ -1417,10 +1612,13 @@
       document.getElementById('p2-preview-name').textContent = m2.name;
     }
 
-    /* ================= 6. 核心战斗与答题调度逻辑 ================= */
+    /* ================= 战斗与答题调度逻辑 ================= */
     function startBattle() {
       state.inBattle = true;
       state.wrongLogs = [];
+      recentPrompts[1] = [];
+      recentPrompts[2] = [];
+
       [state.p1, state.p2].forEach(p => {
         p.hp = 100;
         p.sp = 0;
@@ -1429,6 +1627,10 @@
         p.locked = false;
       });
 
+      const deck = document.getElementById('quiz-deck');
+      deck.classList.toggle('single-pve', state.mode === 'pve');
+      deck.classList.toggle('dual-pvp', state.mode === 'pvp');
+
       const m1 = ROSTER[state.p1.charId];
       const m2 = ROSTER[state.p2.charId];
       document.getElementById('hud-p1-name').textContent = `1P ${m1.name}`;
@@ -1436,7 +1638,7 @@
       document.getElementById('battle-art-1p').innerHTML = getArtHTML(state.p1);
       document.getElementById('battle-art-2p').innerHTML = getArtHTML(state.p2);
 
-      const subjNames = { all: '全科', math: '算术', logic: '逻辑', eng: '英语' };
+      const subjNames = { all: '全科', math: '数学', logic: '逻辑', eng: '英语' };
       document.getElementById('q1-tag').textContent = `1P · ${state.p1.diff} ${subjNames[state.p1.subj]}`;
       document.getElementById('q2-tag').textContent = `${state.mode === 'pve' ? 'AI' : '2P'} · ${state.p2.diff} ${subjNames[state.p2.subj]}`;
 
@@ -1448,7 +1650,6 @@
       document.getElementById('battle-screen').classList.remove('hidden');
 
       updateHUD();
-      // 先刷新 2P（静音），再刷新 1P 并朗读 1P 题目，避免开场声音叠加
       nextQuestion(2, false);
       nextQuestion(1, true);
 
@@ -1459,7 +1660,7 @@
           const success = Math.random() < 0.78;
           const pickIdx = success ? state.p2.q.answer : (state.p2.q.answer + 1) % 3;
           submitAnswer(2, pickIdx);
-        }, 3400);
+        }, 3500);
       }
     }
 
@@ -1475,7 +1676,7 @@
 
     function nextQuestion(p, shouldSpeak = true) {
       const pObj = p === 1 ? state.p1 : state.p2;
-      pObj.q = generateQuestion(pObj.diff, pObj.subj);
+      pObj.q = generateQuestion(pObj.diff, pObj.subj, p);
       document.getElementById(`q${p}-prompt`).textContent = pObj.q.prompt;
 
       const row = document.getElementById(`q${p}-answers`);
@@ -1483,12 +1684,10 @@
       Array.from(row.children).forEach((btn, idx) => {
         const optText = pObj.q.options[idx];
         btn.classList.remove('correct-flash', 'wrong-flash', 'text-opt');
-        // 包含汉字或长英文单词时微调字号，纯数字或单个Emoji保持巨无霸字号
         if (optText.length >= 4) btn.classList.add('text-opt');
         btn.innerHTML = `${optText}<span class="key-tip">${keys[idx]}</span>`;
       });
 
-      // 单人闯关模式下 AI 刷题不抢语音；双人模式下最新刷出题目的玩家优先朗读
       if (shouldSpeak && !(state.mode === 'pve' && p === 2)) {
         speakText(pObj.q.speech);
       }
@@ -1596,7 +1795,6 @@
       }, 340);
     }
 
-    /* ================= 7. 结算与错题机甲维修站 ================= */
     function endBattle(winnerP) {
       state.inBattle = false;
       clearInterval(state.aiTimer);
@@ -1665,7 +1863,6 @@
       });
     }
 
-    /* ================= 8. 双人触屏 pointerdown 与键盘并发绑定 ================= */
     document.querySelectorAll('.clean-answer-btn').forEach(btn => {
       btn.addEventListener('pointerdown', (e) => {
         e.preventDefault();
