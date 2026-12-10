@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="星际机甲格斗王" />
-  <title>星际机甲格斗王 V3.5 | STAR MECHA CLASH</title>
+  <title>星际机甲格斗王 V3.7 | STAR MECHA CLASH</title>
   <style>
     * {
       box-sizing: border-box;
@@ -686,14 +686,15 @@
       height: 42%;
       width: 100%;
       display: grid;
-      grid-template-columns: 1fr 2px 1fr;
+      grid-template-columns: minmax(0, 1fr) 2px minmax(0, 1fr);
       background: #070b19;
       padding-bottom: env(safe-area-inset-bottom);
       min-height: 0;
+      overflow: hidden;
     }
 
     .deck-divider {
-      background: linear-gradient(180deg, rgba(56, 189, 248, 0.45), rgba(244, 114, 182, 0.45));
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.55), rgba(244, 114, 182, 0.55));
     }
 
     .player-quiz-zone {
@@ -703,8 +704,11 @@
       justify-content: space-between;
       align-items: center;
       padding: 6px 12px 10px;
+      width: 100%;
+      max-width: 100%;
       min-width: 0;
       min-height: 0;
+      overflow: hidden;
     }
 
     .quiz-meta {
@@ -721,88 +725,121 @@
     .question-prompt-wrap {
       flex: 1;
       width: 100%;
+      max-width: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       cursor: pointer;
-      padding: 2px 4px;
+      padding: 2px 6px;
       min-height: 0;
+      overflow: hidden;
     }
 
     .question-prompt {
       text-align: center;
-      font-size: clamp(28px, 4.4vw, 60px);
+      font-size: clamp(22px, 3.1vw, 42px);
       font-weight: 900;
       color: #ffffff;
-      letter-spacing: 1px;
-      line-height: 1.15;
-      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.65);
-      word-break: keep-all;
+      letter-spacing: 0.5px;
+      line-height: 1.2;
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.65);
+      max-width: 100%;
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+
+    .question-prompt.prompt-med {
+      font-size: clamp(18px, 2.3vw, 30px);
+    }
+
+    .question-prompt.prompt-long {
+      font-size: clamp(15px, 1.85vw, 24px);
     }
 
     .speak-icon {
-      font-size: clamp(20px, 2.4vw, 30px);
+      font-size: clamp(18px, 2vw, 26px);
       opacity: 0.78;
       flex-shrink: 0;
     }
 
     .answers-row {
       width: 100%;
+      max-width: 100%;
       height: 50%;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
       align-items: center;
       min-height: 0;
+      padding: 2px 0;
     }
 
+    /* 清爽方框圈起答案，保持通透无厚重重色底框 */
     .clean-answer-btn {
       appearance: none;
       -webkit-appearance: none;
-      background: transparent;
-      border: none;
+      background: rgba(15, 23, 42, 0.35);
+      border: 2px solid rgba(148, 163, 184, 0.45);
+      border-radius: 14px;
       outline: none;
       width: 100%;
-      height: 100%;
+      height: 92%;
+      min-width: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       color: #f8fafc;
-      font-size: clamp(42px, 5.8vw, 82px);
+      font-size: clamp(28px, 3.8vw, 52px);
       font-weight: 900;
-      line-height: 1.05;
-      transition: transform 0.08s ease, color 0.12s ease, text-shadow 0.12s ease;
-      padding: 0 2px;
+      line-height: 1.1;
+      transition: transform 0.08s ease, color 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+      padding: 4px 6px;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    #zone-1p .clean-answer-btn {
+      border-color: rgba(56, 189, 248, 0.5);
+    }
+
+    #zone-2p .clean-answer-btn {
+      border-color: rgba(244, 114, 182, 0.5);
     }
 
     .clean-answer-btn.text-opt {
-      font-size: clamp(24px, 3.6vw, 50px);
+      font-size: clamp(17px, 2.2vw, 30px);
+    }
+
+    .clean-answer-btn.long-opt {
+      font-size: clamp(14px, 1.7vw, 22px);
     }
 
     .clean-answer-btn .key-tip {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
-      color: rgba(148, 163, 184, 0.45);
-      margin-top: 2px;
+      color: rgba(148, 163, 184, 0.5);
+      margin-top: 3px;
     }
 
     .clean-answer-btn:active {
-      transform: scale(0.92);
+      transform: scale(0.95);
     }
 
     .clean-answer-btn.correct-flash {
       color: #4ade80 !important;
-      text-shadow: 0 0 28px rgba(74, 222, 128, 0.95), 0 0 8px #ffffff;
-      transform: scale(1.2);
+      border-color: #4ade80 !important;
+      box-shadow: 0 0 18px rgba(74, 222, 128, 0.65), inset 0 0 12px rgba(74, 222, 128, 0.25);
+      transform: scale(1.06);
     }
 
     .clean-answer-btn.wrong-flash {
       color: #f87171 !important;
-      text-shadow: 0 0 24px rgba(248, 113, 113, 0.9);
-      transform: scale(0.95);
+      border-color: #f87171 !important;
+      box-shadow: 0 0 16px rgba(248, 113, 113, 0.6);
+      transform: scale(0.96);
     }
 
     .overheat-overlay {
@@ -885,13 +922,14 @@
     }
 
     .repair-opt-btn {
-      background: transparent;
-      border: none;
+      background: rgba(15, 23, 42, 0.5);
+      border: 2px solid rgba(56, 189, 248, 0.55);
+      border-radius: 12px;
       color: #38bdf8;
-      font-size: clamp(28px, 4vw, 40px);
+      font-size: clamp(22px, 3vw, 32px);
       font-weight: 900;
       cursor: pointer;
-      padding: 4px 12px;
+      padding: 8px 18px;
     }
 
     .modal-actions {
@@ -978,10 +1016,10 @@
         display: none;
       }
       .quiz-deck.single-pve .question-prompt {
-        font-size: 38px;
+        font-size: 28px;
       }
       .quiz-deck.single-pve .clean-answer-btn {
-        font-size: 54px;
+        font-size: 38px;
       }
       .quiz-deck.single-pve .clean-answer-btn.text-opt {
         font-size: 30px;
@@ -1000,10 +1038,10 @@
         padding: 4px 10px 6px;
       }
       .quiz-deck.dual-pvp .question-prompt {
-        font-size: 26px;
+        font-size: 21px;
       }
       .quiz-deck.dual-pvp .clean-answer-btn {
-        font-size: 36px;
+        font-size: 26px;
       }
       .quiz-deck.dual-pvp .clean-answer-btn.text-opt {
         font-size: 22px;
@@ -1063,7 +1101,7 @@
       <div class="sel-title">STAR MECHA CLASH · 星际机甲格斗王</div>
       <div class="mode-switch">
         <button class="mode-btn active" id="mode-pvp" onclick="setGameMode('pvp')">双人同屏对战</button>
-        <button class="mode-btn" id="mode-pve" onclick="setGameMode('pve')">单人闯关 (vs AI)</button>
+        <button class="mode-btn" id="mode-pve" onclick="setGameMode('pve')">单人100题闯关</button>
       </div>
       <div class="star-badge">
         <span>⭐ 智慧星: <b id="total-stars">25</b></span>
@@ -1134,7 +1172,8 @@
 
     <footer class="sel-footer">
       <button class="target-btn" id="pick-turn-btn" onclick="togglePickTarget()">当前选人：1P 蓝方</button>
-      <button class="start-btn" onclick="startBattle()">开始对决 FIGHT!</button>
+      <button class="target-btn hidden" id="stage-badge-btn" onclick="resetCampaignStage()" title="点击可重置回第1关">🚩 闯关进度：第 1 / 10 关 (累计 0/100 题)</button>
+      <button class="start-btn" id="main-start-btn" onclick="startBattle()">开始对决 FIGHT!</button>
     </footer>
   </section>
 
@@ -1215,7 +1254,10 @@
       <div class="player-quiz-zone" id="zone-1p">
         <div class="quiz-meta">
           <span class="p1-color" id="q1-tag">1P · L1 全科</span>
-          <span id="q1-combo">能量: 0 / 3</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span id="q1-combo">能量: 0 / 3</span>
+            <button class="back-mini-btn" style="border-color:#38bdf8;color:#38bdf8;padding:2px 8px;" onclick="skipQuestion(1)">🔄 换题</button>
+          </div>
         </div>
         <div class="question-prompt-wrap" onclick="replayVoice(1)" title="点击重听题目">
           <div class="question-prompt" id="q1-prompt">3 + 2 = ?</div>
@@ -1237,7 +1279,10 @@
       <div class="player-quiz-zone" id="zone-2p">
         <div class="quiz-meta">
           <span class="p2-color" id="q2-tag">2P · L1 全科</span>
-          <span id="q2-combo">能量: 0 / 3</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span id="q2-combo">能量: 0 / 3</span>
+            <button class="back-mini-btn" style="border-color:#f472b6;color:#f472b6;padding:2px 8px;" onclick="skipQuestion(2)">🔄 换题</button>
+          </div>
         </div>
         <div class="question-prompt-wrap" onclick="replayVoice(2)" title="点击重听题目">
           <div class="question-prompt" id="q2-prompt">3 + 2 = ?</div>
@@ -1270,7 +1315,7 @@
 
       <div class="modal-actions">
         <button class="target-btn" onclick="returnToSelect()">返回选人</button>
-        <button class="start-btn" style="padding:10px 28px;font-size:16px;" onclick="startBattle()">再来一局</button>
+        <button class="start-btn" id="modal-next-btn" style="padding:10px 28px;font-size:16px;" onclick="startBattle()">再来一局</button>
       </div>
     </div>
   </div>
@@ -1299,8 +1344,8 @@
       { id: 19, name: '时空零号',   team: 'elite',  c1: '#475569', c2: '#38bdf8', visor: '#f43f5e', skill: '时空静止斩！' }
     ];
 
-    const LOGIC_BANK = {"L1": [{"prompt": "🔴 🔵 🔴 [ ? ]", "speech": "红球、蓝球、红球，下一个是什么颜色？", "options": ["🔵", "🟡", "🟢"], "answer": 0}, {"prompt": "找出三角形", "speech": "请找出哪一个是三角形？", "options": ["🔺", "⬛", "⚪"], "answer": 0}, {"prompt": "哪一个更大？", "speech": "比一比，哪一个动物更大？", "options": ["🐘 大象", "🐜 蚂蚁", "🐝 蜜蜂"], "answer": 0}, {"prompt": "晚上有什么？", "speech": "白天有太阳，晚上有什么？", "options": ["🌙 月亮", "🌈 彩虹", "☀️ 太阳"], "answer": 0}, {"prompt": "谁在水里游？", "speech": "找一找，哪一个小动物在水里游泳？", "options": ["🐟 小鱼", "🐦 小鸟", "🐰 小兔"], "answer": 0}, {"prompt": "下雨要打什么？", "speech": "下雨天出门要打什么？", "options": ["☂️ 雨伞", "🕶️ 墨镜", "🧣 围巾"], "answer": 0}, {"prompt": "谁在天上飞？", "speech": "哪一个能在天上飞？", "options": ["✈️ 飞机", "🚢 轮船", "🚗 汽车"], "answer": 0}, {"prompt": "香蕉是什么颜色？", "speech": "成熟的香蕉是什么颜色的？", "options": ["🟡 黄色", "🔵 蓝色", "🟣 紫色"], "answer": 0}, {"prompt": "哪一个是圆形？", "speech": "请找出哪一个是圆形？", "options": ["⚪", "🔺", "⬛"], "answer": 0}, {"prompt": "冬天会下什么？", "speech": "寒冷的冬天常常会下什么？", "options": ["❄️ 雪花", "🌸 桃花", "🍉 西瓜"], "answer": 0}], "L2": [{"prompt": "⭐ ⭐ 🌙 ⭐ ⭐ [ ? ]", "speech": "星星、星星、月亮，接下来应该是什么？", "options": ["🌙", "⭐", "☀️"], "answer": 0}, {"prompt": "哪个不属于水果？", "speech": "找一找，哪一个不属于水果？", "options": ["🚗 汽车", "🍎 苹果", "🍌 香蕉"], "answer": 0}, {"prompt": "2, 4, 6, [ ? ]", "speech": "按规律填数字：2，4，6，下一个是几？", "options": ["8", "7", "9"], "answer": 0}, {"prompt": "10, 20, 30, [ ? ]", "speech": "按规律填数字：10，20，30，下一个是多少？", "options": ["40", "35", "50"], "answer": 0}, {"prompt": "哪个不是交通工具？", "speech": "找一找，哪一个不是交通工具？", "options": ["🥦 西兰花", "🚂 火车", "🚌 公交车"], "answer": 0}, {"prompt": "正方形有几条边？", "speech": "一个正方形一共有几条相等的边？", "options": ["4", "3", "5"], "answer": 0}, {"prompt": "一年有几个季节？", "speech": "春夏秋冬，一年一共有几个季节？", "options": ["4", "3", "5"], "answer": 0}, {"prompt": "一周有几天？", "speech": "星期一到星期日，一周一共有几天？", "options": ["7", "5", "6"], "answer": 0}, {"prompt": "时钟短针指 3 叫？", "speech": "长针指 12，短针指 3，现在是几点整？", "options": ["3点", "12点", "6点"], "answer": 0}, {"prompt": "大熊猫最爱吃？", "speech": "国宝大熊猫最喜欢吃什么？", "options": ["🎋 竹子", "🥩 骨头", "🧀 奶酪"], "answer": 0}], "L3": [{"prompt": "1, 3, 6, 10, [ ? ]", "speech": "找规律：1，3，6，10，下一个数字是多少？", "options": ["15", "12", "14"], "answer": 0}, {"prompt": "哪个不是行星？", "speech": "太阳系里，哪一个不是行星？", "options": ["🌙 月球", "🪐 土星", "🌍 地球"], "answer": 0}, {"prompt": "“光明”的反义词", "speech": "“光明”的反义词是什么？", "options": ["黑暗", "明亮", "阳光"], "answer": 0}, {"prompt": "三角形有几条边？", "speech": "一个三角形一共有几条边？", "options": ["3", "4", "5"], "answer": 0}, {"prompt": "1 小时等于多少分？", "speech": "一小时等于多少分钟？", "options": ["60", "100", "30"], "answer": 0}, {"prompt": "太阳从哪边升起？", "speech": "每天早上，太阳从哪个方向升起？", "options": ["东方", "西方", "北方"], "answer": 0}, {"prompt": "2, 4, 8, 16, [ ? ]", "speech": "找规律：2，4，8，16，下一个是多少？", "options": ["32", "24", "20"], "answer": 0}, {"prompt": "“谦虚”的反义词", "speech": "“谦虚”的反义词是什么？", "options": ["骄傲", "认真", "礼貌"], "answer": 0}, {"prompt": "直角是多少度？", "speech": "几何中，一个直角是多少度？", "options": ["90°", "180°", "60°"], "answer": 0}, {"prompt": "水在多少度结冰？", "speech": "在标准大气压下，水在摄氏多少度结冰？", "options": ["0℃", "100℃", "50℃"], "answer": 0}], "L4": [{"prompt": "1, 1, 2, 3, 5, [ ? ]", "speech": "斐波那契数列：1，1，2，3，5，下一个数是多少？", "options": ["8", "7", "9"], "answer": 0}, {"prompt": "三角形内角和", "speech": "任意一个平面三角形的内角和是多少度？", "options": ["180°", "360°", "90°"], "answer": 0}, {"prompt": "声音在真空中传播？", "speech": "物理学常识：声音能在真空中传播吗？", "options": ["不能", "能", "有时能"], "answer": 0}, {"prompt": "光速约每秒多少？", "speech": "光在真空中的传播速度大约是每秒多少万千米？", "options": ["30万千米", "3万千米", "300万千米"], "answer": 0}, {"prompt": "《水调歌头》作者", "speech": "名句“但愿人长久，千里共婵娟”的作者是谁？", "options": ["苏轼", "李白", "杜甫"], "answer": 0}, {"prompt": "正方形对角线关系", "speech": "正方形的两条对角线互相垂直且怎样？", "options": ["相等", "不相等", "平行"], "answer": 0}, {"prompt": "地球自转一周多久？", "speech": "地球自转一周大约需要多少小时？", "options": ["24小时", "12小时", "365小时"], "answer": 0}, {"prompt": "最小的两位质数", "speech": "数学常识：最小的两位质数是多少？", "options": ["11", "10", "13"], "answer": 0}, {"prompt": "《史记》的作者", "speech": "中国第一部纪传体通史《史记》的作者是谁？", "options": ["司马迁", "司马光", "班固"], "answer": 0}, {"prompt": "光年是什么单位？", "speech": "天文学中，“光年”是用来衡量什么的单位？", "options": ["距离", "时间", "速度"], "answer": 0}, {"prompt": "正六边形内角和", "speech": "一个正六边形的内角和是多少度？", "options": ["720°", "540°", "360°"], "answer": 0}, {"prompt": "人体最大的器官", "speech": "生物学常识：人体表面积最大的器官是什么？", "options": ["皮肤", "肝脏", "心脏"], "answer": 0}]};
-    const ENG_BANK = {"L1": [{"prompt": "Apple", "speech": "Apple 是哪一个水果？", "options": ["🍎", "🍌", "🍇"], "answer": 0}, {"prompt": "Cat", "speech": "Cat 是哪一只小动物？", "options": ["🐱", "🐶", "🐰"], "answer": 0}, {"prompt": "Dog", "speech": "Dog 是哪一只小动物？", "options": ["🐶", "🐱", "🐼"], "answer": 0}, {"prompt": "Star", "speech": "Star 是哪一个？", "options": ["⭐", "🌙", "☀️"], "answer": 0}, {"prompt": "Car", "speech": "Car 是哪一个交通工具？", "options": ["🚗", "🚌", "🚲"], "answer": 0}, {"prompt": "Banana", "speech": "Banana 是哪一个水果？", "options": ["🍌", "🍎", "🍓"], "answer": 0}, {"prompt": "Rabbit", "speech": "Rabbit 是哪一只小动物？", "options": ["🐰", "🐯", "🐸"], "answer": 0}, {"prompt": "Moon", "speech": "Moon 是哪一个？", "options": ["🌙", "☀️", "⭐"], "answer": 0}, {"prompt": "Book", "speech": "Book 是哪一个学习用品？", "options": ["📘", "✏️", "🎒"], "answer": 0}, {"prompt": "Milk", "speech": "Milk 是哪一种饮品？", "options": ["🥛", "🧃", "🍵"], "answer": 0}], "L2": [{"prompt": "Red", "speech": "英文单词 Red 代表什么颜色？", "options": ["🔴 红色", "🔵 蓝色", "🟢 绿色"], "answer": 0}, {"prompt": "Blue", "speech": "英文单词 Blue 代表什么颜色？", "options": ["🔵 蓝色", "🟡 黄色", "🔴 红色"], "answer": 0}, {"prompt": "Three", "speech": "英文单词 Three 是数字几？", "options": ["3", "2", "5"], "answer": 0}, {"prompt": "Seven", "speech": "英文单词 Seven 是数字几？", "options": ["7", "6", "8"], "answer": 0}, {"prompt": "Sun", "speech": "英文单词 Sun 是什么？", "options": ["☀️ 太阳", "🌧️ 下雨", "❄️ 下雪"], "answer": 0}, {"prompt": "Fish", "speech": "英文单词 Fish 是哪一个？", "options": ["🐟", "🐦", "🐢"], "answer": 0}, {"prompt": "Tree", "speech": "英文单词 Tree 是什么？", "options": ["🌳 大树", "🌸 花朵", "🍄 蘑菇"], "answer": 0}, {"prompt": "Water", "speech": "英文单词 Water 是什么意思？", "options": ["水", "火", "风"], "answer": 0}, {"prompt": "Happy", "speech": "英文单词 Happy 是什么心情？", "options": ["开心", "难过", "生气"], "answer": 0}, {"prompt": "Tiger", "speech": "英文单词 Tiger 是哪一只动物？", "options": ["🐯 老虎", "🦁 狮子", "🐘 大象"], "answer": 0}], "L3": [{"prompt": "“宇宙”的英文", "speech": "“宇宙”的英文单词是哪一个？", "options": ["Space", "Ocean", "Forest"], "answer": 0}, {"prompt": "Twelve", "speech": "英文单词 Twelve 是数字几？", "options": ["12", "20", "11"], "answer": 0}, {"prompt": "Twenty", "speech": "英文单词 Twenty 是数字几？", "options": ["20", "12", "30"], "answer": 0}, {"prompt": "Fast 的反义词", "speech": "Fast 的反义词是哪一个？", "options": ["Slow", "High", "Big"], "answer": 0}, {"prompt": "Robot 的意思", "speech": "英文单词 Robot 是什么意思？", "options": ["机器人", "小火箭", "宇航员"], "answer": 0}, {"prompt": "Library 的意思", "speech": "英文单词 Library 是什么地方？", "options": ["图书馆", "电影院", "动物园"], "answer": 0}, {"prompt": "Autumn 的意思", "speech": "英文单词 Autumn 是哪个季节？", "options": ["秋天", "春天", "冬天"], "answer": 0}, {"prompt": "Heavy 的反义词", "speech": "Heavy 的反义词是哪一个？", "options": ["Light", "Tall", "Long"], "answer": 0}, {"prompt": "Breakfast 的意思", "speech": "英文单词 Breakfast 是指什么？", "options": ["早餐", "午餐", "晚餐"], "answer": 0}, {"prompt": "Mountain 的意思", "speech": "英文单词 Mountain 是什么意思？", "options": ["高山", "河流", "沙漠"], "answer": 0}], "L4": [{"prompt": "Ancient 的意思", "speech": "初中词汇：Ancient 是什么意思？", "options": ["古老的", "现代的", "未来的"], "answer": 0}, {"prompt": "Enormous 的意思", "speech": "初中词汇：Enormous 是什么意思？", "options": ["巨大的", "微小的", "普通的"], "answer": 0}, {"prompt": "Fragile 的意思", "speech": "初中词汇：Fragile 是什么意思？", "options": ["易碎的", "坚固的", "沉重的"], "answer": 0}, {"prompt": "Courage 的意思", "speech": "初中词汇：Courage 是什么意思？", "options": ["勇气", "恐惧", "懒惰"], "answer": 0}, {"prompt": "Explore 的意思", "speech": "初中词汇：Explore 是什么意思？", "options": ["探索", "放弃", "隐藏"], "answer": 0}, {"prompt": "Gravity 的意思", "speech": "初中科学词汇：Gravity 是什么意思？", "options": ["重力", "浮力", "磁力"], "answer": 0}, {"prompt": "Temperature", "speech": "初中词汇：Temperature 是什么意思？", "options": ["温度", "湿度", "长度"], "answer": 0}, {"prompt": "Environment", "speech": "初中词汇：Environment 是什么意思？", "options": ["环境", "政府", "实验"], "answer": 0}, {"prompt": "Achieve 的意思", "speech": "初中词汇：Achieve 是什么意思？", "options": ["实现；达成", "失败；失去", "犹豫；怀疑"], "answer": 0}, {"prompt": "Necessary 的意思", "speech": "初中词汇：Necessary 是什么意思？", "options": ["必要的", "多余的", "危险的"], "answer": 0}, {"prompt": "Silent 的反义词", "speech": "初中词汇：Silent 的反义词是哪一个？", "options": ["Noisy", "Quiet", "Calm"], "answer": 0}, {"prompt": "Invent 的名词形式", "speech": "初中词性转换：动词 Invent 的名词形式是什么？", "options": ["Invention", "Inventoried", "Inventive"], "answer": 0}]};
+    const LOGIC_BANK = {"L1": [{"prompt": "🔴 🔵 🔴 [ ? ]", "speech": "红球、蓝球、红球，下一个是什么颜色？", "options": ["🔵", "🟡", "🟢"], "answer": 0}, {"prompt": "找出三角形", "speech": "请找出哪一个是三角形？", "options": ["🔺", "⬛", "⚪"], "answer": 0}, {"prompt": "哪一个更大？", "speech": "比一比，哪一个动物更大？", "options": ["🐘 大象", "🐜 蚂蚁", "🐝 蜜蜂"], "answer": 0}, {"prompt": "晚上有什么？", "speech": "白天有太阳，晚上有什么？", "options": ["🌙 月亮", "🌈 彩虹", "☀️ 太阳"], "answer": 0}, {"prompt": "谁在水里游？", "speech": "找一找，哪一个小动物在水里游泳？", "options": ["🐟 小鱼", "🐦 小鸟", "🐰 小兔"], "answer": 0}, {"prompt": "下雨要打什么？", "speech": "下雨天出门要打什么？", "options": ["☂️ 雨伞", "🕶️ 墨镜", "🧣 围巾"], "answer": 0}, {"prompt": "谁在天上飞？", "speech": "哪一个能在天上飞？", "options": ["✈️ 飞机", "🚢 轮船", "🚗 汽车"], "answer": 0}, {"prompt": "香蕉是什么颜色？", "speech": "成熟的香蕉是什么颜色的？", "options": ["🟡 黄色", "🔵 蓝色", "🟣 紫色"], "answer": 0}, {"prompt": "哪一个是圆形？", "speech": "请找出哪一个是圆形？", "options": ["⚪", "🔺", "⬛"], "answer": 0}, {"prompt": "冬天会下什么？", "speech": "寒冷的冬天常常会下什么？", "options": ["❄️ 雪花", "🌸 桃花", "🍉 西瓜"], "answer": 0}, {"prompt": "谁爱吃胡萝卜？", "speech": "猜一猜，哪一个小动物最爱吃胡萝卜？", "options": ["🐰 小兔", "🐯 老虎", "🦈 鲨鱼"], "answer": 0}, {"prompt": "哪一个是正方形？", "speech": "请找出哪一个是正方形？", "options": ["⬛", "🔺", "⚪"], "answer": 0}, {"prompt": "刷牙要用什么？", "speech": "每天早晚刷牙要用什么？", "options": ["🪥 牙刷", "🥄 勺子", "✂️ 剪刀"], "answer": 0}, {"prompt": "绿灯亮了怎么走？", "speech": "过马路时，绿灯亮了应该怎么做？", "options": ["安全通行", "原地停下", "闭眼乱跑"], "answer": 0}], "L2": [{"prompt": "⭐ ⭐ 🌙 ⭐ ⭐ [ ? ]", "speech": "星星、星星、月亮，接下来应该是什么？", "options": ["🌙", "⭐", "☀️"], "answer": 0}, {"prompt": "哪个不属于水果？", "speech": "找一找，哪一个不属于水果？", "options": ["🚗 汽车", "🍎 苹果", "🍌 香蕉"], "answer": 0}, {"prompt": "2, 4, 6, [ ? ]", "speech": "按规律填数字：2，4，6，下一个是几？", "options": ["8", "7", "9"], "answer": 0}, {"prompt": "10, 20, 30, [ ? ]", "speech": "按规律填数字：10，20，30，下一个是多少？", "options": ["40", "35", "50"], "answer": 0}, {"prompt": "哪个不是交通工具？", "speech": "找一找，哪一个不是交通工具？", "options": ["🥦 西兰花", "🚂 火车", "🚌 公交车"], "answer": 0}, {"prompt": "正方形有几条边？", "speech": "一个正方形一共有几条相等的边？", "options": ["4", "3", "5"], "answer": 0}, {"prompt": "一年有几个季节？", "speech": "春夏秋冬，一年一共有几个季节？", "options": ["4", "3", "5"], "answer": 0}, {"prompt": "一周有几天？", "speech": "星期一到星期日，一周一共有几天？", "options": ["7", "5", "6"], "answer": 0}, {"prompt": "时钟短针指 3 叫？", "speech": "长针指 12，短针指 3，现在是几点整？", "options": ["3点", "12点", "6点"], "answer": 0}, {"prompt": "大熊猫最爱吃？", "speech": "国宝大熊猫最喜欢吃什么？", "options": ["🎋 竹子", "🥩 骨头", "🧀 奶酪"], "answer": 0}, {"prompt": "1, 3, 5, 7, [ ? ]", "speech": "按规律填单数：1，3，5，7，下一个是几？", "options": ["9", "8", "10"], "answer": 0}, {"prompt": "一年有几个月？", "speech": "日历上，一年一共有几个月？", "options": ["12个月", "10个月", "24个月"], "answer": 0}, {"prompt": "哪一个最轻？", "speech": "比一比，哪一个东西最轻？", "options": ["🪶 羽毛", "🪨 石头", "🍉 西瓜"], "answer": 0}, {"prompt": "消防车是什么颜色？", "speech": "紧急救援的消防车通常是什么颜色？", "options": ["🔴 红色", "🟢 绿色", "🟣 紫色"], "answer": 0}], "L3": [{"prompt": "1, 3, 6, 10, [ ? ]", "speech": "找规律：1，3，6，10，下一个数字是多少？", "options": ["15", "12", "14"], "answer": 0}, {"prompt": "哪个不是行星？", "speech": "太阳系里，哪一个不是行星？", "options": ["🌙 月球", "🪐 土星", "🌍 地球"], "answer": 0}, {"prompt": "“光明”的反义词", "speech": "“光明”的反义词是什么？", "options": ["黑暗", "明亮", "阳光"], "answer": 0}, {"prompt": "三角形有几条边？", "speech": "一个三角形一共有几条边？", "options": ["3", "4", "5"], "answer": 0}, {"prompt": "1 小时等于多少分？", "speech": "一小时等于多少分钟？", "options": ["60", "100", "30"], "answer": 0}, {"prompt": "太阳从哪边升起？", "speech": "每天早上，太阳从哪个方向升起？", "options": ["东方", "西方", "北方"], "answer": 0}, {"prompt": "2, 4, 8, 16, [ ? ]", "speech": "找规律：2，4，8，16，下一个是多少？", "options": ["32", "24", "20"], "answer": 0}, {"prompt": "“谦虚”的反义词", "speech": "“谦虚”的反义词是什么？", "options": ["骄傲", "认真", "礼貌"], "answer": 0}, {"prompt": "直角是多少度？", "speech": "几何中，一个直角是多少度？", "options": ["90°", "180°", "60°"], "answer": 0}, {"prompt": "水在多少度结冰？", "speech": "在标准大气压下，水在摄氏多少度结冰？", "options": ["0℃", "100℃", "50℃"], "answer": 0}, {"prompt": "1 米等于多少厘米？", "speech": "长度单位换算：1 米等于多少厘米？", "options": ["100", "10", "1000"], "answer": 0}, {"prompt": "指南针红针指哪？", "speech": "指南针红色指针通常指向哪个方向？", "options": ["南方", "东方", "西方"], "answer": 0}, {"prompt": "“成功”的反义词", "speech": "“成功”的反义词是什么？", "options": ["失败", "胜利", "努力"], "answer": 0}, {"prompt": "一周有几个小时？", "speech": "1 天 24 小时，2 天一共有多少小时？", "options": ["48小时", "36小时", "24小时"], "answer": 0}], "L4": [{"prompt": "1, 1, 2, 3, 5, [ ? ]", "speech": "斐波那契数列：1，1，2，3，5，下一个数是多少？", "options": ["8", "7", "9"], "answer": 0}, {"prompt": "三角形内角和", "speech": "任意一个平面三角形的内角和是多少度？", "options": ["180°", "360°", "90°"], "answer": 0}, {"prompt": "声音在真空中传播？", "speech": "物理学常识：声音能在真空中传播吗？", "options": ["不能", "能", "有时能"], "answer": 0}, {"prompt": "光速约每秒多少？", "speech": "光在真空中的传播速度大约是每秒多少万千米？", "options": ["30万千米", "3万千米", "300万千米"], "answer": 0}, {"prompt": "《水调歌头》作者", "speech": "名句“但愿人长久，千里共婵娟”的作者是谁？", "options": ["苏轼", "李白", "杜甫"], "answer": 0}, {"prompt": "正方形对角线关系", "speech": "正方形的两条对角线互相垂直且怎样？", "options": ["相等", "不相等", "平行"], "answer": 0}, {"prompt": "地球自转一周多久？", "speech": "地球自转一周大约需要多少小时？", "options": ["24小时", "12小时", "365小时"], "answer": 0}, {"prompt": "最小的两位质数", "speech": "数学常识：最小的两位质数是多少？", "options": ["11", "10", "13"], "answer": 0}, {"prompt": "《史记》的作者", "speech": "中国第一部纪传体通史《史记》的作者是谁？", "options": ["司马迁", "司马光", "班固"], "answer": 0}, {"prompt": "光年是什么单位？", "speech": "天文学中，“光年”是用来衡量什么的单位？", "options": ["距离", "时间", "速度"], "answer": 0}, {"prompt": "正六边形内角和", "speech": "一个正六边形的内角和是多少度？", "options": ["720°", "540°", "360°"], "answer": 0}, {"prompt": "人体最大的器官", "speech": "生物学常识：人体表面积最大的器官是什么？", "options": ["皮肤", "肝脏", "心脏"], "answer": 0}, {"prompt": "标准大气压水沸点", "speech": "在标准大气压下，纯净水的沸点是多少摄氏度？", "options": ["100℃", "0℃", "80℃"], "answer": 0}, {"prompt": "圆周率 π 约等于", "speech": "数学中，圆周率 π 保留两位小数约等于多少？", "options": ["3.14", "3.41", "3.12"], "answer": 0}]};
+    const ENG_BANK = {"L1": [{"prompt": "Apple", "speech": "Apple 是哪一个水果？", "options": ["🍎", "🍌", "🍇"], "answer": 0}, {"prompt": "Cat", "speech": "Cat 是哪一只小动物？", "options": ["🐱", "🐶", "🐰"], "answer": 0}, {"prompt": "Dog", "speech": "Dog 是哪一只小动物？", "options": ["🐶", "🐱", "🐼"], "answer": 0}, {"prompt": "Star", "speech": "Star 是哪一个？", "options": ["⭐", "🌙", "☀️"], "answer": 0}, {"prompt": "Car", "speech": "Car 是哪一个交通工具？", "options": ["🚗", "🚌", "🚲"], "answer": 0}, {"prompt": "Banana", "speech": "Banana 是哪一个水果？", "options": ["🍌", "🍎", "🍓"], "answer": 0}, {"prompt": "Rabbit", "speech": "Rabbit 是哪一只小动物？", "options": ["🐰", "🐯", "🐸"], "answer": 0}, {"prompt": "Moon", "speech": "Moon 是哪一个？", "options": ["🌙", "☀️", "⭐"], "answer": 0}, {"prompt": "Book", "speech": "Book 是哪一个学习用品？", "options": ["📘", "✏️", "🎒"], "answer": 0}, {"prompt": "Milk", "speech": "Milk 是哪一种饮品？", "options": ["🥛", "🧃", "🍵"], "answer": 0}, {"prompt": "Bird", "speech": "Bird 是哪一只小动物？", "options": ["🐦", "🐟", "🐢"], "answer": 0}, {"prompt": "Flower", "speech": "Flower 是哪一个？", "options": ["🌸", "🌳", "🍄"], "answer": 0}, {"prompt": "Bus", "speech": "Bus 是哪一个交通工具？", "options": ["🚌", "✈️", "🚢"], "answer": 0}, {"prompt": "Egg", "speech": "Egg 是哪一种食物？", "options": ["🥚", "🍞", "🍕"], "answer": 0}], "L2": [{"prompt": "Red", "speech": "英文单词 Red 代表什么颜色？", "options": ["🔴 红色", "🔵 蓝色", "🟢 绿色"], "answer": 0}, {"prompt": "Blue", "speech": "英文单词 Blue 代表什么颜色？", "options": ["🔵 蓝色", "🟡 黄色", "🔴 红色"], "answer": 0}, {"prompt": "Three", "speech": "英文单词 Three 是数字几？", "options": ["3", "2", "5"], "answer": 0}, {"prompt": "Seven", "speech": "英文单词 Seven 是数字几？", "options": ["7", "6", "8"], "answer": 0}, {"prompt": "Sun", "speech": "英文单词 Sun 是什么？", "options": ["☀️ 太阳", "🌧️ 下雨", "❄️ 下雪"], "answer": 0}, {"prompt": "Fish", "speech": "英文单词 Fish 是哪一个？", "options": ["🐟", "🐦", "🐢"], "answer": 0}, {"prompt": "Tree", "speech": "英文单词 Tree 是什么？", "options": ["🌳 大树", "🌸 花朵", "🍄 蘑菇"], "answer": 0}, {"prompt": "Water", "speech": "英文单词 Water 是什么意思？", "options": ["水", "火", "风"], "answer": 0}, {"prompt": "Happy", "speech": "英文单词 Happy 是什么心情？", "options": ["开心", "难过", "生气"], "answer": 0}, {"prompt": "Tiger", "speech": "英文单词 Tiger 是哪一只动物？", "options": ["🐯 老虎", "🦁 狮子", "🐘 大象"], "answer": 0}, {"prompt": "Green", "speech": "英文单词 Green 代表什么颜色？", "options": ["🟢 绿色", "🟡 黄色", "🔵 蓝色"], "answer": 0}, {"prompt": "Ten", "speech": "英文单词 Ten 是数字几？", "options": ["10", "8", "9"], "answer": 0}, {"prompt": "School", "speech": "英文单词 School 是什么地方？", "options": ["学校", "公园", "医院"], "answer": 0}, {"prompt": "Friend", "speech": "英文单词 Friend 是什么意思？", "options": ["朋友", "老师", "医生"], "answer": 0}], "L3": [{"prompt": "“宇宙”的英文", "speech": "“宇宙”的英文单词是哪一个？", "options": ["Space", "Ocean", "Forest"], "answer": 0}, {"prompt": "Twelve", "speech": "英文单词 Twelve 是数字几？", "options": ["12", "20", "11"], "answer": 0}, {"prompt": "Twenty", "speech": "英文单词 Twenty 是数字几？", "options": ["20", "12", "30"], "answer": 0}, {"prompt": "Fast 的反义词", "speech": "Fast 的反义词是哪一个？", "options": ["Slow", "High", "Big"], "answer": 0}, {"prompt": "Robot 的意思", "speech": "英文单词 Robot 是什么意思？", "options": ["机器人", "小火箭", "宇航员"], "answer": 0}, {"prompt": "Library 的意思", "speech": "英文单词 Library 是什么地方？", "options": ["图书馆", "电影院", "动物园"], "answer": 0}, {"prompt": "Autumn 的意思", "speech": "英文单词 Autumn 是哪个季节？", "options": ["秋天", "春天", "冬天"], "answer": 0}, {"prompt": "Heavy 的反义词", "speech": "Heavy 的反义词是哪一个？", "options": ["Light", "Tall", "Long"], "answer": 0}, {"prompt": "Breakfast 的意思", "speech": "英文单词 Breakfast 是指什么？", "options": ["早餐", "午餐", "晚餐"], "answer": 0}, {"prompt": "Mountain 的意思", "speech": "英文单词 Mountain 是什么意思？", "options": ["高山", "河流", "沙漠"], "answer": 0}, {"prompt": "Spring 的意思", "speech": "英文单词 Spring 是哪个季节？", "options": ["春天", "夏天", "秋天"], "answer": 0}, {"prompt": "Expensive 反义词", "speech": "Expensive 的反义词是哪一个？", "options": ["Cheap", "Clean", "Clear"], "answer": 0}, {"prompt": "Hospital 的意思", "speech": "英文单词 Hospital 是什么地方？", "options": ["医院", "超市", "车站"], "answer": 0}, {"prompt": "Weather 的意思", "speech": "英文单词 Weather 是什么意思？", "options": ["天气", "星期", "季节"], "answer": 0}], "L4": [{"prompt": "Ancient 的意思", "speech": "初中词汇：Ancient 是什么意思？", "options": ["古老的", "现代的", "未来的"], "answer": 0}, {"prompt": "Enormous 的意思", "speech": "初中词汇：Enormous 是什么意思？", "options": ["巨大的", "微小的", "普通的"], "answer": 0}, {"prompt": "Fragile 的意思", "speech": "初中词汇：Fragile 是什么意思？", "options": ["易碎的", "坚固的", "沉重的"], "answer": 0}, {"prompt": "Courage 的意思", "speech": "初中词汇：Courage 是什么意思？", "options": ["勇气", "恐惧", "懒惰"], "answer": 0}, {"prompt": "Explore 的意思", "speech": "初中词汇：Explore 是什么意思？", "options": ["探索", "放弃", "隐藏"], "answer": 0}, {"prompt": "Gravity 的意思", "speech": "初中科学词汇：Gravity 是什么意思？", "options": ["重力", "浮力", "磁力"], "answer": 0}, {"prompt": "Temperature", "speech": "初中词汇：Temperature 是什么意思？", "options": ["温度", "湿度", "长度"], "answer": 0}, {"prompt": "Environment", "speech": "初中词汇：Environment 是什么意思？", "options": ["环境", "政府", "实验"], "answer": 0}, {"prompt": "Achieve 的意思", "speech": "初中词汇：Achieve 是什么意思？", "options": ["实现；达成", "失败；失去", "犹豫；怀疑"], "answer": 0}, {"prompt": "Necessary 的意思", "speech": "初中词汇：Necessary 是什么意思？", "options": ["必要的", "多余的", "危险的"], "answer": 0}, {"prompt": "Silent 的反义词", "speech": "初中词汇：Silent 的反义词是哪一个？", "options": ["Noisy", "Quiet", "Calm"], "answer": 0}, {"prompt": "Invent 的名词形式", "speech": "初中词性转换：动词 Invent 的名词形式是什么？", "options": ["Invention", "Inventoried", "Inventive"], "answer": 0}, {"prompt": "Protect 的意思", "speech": "初中词汇：Protect 是什么意思？", "options": ["保护", "破坏", "拒绝"], "answer": 0}, {"prompt": "Knowledge 的意思", "speech": "初中词汇：Knowledge 是什么意思？", "options": ["知识", "力量", "习惯"], "answer": 0}]};
 
     function buildMechaSVG(m) {
       const wing = m.team === 'fairy'
@@ -1532,10 +1577,25 @@
     }
 
     /* ================= 全局状态与存档 ================= */
+    const CAMPAIGN_STAGES = [
+      { stage: 1,  bossId: 0,  diff: 'L1', title: '第1关 · 音速前哨 (L1启蒙)' },
+      { stage: 2,  bossId: 3,  diff: 'L1', title: '第2关 · 星梦花园 (L1启蒙)' },
+      { stage: 3,  bossId: 6,  diff: 'L2', title: '第3关 · 蓝波警备线 (L2进阶)' },
+      { stage: 4,  bossId: 12, diff: 'L2', title: '第4关 · 竹林功夫殿 (L2进阶)' },
+      { stage: 5,  bossId: 1,  diff: 'L3', title: '第5关 · 极光云海 (L3小学)' },
+      { stage: 6,  bossId: 8,  diff: 'L3', title: '第6关 · 泰坦重工城 (L3小学)' },
+      { stage: 7,  bossId: 13, diff: 'L3', title: '第7关 · 黄金狮王座 (L3小学)' },
+      { stage: 8,  bossId: 9,  diff: 'L4', title: '第8关 · 红莲熔岩域 (L4初中)' },
+      { stage: 9,  bossId: 18, diff: 'L4', title: '第9关 · 银河领主殿 (L4初中)' },
+      { stage: 10, bossId: 19, diff: 'L4', title: '第10关 · 时空终极试炼 (L4初中)' }
+    ];
+
     const state = {
       mode: 'pvp',
       pickTarget: 1,
       stars: parseInt(localStorage.getItem('smc_stars') || '25', 10),
+      campaignStage: parseInt(localStorage.getItem('smc_stage') || '1', 10),
+      campaignClearedTotal: parseInt(localStorage.getItem('smc_cleared') || '0', 10),
       p1: { charId: 0, diff: 'L1', subj: 'all', customImg: null, hp: 100, sp: 0, score: 0, correct: 0, locked: false, q: null },
       p2: { charId: 3, diff: 'L1', subj: 'all', customImg: null, hp: 100, sp: 0, score: 0, correct: 0, locked: false, q: null },
       wrongLogs: [],
@@ -1570,7 +1630,44 @@
       state.mode = m;
       document.getElementById('mode-pvp').classList.toggle('active', m === 'pvp');
       document.getElementById('mode-pve').classList.toggle('active', m === 'pve');
-      document.getElementById('p2-role-label').textContent = m === 'pve' ? '2P 电脑 AI' : '2P 红方';
+      document.getElementById('p2-role-label').textContent = m === 'pve' ? '守关 Boss (AI)' : '2P 红方';
+      const stageBtn = document.getElementById('stage-badge-btn');
+      const startBtn = document.getElementById('main-start-btn');
+      if (m === 'pve') {
+        stageBtn.classList.remove('hidden');
+        syncCampaignStageUI();
+        startBtn.textContent = `开始第 ${state.campaignStage} 关！`;
+      } else {
+        stageBtn.classList.add('hidden');
+        startBtn.textContent = '开始对决 FIGHT!';
+      }
+    }
+
+    function syncCampaignStageUI() {
+      const idx = Math.max(0, Math.min(9, state.campaignStage - 1));
+      const cfg = CAMPAIGN_STAGES[idx];
+      state.p2.charId = cfg.bossId;
+      state.p2.customImg = null;
+      setPlayerDiff(1, cfg.diff);
+      setPlayerDiff(2, cfg.diff);
+      document.getElementById('stage-badge-btn').textContent = `🚩 闯关：第 ${state.campaignStage}/10 关 (已通 ${state.campaignClearedTotal}/100 题)`;
+      document.getElementById('main-start-btn').textContent = `挑战第 ${state.campaignStage} 关！`;
+      refreshSelectUI();
+    }
+
+    function resetCampaignStage() {
+      state.campaignStage = 1;
+      state.campaignClearedTotal = 0;
+      localStorage.setItem('smc_stage', '1');
+      localStorage.setItem('smc_cleared', '0');
+      syncCampaignStageUI();
+    }
+
+    function skipQuestion(p) {
+      if (!state.inBattle) return;
+      const pObj = p === 1 ? state.p1 : state.p2;
+      if (pObj.locked) return;
+      nextQuestion(p, true);
     }
 
     function togglePickTarget() {
@@ -1670,10 +1767,14 @@
       deck.classList.toggle('single-pve', state.mode === 'pve');
       deck.classList.toggle('dual-pvp', state.mode === 'pvp');
 
+      if (state.mode === 'pve') {
+        const cfg = CAMPAIGN_STAGES[Math.max(0, Math.min(9, state.campaignStage - 1))];
+        state.p2.charId = cfg.bossId;
+      }
       const m1 = ROSTER[state.p1.charId];
       const m2 = ROSTER[state.p2.charId];
       document.getElementById('hud-p1-name').textContent = `1P ${m1.name}`;
-      document.getElementById('hud-p2-name').textContent = `${state.mode === 'pve' ? 'AI' : '2P'} ${m2.name}`;
+      document.getElementById('hud-p2-name').textContent = `${state.mode === 'pve' ? `第${state.campaignStage}关 Boss·` : '2P '}${m2.name}`;
       document.getElementById('battle-art-1p').innerHTML = getArtHTML(state.p1);
       document.getElementById('battle-art-2p').innerHTML = getArtHTML(state.p2);
 
@@ -1693,7 +1794,9 @@
       nextQuestion(1, true);
 
       const toast = document.getElementById('duel-toast');
-      toast.textContent = `1P ${m1.name}  VS  ${state.mode === 'pve' ? 'AI' : '2P'} ${m2.name} · 10题对决开始！`;
+      toast.textContent = state.mode === 'pve'
+        ? `🚩 第 ${state.campaignStage} / 10 关 · 迎战 ${m2.name} (本关10题)！`
+        : `1P ${m1.name}  VS  2P ${m2.name} · 10题对决开始！`;
       toast.classList.add('show');
       setTimeout(() => toast.classList.remove('show'), 1400);
 
@@ -1721,14 +1824,20 @@
     function nextQuestion(p, shouldSpeak = true) {
       const pObj = p === 1 ? state.p1 : state.p2;
       pObj.q = generateQuestion(pObj.diff, pObj.subj, p);
-      document.getElementById(`q${p}-prompt`).textContent = pObj.q.prompt;
+      const promptEl = document.getElementById(`q${p}-prompt`);
+      promptEl.textContent = pObj.q.prompt;
+      promptEl.classList.remove('prompt-med', 'prompt-long');
+      const pLen = pObj.q.prompt.length;
+      if (pLen >= 16) promptEl.classList.add('prompt-long');
+      else if (pLen >= 9) promptEl.classList.add('prompt-med');
 
       const row = document.getElementById(`q${p}-answers`);
       const keys = p === 1 ? ['A', 'S', 'D'] : ['J', 'K', 'L'];
       Array.from(row.children).forEach((btn, idx) => {
         const optText = pObj.q.options[idx];
-        btn.classList.remove('correct-flash', 'wrong-flash', 'text-opt');
-        if (optText.length >= 4) btn.classList.add('text-opt');
+        btn.classList.remove('correct-flash', 'wrong-flash', 'text-opt', 'long-opt');
+        if (optText.length >= 7) btn.classList.add('long-opt');
+        else if (optText.length >= 3) btn.classList.add('text-opt');
         btn.innerHTML = `${optText}<span class="key-tip">${keys[idx]}</span>`;
       });
 
@@ -1749,7 +1858,9 @@
       }
       document.getElementById('q1-combo').textContent = `已答对: ${state.p1.correct} / 10 题 · 能量 ${state.p1.sp}/3`;
       document.getElementById('q2-combo').textContent = `已答对: ${state.p2.correct} / 10 题 · 能量 ${state.p2.sp}/3`;
-      document.getElementById('round-progress').textContent = `1P ${state.p1.correct}题 : ${state.p2.correct}题 (10题制)`;
+      document.getElementById('round-progress').textContent = state.mode === 'pve'
+        ? `第 ${state.campaignStage}/10 关 · 本关 ${state.p1.correct}/10 题 (总计 ${Math.min(100, (state.campaignStage - 1) * 10 + state.p1.correct)}/100 题)`
+        : `1P ${state.p1.correct}题 : ${state.p2.correct}题 (10题制)`;
     }
 
     function submitAnswer(p, idx) {
@@ -1855,6 +1966,26 @@
       const earned = winnerP === 1 ? 5 : 2;
       state.stars += earned;
       updateStarUI();
+
+      const nextBtn = document.getElementById('modal-next-btn');
+      if (state.mode === 'pve' && winnerP === 1) {
+        state.campaignClearedTotal = Math.min(100, Math.max(state.campaignClearedTotal, state.campaignStage * 10));
+        localStorage.setItem('smc_cleared', String(state.campaignClearedTotal));
+        if (state.campaignStage < 10) {
+          state.campaignStage += 1;
+          localStorage.setItem('smc_stage', String(state.campaignStage));
+          document.getElementById('winner-text').textContent = `🎉 第 ${state.campaignStage - 1} 关通关！(累计 ${state.campaignClearedTotal}/100 题)`;
+          nextBtn.textContent = `进入第 ${state.campaignStage} 关 ▶`;
+          syncCampaignStageUI();
+        } else {
+          document.getElementById('winner-text').textContent = `👑 恭喜完成全部 10 关 · 100 题大通关！`;
+          nextBtn.textContent = '重新从第1关挑战';
+          state.campaignStage = 1;
+          localStorage.setItem('smc_stage', '1');
+        }
+      } else {
+        nextBtn.textContent = state.mode === 'pve' ? `重新挑战第 ${state.campaignStage} 关` : '再来一局';
+      }
 
       document.getElementById('result-stats').innerHTML = `
         <div class="stat-box">
