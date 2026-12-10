@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="星际机甲格斗王" />
+  <title>星际机甲格斗王 | STAR MECHA CLASH</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: manipulation;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: #070b19;
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    }
+
+    .hidden { display: none !important; }
+
+    /* ================= 1. 选人界面 (Select Screen) ================= */
+    #select-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: max(12px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+      background: radial-gradient(circle at 50% 25%, #162347 0%, #090e21 65%, #050814 100%);
+    }
+
+    .sel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: 48px;
+    }
+
+    .sel-title {
+      font-size: clamp(20px, 2.4vw, 30px);
+      font-weight: 900;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, #38bdf8, #fde047, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 2px 12px rgba(56, 189, 248, 0.25);
+    }
+
+    .mode-switch {
+      display: flex;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.8);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: #0284c7;
+      color: #fff;
+    }
+
+    .star-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #fde047;
+      background: rgba(15, 23, 42, 0.85);
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+    }
+
+    /* 主体三栏：1P预览 + 20机甲网格 + 2P预览 */
+    .sel-main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 24% 1fr 24%;
+      gap: 16px;
+      align-items: center;
+      min-height: 0;
+      padding: 8px 0;
+    }
+
+    .preview-panel {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px;
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 2px solid rgba(56, 189, 248, 0.4);
+    }
+
+    .preview-panel.p2 {
+      border-color: rgba(244, 114, 182, 0.4);
+    }
+
+    .player-tag {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 900;
+      font-size: 16px;
+    }
+
+    .p1-color { color: #38bdf8; }
+    .p2-color { color: #f472b6; }
+
+    .mecha-art-box {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+      position: relative;
+    }
+
+    .mecha-art-box svg, .mecha-art-box img {
+      max-width: 90%;
+      max-height: 90%;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.6));
+    }
+
+    .preview-panel.p2 .mecha-art-box svg,
+    .preview-panel.p2 .mecha-art-box img {
+      transform: scaleX(-1);
+    }
+
+    .mecha-name-display {
+      font-size: clamp(16px, 1.6vw, 22px);
+      font-weight: 900;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .cfg-group {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cfg-row {
+      display: flex;
+      gap: 4px;
+      justify-content: center;
+    }
+
+    .pill-btn {
+      flex: 1;
+      padding: 5px 4px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(30, 41, 59, 0.8);
+      color: #cbd5e1;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .pill-btn.active {
+      background: #0284c7;
+      border-color: #38bdf8;
+      color: #fff;
+    }
+
+    .preview-panel.p2 .pill-btn.active {
+      background: #db2777;
+      border-color: #f472b6;
+    }
+
+    .upload-label {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      padding: 5px 8px;
+      font-size: 12px;
+      color: #94a3b8;
+      border: 1px dashed rgba(148, 163, 184, 0.4);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* 中央 4x5 机甲网格 */
+    .roster-grid {
+      height: 100%;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+      gap: 8px;
+      min-height: 0;
+    }
+
+    .roster-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 2px solid rgba(71, 85, 105, 0.5);
+      cursor: pointer;
+      padding: 4px;
+      overflow: hidden;
+    }
+
+    .roster-card svg, .roster-card img {
+      width: 68%;
+      height: 68%;
+      object-fit: contain;
+    }
+
+    .roster-card span {
+      font-size: clamp(10px, 1vw, 12px);
+      font-weight: 800;
+      color: #e2e8f0;
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+
+    .roster-card.sel-1p {
+      border-color: #38bdf8;
+      box-shadow: inset 0 0 14px rgba(56, 189, 248, 0.45);
+    }
+
+    .roster-card.sel-2p {
+      border-color: #f472b6;
+      box-shadow: inset 0 0 14px rgba(244, 114, 182, 0.45);
+    }
+
+    .roster-card.sel-both {
+      border-color: #fde047;
+      box-shadow: inset 0 0 16px rgba(250, 204, 21, 0.5);
+    }
+
+    .cursor-badge {
+      position: absolute;
+      top: 3px;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    .badge-1p { left: 3px; background: #0284c7; color: #fff; }
+    .badge-2p { right: 3px; background: #db2777; color: #fff; }
+
+    /* 底部开战栏 */
+    .sel-footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      height: 54px;
+    }
+
+    .target-btn {
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.85);
+      color: #cbd5e1;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .start-btn {
+      padding: 12px 44px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(90deg, #0284c7, #2563eb, #db2777);
+      color: #fff;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.45);
+    }
+
+    .start-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* ================= 2. 战斗界面 (Battle Screen: 12% / 44% / 44%) ================= */
+    #battle-screen {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100dvh;
+      background: #060a17;
+    }
+
+    /* 顶部 12% HUD */
+    .hud-top {
+      height: 12%;
+      min-height: 66px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+      padding: max(6px, env(safe-area-inset-top)) 20px 4px;
+      background: #090e20;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+      z-index: 5;
+    }
+
+    .hud-side {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .hud-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: clamp(13px, 1.3vw, 17px);
+      font-weight: 900;
+    }
+
+    .hp-track {
+      width: 100%;
+      height: 16px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .hp-fill {
+      height: 100%;
+      width: 100%;
+      transition: width 0.25s ease-out;
+    }
+
+    .hp-1p { background: linear-gradient(90deg, #0284c7, #38bdf8); }
+    .hp-2p { background: linear-gradient(270deg, #db2777, #f472b6); float: right; }
+
+    .sp-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .hud-side.right .sp-row {
+      justify-content: flex-end;
+    }
+
+    .sp-pip {
+      height: 10px;
+      width: 44px;
+      border-radius: 4px;
+      background: #1e293b;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+    }
+
+    .sp-pip.filled {
+      background: linear-gradient(90deg, #f59e0b, #fde047);
+      box-shadow: 0 0 8px rgba(250, 204, 21, 0.75);
+    }
+
+    .hud-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .vs-badge {
+      font-size: clamp(20px, 2.2vw, 28px);
+      font-weight: 900;
+      color: #fde047;
+      letter-spacing: 2px;
+      line-height: 1;
+    }
+
+    .hud-ctrl-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .back-mini-btn {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.8);
+      color: #cbd5e1;
+      cursor: pointer;
+    }
+
+    .back-mini-btn.voice-on {
+      border-color: #38bdf8;
+      color: #38bdf8;
+    }
+
+    /* 中部 44% 100%静止稳固的深空星际擂台 */
+    .arena-stage {
+      position: relative;
+      height: 44%;
+      width: 100%;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 22% 28%, rgba(56, 189, 248, 0.14) 0%, transparent 32%),
+        radial-gradient(circle at 78% 28%, rgba(244, 114, 182, 0.14) 0%, transparent 32%),
+        linear-gradient(180deg, #070c1d 0%, #0e1836 68%, #152247 100%);
+      border-bottom: 2px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .arena-planet {
+      position: absolute;
+      top: 8%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #38bdf8 0%, #1d4ed8 55%, #0f172a 100%);
+      opacity: 0.22;
+      pointer-events: none;
+    }
+
+    .arena-floor {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 26%;
+      background: linear-gradient(180deg, #162447 0%, #0b132b 100%);
+      border-top: 2px solid rgba(56, 189, 248, 0.35);
+      pointer-events: none;
+    }
+
+    .arena-floor::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(90deg, rgba(56, 189, 248, 0.12) 1px, transparent 1px);
+      background-size: 64px 100%;
+    }
+
+    .fighter-slot {
+      position: absolute;
+      bottom: 12%;
+      width: clamp(140px, 19vw, 230px);
+      height: clamp(140px, 31vh, 235px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), filter 0.12s;
+      z-index: 3;
+    }
+
+    #fighter-1p { left: 16%; }
+    #fighter-2p { right: 16%; }
+
+    .fighter-slot.idle-breathe {
+      animation: gentleBreathe 2.8s ease-in-out infinite;
+    }
+
+    @keyframes gentleBreathe {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    #fighter-1p.attack-dash {
+      transform: translateX(34vw) scale(1.08) !important;
+      z-index: 6;
+    }
+
+    #fighter-2p.attack-dash {
+      transform: translateX(-34vw) scale(1.08) !important;
+      z-index: 6;
+    }
+
+    .fighter-slot.hit-flash {
+      filter: brightness(2.4) saturate(0.2);
+      transform: translateX(-18px) rotate(-5deg) !important;
+    }
+
+    #fighter-2p.hit-flash {
+      transform: translateX(18px) rotate(5deg) !important;
+    }
+
+    .fighter-slot.overheat-dim {
+      filter: grayscale(0.85) brightness(0.6);
+    }
+
+    .fighter-visual {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .fighter-visual svg, .fighter-visual img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.65));
+    }
+
+    #fighter-2p .fighter-visual svg,
+    #fighter-2p .fighter-visual img {
+      transform: scaleX(-1);
+    }
+
+    .slash-arc {
+      position: absolute;
+      top: 28%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.6);
+      width: 210px;
+      height: 210px;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 7;
+    }
+
+    .slash-arc.show {
+      animation: slashPop 0.34s ease-out forwards;
+    }
+
+    @keyframes slashPop {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.7); }
+      60% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(1.25); }
+    }
+
+    .dmg-popup {
+      position: absolute;
+      top: 22%;
+      font-size: clamp(26px, 3.2vw, 40px);
+      font-weight: 900;
+      color: #fde047;
+      text-shadow: 0 3px 0 #991b1b, 0 0 14px rgba(250, 204, 21, 0.8);
+      pointer-events: none;
+      opacity: 0;
+      z-index: 8;
+    }
+
+    .dmg-popup.show {
+      animation: dmgFloat 0.65s ease-out forwards;
+    }
+
+    @keyframes dmgFloat {
+      0% { opacity: 1; transform: translateY(10px) scale(0.8); }
+      30% { opacity: 1; transform: translateY(-10px) scale(1.15); }
+      100% { opacity: 0; transform: translateY(-34px) scale(1); }
+    }
+
+    #super-banner {
+      position: absolute;
+      inset: 0;
+      background: rgba(6, 10, 23, 0.86);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      z-index: 15;
+      pointer-events: none;
+    }
+
+    #super-banner .super-art {
+      width: 195px;
+      height: 195px;
+    }
+
+    #super-banner .super-art svg,
+    #super-banner .super-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .super-text-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .super-kicker {
+      font-size: 18px;
+      font-weight: 900;
+      color: #38bdf8;
+      letter-spacing: 3px;
+    }
+
+    .super-title {
+      font-size: clamp(32px, 4.5vw, 54px);
+      font-weight: 900;
+      color: #fde047;
+      text-shadow: 0 4px 0 #b45309;
+      letter-spacing: 2px;
+    }
+
+    /* ================= 底部 44% 超大题干 + 巨无霸无底色直接点选双人答题区 ================= */
+    .quiz-deck {
+      height: 44%;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 2px 1fr;
+      background: #070b19;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .deck-divider {
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.45), rgba(244, 114, 182, 0.45));
+    }
+
+    .player-quiz-zone {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 16px 12px;
+    }
+
+    .quiz-meta {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 800;
+      color: #94a3b8;
+    }
+
+    /* 超大号题干（点击可重听语音解说） */
+    .question-prompt-wrap {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    .question-prompt {
+      text-align: center;
+      font-size: clamp(36px, 4.8vw, 64px);
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: 1.5px;
+      line-height: 1.15;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.65);
+    }
+
+    .speak-icon {
+      font-size: clamp(22px, 2.6vw, 32px);
+      opacity: 0.75;
+      flex-shrink: 0;
+    }
+
+    .question-prompt-wrap:active .speak-icon {
+      transform: scale(1.2);
+      opacity: 1;
+    }
+
+    /* 巨无霸答案区：彻底无方块底色，超大字号直接点选 */
+    .answers-row {
+      width: 100%;
+      height: 50%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      align-items: center;
+    }
+
+    .clean-answer-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      background: transparent;
+      border: none;
+      outline: none;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #f8fafc;
+      font-size: clamp(50px, 6.4vw, 86px);
+      font-weight: 900;
+      line-height: 1.05;
+      transition: transform 0.08s ease, color 0.12s ease, text-shadow 0.12s ease;
+    }
+
+    /* 中文/英文单词选项自动微调字号避免换行溢出 */
+    .clean-answer-btn.text-opt {
+      font-size: clamp(32px, 4.2vw, 56px);
+    }
+
+    .clean-answer-btn .key-tip {
+      font-size: 13px;
+      font-weight: 700;
+      color: rgba(148, 163, 184, 0.45);
+      margin-top: 2px;
+    }
+
+    .clean-answer-btn:active {
+      transform: scale(0.92);
+    }
+
+    /* 点选时的强对比放大高亮反馈（依然无方块底色） */
+    .clean-answer-btn.correct-flash {
+      color: #4ade80 !important;
+      text-shadow: 0 0 28px rgba(74, 222, 128, 0.95), 0 0 8px #ffffff;
+      transform: scale(1.22);
+    }
+
+    .clean-answer-btn.wrong-flash {
+      color: #f87171 !important;
+      text-shadow: 0 0 24px rgba(248, 113, 113, 0.9);
+      transform: scale(0.95);
+    }
+
+    /* 1.2秒过热锁定提示 */
+    .overheat-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(7, 11, 25, 0.85);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      z-index: 10;
+      color: #fca5a5;
+      font-size: 22px;
+      font-weight: 900;
+    }
+
+    /* ================= 3. 结算与错题维修站弹窗 ================= */
+    #result-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      background: rgba(5, 8, 20, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .result-card {
+      width: min(700px, 95vw);
+      background: #0f172a;
+      border: 2px solid rgba(56, 189, 248, 0.45);
+      border-radius: 22px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      text-align: center;
+    }
+
+    .winner-banner {
+      font-size: clamp(26px, 3vw, 38px);
+      font-weight: 900;
+      color: #fde047;
+    }
+
+    .stats-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .stat-box {
+      background: rgba(30, 41, 59, 0.7);
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .repair-box {
+      width: 100%;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(250, 204, 21, 0.4);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .repair-opts {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin-top: 12px;
+    }
+
+    .repair-opt-btn {
+      background: transparent;
+      border: none;
+      color: #38bdf8;
+      font-size: 42px;
+      font-weight: 900;
+      cursor: pointer;
+      padding: 6px 18px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 14px;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 1. 选人界面 ==================== -->
+  <section id="select-screen">
+    <header class="sel-header">
+      <div class="sel-title">STAR MECHA CLASH · 星际机甲格斗王</div>
+      <div class="mode-switch">
+        <button class="mode-btn active" id="mode-pvp" onclick="setGameMode('pvp')">双人同屏对战</button>
+        <button class="mode-btn" id="mode-pve" onclick="setGameMode('pve')">单人闯关 (vs AI)</button>
+      </div>
+      <div class="star-badge">
+        <span>⭐ 智慧星: <b id="total-stars">25</b></span>
+        <span id="rank-title">见习机甲师</span>
+      </div>
+    </header>
+
+    <div class="sel-main">
+      <!-- 1P 预览与独立设置 -->
+      <div class="preview-panel p1">
+        <div class="player-tag">
+          <span class="p1-color">1P 蓝方</span>
+          <span style="font-size:12px;color:#94a3b8;">键盘 A / S / D</span>
+        </div>
+        <div class="mecha-art-box" id="p1-preview-art"></div>
+        <div class="mecha-name-display p1-color" id="p1-preview-name">音速小飞</div>
+        <div class="cfg-group">
+          <div class="cfg-row" id="p1-diff-row">
+            <button class="pill-btn active" onclick="setPlayerDiff(1,'L1')">L1 (3-4岁)</button>
+            <button class="pill-btn" onclick="setPlayerDiff(1,'L2')">L2 (5-6岁)</button>
+            <button class="pill-btn" onclick="setPlayerDiff(1,'L3')">L3 (7-8岁)</button>
+          </div>
+          <div class="cfg-row" id="p1-subj-row">
+            <button class="pill-btn active" onclick="setPlayerSubj(1,'all')">全科</button>
+            <button class="pill-btn" onclick="setPlayerSubj(1,'math')">算术</button>
+            <button class="pill-btn" onclick="setPlayerSubj(1,'logic')">逻辑</button>
+            <button class="pill-btn" onclick="setPlayerSubj(1,'eng')">英语</button>
+          </div>
+          <label class="upload-label">
+            🖼️ 导入 1P 自定义立绘 (PNG/JPG)
+            <input type="file" accept="image/*" class="hidden" onchange="handleCustomArt(1, event)" />
+          </label>
+        </div>
+      </div>
+
+      <!-- 20 机甲阵容矩阵 -->
+      <div class="roster-grid" id="roster-grid"></div>
+
+      <!-- 2P 预览与独立设置 -->
+      <div class="preview-panel p2">
+        <div class="player-tag">
+          <span class="p2-color" id="p2-role-label">2P 红方</span>
+          <span style="font-size:12px;color:#94a3b8;">键盘 J / K / L</span>
+        </div>
+        <div class="mecha-art-box" id="p2-preview-art"></div>
+        <div class="mecha-name-display p2-color" id="p2-preview-name">星梦·莉莉</div>
+        <div class="cfg-group">
+          <div class="cfg-row" id="p2-diff-row">
+            <button class="pill-btn active" onclick="setPlayerDiff(2,'L1')">L1 (3-4岁)</button>
+            <button class="pill-btn" onclick="setPlayerDiff(2,'L2')">L2 (5-6岁)</button>
+            <button class="pill-btn" onclick="setPlayerDiff(2,'L3')">L3 (7-8岁)</button>
+          </div>
+          <div class="cfg-row" id="p2-subj-row">
+            <button class="pill-btn active" onclick="setPlayerSubj(2,'all')">全科</button>
+            <button class="pill-btn" onclick="setPlayerSubj(2,'math')">算术</button>
+            <button class="pill-btn" onclick="setPlayerSubj(2,'logic')">逻辑</button>
+            <button class="pill-btn" onclick="setPlayerSubj(2,'eng')">英语</button>
+          </div>
+          <label class="upload-label">
+            🖼️ 导入 2P 自定义立绘 (PNG/JPG)
+            <input type="file" accept="image/*" class="hidden" onchange="handleCustomArt(2, event)" />
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <footer class="sel-footer">
+      <button class="target-btn" id="pick-turn-btn" onclick="togglePickTarget()">当前点击选人：1P 蓝方</button>
+      <button class="start-btn" onclick="startBattle()">开始对决 FIGHT!</button>
+    </footer>
+  </section>
+
+  <!-- ==================== 2. 战斗界面 (12% / 44% / 44%) ==================== -->
+  <main id="battle-screen" class="hidden">
+    <!-- 顶部 12% HUD -->
+    <header class="hud-top">
+      <div class="hud-side left">
+        <div class="hud-info">
+          <span class="p1-color" id="hud-p1-name">1P 音速小飞</span>
+          <span id="hud-p1-hp-text">100 / 100</span>
+        </div>
+        <div class="hp-track"><div class="hp-fill hp-1p" id="hud-p1-hp"></div></div>
+        <div class="sp-row">
+          <span style="font-size:11px;color:#fde047;font-weight:800;">大招能量</span>
+          <div class="sp-pip" id="p1-pip-1"></div>
+          <div class="sp-pip" id="p1-pip-2"></div>
+          <div class="sp-pip" id="p1-pip-3"></div>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="vs-badge">VS</div>
+        <div class="hud-ctrl-row">
+          <button class="back-mini-btn voice-on" id="voice-toggle-btn" onclick="toggleVoice()">🔊 语音开</button>
+          <button class="back-mini-btn" onclick="returnToSelect()">返回选人</button>
+        </div>
+      </div>
+
+      <div class="hud-side right">
+        <div class="hud-info">
+          <span id="hud-p2-hp-text">100 / 100</span>
+          <span class="p2-color" id="hud-p2-name">2P 星梦·莉莉</span>
+        </div>
+        <div class="hp-track"><div class="hp-fill hp-2p" id="hud-p2-hp"></div></div>
+        <div class="sp-row">
+          <div class="sp-pip" id="p2-pip-1"></div>
+          <div class="sp-pip" id="p2-pip-2"></div>
+          <div class="sp-pip" id="p2-pip-3"></div>
+          <span style="font-size:11px;color:#fde047;font-weight:800;">大招能量</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 中部 44% 100%静止稳固的深空星际擂台 -->
+    <section class="arena-stage">
+      <div class="arena-planet"></div>
+      <div class="arena-floor"></div>
+
+      <div class="fighter-slot idle-breathe" id="fighter-1p">
+        <div class="fighter-visual" id="battle-art-1p"></div>
+      </div>
+
+      <div class="fighter-slot idle-breathe" id="fighter-2p">
+        <div class="fighter-visual" id="battle-art-2p"></div>
+      </div>
+
+      <svg class="slash-arc" id="slash-fx" viewBox="0 0 200 200">
+        <path d="M 45 25 Q 175 100 45 175 Q 130 100 45 25 Z" fill="#fde047" />
+        <path d="M 65 40 Q 160 100 65 160 Q 125 100 65 40 Z" fill="#ffffff" />
+      </svg>
+
+      <div class="dmg-popup" id="dmg-1p" style="left:20%;">-15!</div>
+      <div class="dmg-popup" id="dmg-2p" style="right:20%;">-15!</div>
+
+      <div id="super-banner" class="hidden">
+        <div class="super-art" id="super-art-slot"></div>
+        <div class="super-text-box">
+          <div class="super-kicker">3 COMBO · MAX POWER!</div>
+          <div class="super-title" id="super-move-title">超必杀爆发！</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 底部 44% 超大题干 + 巨无霸无底色直接点选双人答题台 -->
+    <section class="quiz-deck">
+      <!-- 左下 1P 独立答题区 -->
+      <div class="player-quiz-zone" id="zone-1p">
+        <div class="quiz-meta">
+          <span class="p1-color" id="q1-tag">1P · L1 全科</span>
+          <span id="q1-combo">能量: 0 / 3</span>
+        </div>
+        <div class="question-prompt-wrap" onclick="replayVoice(1)" title="点击重听题目">
+          <div class="question-prompt" id="q1-prompt">3 + 2 = ?</div>
+          <span class="speak-icon">🔊</span>
+        </div>
+        <div class="answers-row" id="q1-answers">
+          <button class="clean-answer-btn" data-p="1" data-idx="0">4<span class="key-tip">A</span></button>
+          <button class="clean-answer-btn" data-p="1" data-idx="1">5<span class="key-tip">S</span></button>
+          <button class="clean-answer-btn" data-p="1" data-idx="2">6<span class="key-tip">D</span></button>
+        </div>
+        <div class="overheat-overlay hidden" id="overheat-1p">
+          <span>⚠️ 机甲过热冷却中 (1.2s)</span>
+          <span style="font-size:15px;color:#94a3b8;">听清题目再点答案哦！</span>
+        </div>
+      </div>
+
+      <div class="deck-divider"></div>
+
+      <!-- 右下 2P 独立答题区 -->
+      <div class="player-quiz-zone" id="zone-2p">
+        <div class="quiz-meta">
+          <span class="p2-color" id="q2-tag">2P · L1 全科</span>
+          <span id="q2-combo">能量: 0 / 3</span>
+        </div>
+        <div class="question-prompt-wrap" onclick="replayVoice(2)" title="点击重听题目">
+          <div class="question-prompt" id="q2-prompt">3 + 2 = ?</div>
+          <span class="speak-icon">🔊</span>
+        </div>
+        <div class="answers-row" id="q2-answers">
+          <button class="clean-answer-btn" data-p="2" data-idx="0">4<span class="key-tip">J</span></button>
+          <button class="clean-answer-btn" data-p="2" data-idx="1">5<span class="key-tip">K</span></button>
+          <button class="clean-answer-btn" data-p="2" data-idx="2">6<span class="key-tip">L</span></button>
+        </div>
+        <div class="overheat-overlay hidden" id="overheat-2p">
+          <span>⚠️ 机甲过热冷却中 (1.2s)</span>
+          <span style="font-size:15px;color:#94a3b8;">听清题目再点答案哦！</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 3. 结算与错题维修站 ==================== -->
+  <div id="result-modal" class="hidden">
+    <div class="result-card">
+      <div class="winner-banner" id="winner-text">🏆 1P 获胜！</div>
+      <div class="stats-grid" id="result-stats"></div>
+
+      <div class="repair-box hidden" id="repair-section">
+        <div style="font-weight:900;color:#fde047;font-size:17px;">🔧 机甲维修站 · 修复错题额外奖励 +2 ⭐</div>
+        <div id="repair-prompt" style="font-size:32px;font-weight:900;margin-top:10px;cursor:pointer;" onclick="speakRepair()"></div>
+        <div class="repair-opts" id="repair-opts"></div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="target-btn" onclick="returnToSelect()">返回选人</button>
+        <button class="start-btn" style="padding:10px 30px;font-size:16px;" onclick="startBattle()">再来一局</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ================= 1. 20名街机机甲数据与高清矢量原画生成器 ================= */
+    const ROSTER = [
+      { id: 0,  name: '音速小飞',   team: 'jet',    c1: '#ef4444', c2: '#f8fafc', visor: '#38bdf8', skill: '音速流星冲！' },
+      { id: 1,  name: '极光蓝鹰',   team: 'jet',    c1: '#0284c7', c2: '#e0f2fe', visor: '#fde047', skill: '极光螺旋斩！' },
+      { id: 2,  name: '雷霆黄蜂',   team: 'jet',    c1: '#eab308', c2: '#1e293b', visor: '#38bdf8', skill: '万伏雷霆炮！' },
+      { id: 3,  name: '星梦·莉莉',  team: 'fairy',  c1: '#ec4899', c2: '#fce7f3', visor: '#fde047', skill: '星光水晶雨！' },
+      { id: 4,  name: '月影·露娜',  team: 'fairy',  c1: '#8b5cf6', c2: '#ede9fe', visor: '#38bdf8', skill: '新月幻影波！' },
+      { id: 5,  name: '甜心·可可',  team: 'fairy',  c1: '#fb7185', c2: '#fff1f2', visor: '#fde047', skill: '爱心彩虹炮！' },
+      { id: 6,  name: '警长蓝波',   team: 'rescue', c1: '#2563eb', c2: '#f8fafc', visor: '#ef4444', skill: '绝对警戒网！' },
+      { id: 7,  name: '烈火消防号', team: 'rescue', c1: '#dc2626', c2: '#fde047', visor: '#38bdf8', skill: '高压水龙卷！' },
+      { id: 8,  name: '重装工程王', team: 'rescue', c1: '#f97316', c2: '#334155', visor: '#fde047', skill: '泰坦重锤击！' },
+      { id: 9,  name: '烈焰红莲',   team: 'heavy',  c1: '#b91c1c', c2: '#fbbf24', visor: '#4ade80', skill: '红莲爆炎剑！' },
+      { id: 10, name: '苍穹圣骑士', team: 'heavy',  c1: '#e2e8f0', c2: '#3b82f6', visor: '#fde047', skill: '圣光裁决斩！' },
+      { id: 11, name: '深渊暗影',   team: 'heavy',  c1: '#312e81', c2: '#a855f7', visor: '#f43f5e', skill: '暗物质黑洞！' },
+      { id: 12, name: '功夫阿宝',   team: 'beast',  c1: '#f8fafc', c2: '#0f172a', visor: '#4ade80', skill: '太极竹影拳！' },
+      { id: 13, name: '黄金雄狮',   team: 'beast',  c1: '#f59e0b', c2: '#78350f', visor: '#38bdf8', skill: '王者狮吼波！' },
+      { id: 14, name: '疾风月兔',   team: 'beast',  c1: '#f472b6', c2: '#f8fafc', visor: '#38bdf8', skill: '月面回旋踢！' },
+      { id: 15, name: '星际艾米',   team: 'elite',  c1: '#06b6d4', c2: '#f8fafc', visor: '#fde047', skill: '全息浮游炮！' },
+      { id: 16, name: '幻影星灵',   team: 'elite',  c1: '#9333ea', c2: '#f3e8ff', visor: '#fde047', skill: '星云跃迁斩！' },
+      { id: 17, name: '霸王暴龙',   team: 'elite',  c1: '#16a34a', c2: '#facc15', visor: '#ef4444', skill: '恐龙咆哮炮！' },
+      { id: 18, name: '银河领主',   team: 'elite',  c1: '#eab308', c2: '#f8fafc', visor: '#38bdf8', skill: '银河超新星！' },
+      { id: 19, name: '时空零号',   team: 'elite',  c1: '#475569', c2: '#38bdf8', visor: '#f43f5e', skill: '时空静止斩！' }
+    ];
+
+    function buildMechaSVG(m) {
+      const wing = m.team === 'fairy'
+        ? `<path d="M55 95 L15 65 L30 115 Z M145 95 L185 65 L170 115 Z" fill="${m.visor}" fill-opacity="0.7" stroke="#090d16" stroke-width="4" stroke-linejoin="round"/>`
+        : m.team === 'jet'
+        ? `<path d="M55 92 L12 80 L48 118 Z M145 92 L188 80 L152 118 Z" fill="${m.c1}" stroke="#090d16" stroke-width="4" stroke-linejoin="round"/>`
+        : `<path d="M58 88 L28 74 L48 112 Z M142 88 L172 74 L152 112 Z" fill="${m.c2}" stroke="#090d16" stroke-width="4" stroke-linejoin="round"/>`;
+
+      const crest = m.team === 'beast'
+        ? `<circle cx="68" cy="34" r="13" fill="${m.c2}" stroke="#090d16" stroke-width="4"/><circle cx="132" cy="34" r="13" fill="${m.c2}" stroke="#090d16" stroke-width="4"/>`
+        : `<polygon points="100,14 91,36 109,36" fill="${m.visor}" stroke="#090d16" stroke-width="3.5"/>`;
+
+      return `
+        <svg viewBox="0 0 200 210" xmlns="http://www.w3.org/2000/svg">
+          ${wing}
+          <rect x="66" y="144" width="24" height="36" rx="8" fill="${m.c2}" stroke="#090d16" stroke-width="4"/>
+          <rect x="110" y="144" width="24" height="36" rx="8" fill="${m.c2}" stroke="#090d16" stroke-width="4"/>
+          <path d="M58 176 H94 V194 H54 Z" rx="6" fill="${m.c1}" stroke="#090d16" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M106 176 H142 L146 194 H106 Z" rx="6" fill="${m.c1}" stroke="#090d16" stroke-width="4" stroke-linejoin="round"/>
+          <rect x="60" y="92" width="80" height="56" rx="16" fill="${m.c1}" stroke="#090d16" stroke-width="4.5"/>
+          <path d="M68 100 H132 L122 126 H78 Z" fill="${m.c2}" stroke="#090d16" stroke-width="3.5"/>
+          <circle cx="100" cy="113" r="10" fill="${m.visor}" stroke="#090d16" stroke-width="3"/>
+          <rect x="34" y="92" width="26" height="26" rx="9" fill="${m.c1}" stroke="#090d16" stroke-width="4"/>
+          <rect x="140" y="92" width="26" height="26" rx="9" fill="${m.c1}" stroke="#090d16" stroke-width="4"/>
+          <rect x="36" y="116" width="22" height="32" rx="9" fill="${m.c2}" stroke="#090d16" stroke-width="4"/>
+          <rect x="142" y="116" width="22" height="32" rx="9" fill="${m.c2}" stroke="#090d16" stroke-width="4"/>
+          ${crest}
+          <rect x="62" y="32" width="76" height="60" rx="22" fill="${m.c1}" stroke="#090d16" stroke-width="4.5"/>
+          <rect x="72" y="48" width="56" height="24" rx="10" fill="#0f172a" stroke="#090d16" stroke-width="3.5"/>
+          <rect x="78" y="53" width="44" height="14" rx="6" fill="${m.visor}"/>
+          <line x1="158" y1="132" x2="192" y2="74" stroke="${m.visor}" stroke-width="8" stroke-linecap="round"/>
+          <line x1="158" y1="132" x2="192" y2="74" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+        </svg>`;
+    }
+
+    /* ================= 2. 语音解说引擎 (iPad Safari & 桌面端优化 + 防堆积) ================= */
+    const voiceState = {
+      enabled: true,
+      zhVoice: null
+    };
+
+    function initVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const pickBestVoice = () => {
+        const list = window.speechSynthesis.getVoices();
+        if (!list.length) return;
+        // 优先挑自然度高的中文语音（如 iOS Ting-Ting / Siri / Edge Xiaoxiao）
+        voiceState.zhVoice =
+          list.find(v => v.lang.includes('zh') && (v.name.includes('Ting-Ting') || v.name.includes('Xiaoxiao') || v.name.includes('Siri'))) ||
+          list.find(v => v.lang.includes('zh-CN')) ||
+          list.find(v => v.lang.includes('zh'));
+      };
+      pickBestVoice();
+      window.speechSynthesis.onvoiceschanged = pickBestVoice;
+    }
+
+    function speakText(text) {
+      if (!voiceState.enabled || !('speechSynthesis' in window) || !text) return;
+      try {
+        window.speechSynthesis.cancel(); // 立即打断旧语音，杜绝排队串音
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'zh-CN';
+        if (voiceState.zhVoice) utter.voice = voiceState.zhVoice;
+        utter.rate = 0.96;  // 语速略放慢，适合儿童听清
+        utter.pitch = 1.08; // 柔和亲切音调
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function toggleVoice() {
+      voiceState.enabled = !voiceState.enabled;
+      const btn = document.getElementById('voice-toggle-btn');
+      btn.textContent = voiceState.enabled ? '🔊 语音开' : '🔇 静音';
+      btn.classList.toggle('voice-on', voiceState.enabled);
+      if (!voiceState.enabled && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      } else if (state.inBattle && state.p1.q) {
+        speakText(state.p1.q.speech);
+      }
+    }
+
+    function replayVoice(p) {
+      const pObj = p === 1 ? state.p1 : state.p2;
+      if (pObj && pObj.q) speakText(pObj.q.speech);
+    }
+
+    function speakRepair() {
+      if (state.wrongLogs[0]) speakText(state.wrongLogs[0].speech);
+    }
+
+    /* ================= 3. 题库生成引擎 (含专属自然语言语音播报稿 speech) ================= */
+    function generateQuestion(diff, subj) {
+      const pool = subj === 'all' ? ['math', 'logic', 'eng'] : [subj];
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+
+      if (pick === 'math') {
+        if (diff === 'L1') {
+          const count = 1 + Math.floor(Math.random() * 5);
+          const items = [
+            { icon: '🍎', name: '苹果' },
+            { icon: '⭐', name: '小星星' },
+            { icon: '🚀', name: '小火箭' },
+            { icon: '🐼', name: '小熊猫' },
+            { icon: '🍓', name: '小草莓' }
+          ];
+          const it = items[Math.floor(Math.random() * items.length)];
+          const opts = makeNumOpts(count, 1, 6);
+          return {
+            prompt: `${it.icon.repeat(count)}`,
+            speech: `数一数，一共有几个${it.name}？`,
+            options: opts.map(String),
+            answer: opts.indexOf(count)
+          };
+        } else if (diff === 'L2') {
+          const a = 1 + Math.floor(Math.random() * 6);
+          const b = 1 + Math.floor(Math.random() * 4);
+          const ans = a + b;
+          const opts = makeNumOpts(ans, 2, 10);
+          return {
+            prompt: `${a} + ${b} = ?`,
+            speech: `${a} 加 ${b} 等于多少？`,
+            options: opts.map(String),
+            answer: opts.indexOf(ans)
+          };
+        } else {
+          const isAdd = Math.random() > 0.45;
+          const a = 8 + Math.floor(Math.random() * 11);
+          const b = 3 + Math.floor(Math.random() * 7);
+          const ans = isAdd ? a + b : a - b;
+          const opts = makeNumOpts(ans, 1, 25);
+          return {
+            prompt: `${a} ${isAdd ? '+' : '-'} ${b} = ?`,
+            speech: `${a} ${isAdd ? '加' : '减'} ${b} 等于多少？`,
+            options: opts.map(String),
+            answer: opts.indexOf(ans)
+          };
+        }
+      }
+
+      if (pick === 'logic') {
+        const bank = diff === 'L1' ? [
+          { prompt: '🔴 🔵 🔴 [ ? ]', speech: '红球、蓝球、红球，下一个是什么颜色？', options: ['🔵', '🟡', '🟢'], answer: 0 },
+          { prompt: '找三角形', speech: '请找出哪一个是三角形？', options: ['🔺', '⬛', '⚪'], answer: 0 },
+          { prompt: '谁更大？', speech: '比一比，哪一个动物更大？', options: ['🐘 大象', '🐜 蚂蚁', '🐝 蜜蜂'], answer: 0 },
+          { prompt: '晚上有？', speech: '白天有太阳，晚上有什么？', options: ['🌙 月亮', '🌈 彩虹', '☁️ 白云'], answer: 0 }
+        ] : diff === 'L2' ? [
+          { prompt: '⭐ ⭐ 🌙 ⭐ ⭐ [ ? ]', speech: '星星、星星、月亮，接下来应该是什么？', options: ['🌙', '⭐', '☀️'], answer: 0 },
+          { prompt: '谁不是水果？', speech: '找一找，哪一个不属于水果？', options: ['🚗 汽车', '🍎 苹果', '🍌 香蕉'], answer: 0 },
+          { prompt: '谁在天上飞？', speech: '哪一个交通工具能在天上飞？', options: ['✈️ 飞机', '🚢 轮船', '🚂 火车'], answer: 0 },
+          { prompt: '2, 4, 6, [ ? ]', speech: '按规律填数字：2，4，6，下一个是几？', options: ['8', '7', '9'], answer: 0 }
+        ] : [
+          { prompt: '1, 3, 6, 10, [ ? ]', speech: '找规律：1，3，6，10，下一个数字是多少？', options: ['15', '12', '14'], answer: 0 },
+          { prompt: '谁不是行星？', speech: '太阳系里，哪一个不是行星？', options: ['🌙 月球', '🪐 土星', '🌍 地球'], answer: 0 },
+          { prompt: '“光明”反义词', speech: '“光明”的反义词是什么？', options: ['黑暗', '明亮', '阳光'], answer: 0 },
+          { prompt: '三角形几条边', speech: '一个三角形一共有几条边？', options: ['3', '4', '5'], answer: 0 }
+        ];
+        const raw = bank[Math.floor(Math.random() * bank.length)];
+        return shuffleOptions(raw);
+      }
+
+      // eng
+      const engBank = diff === 'L1' ? [
+        { prompt: 'Apple', speech: '听一听，Apple 是哪一个？', options: ['🍎', '🍌', '🍇'], answer: 0 },
+        { prompt: 'Cat', speech: '听一听，Cat 是哪一只小动物？', options: ['🐱', '🐶', '🐰'], answer: 0 },
+        { prompt: 'Star', speech: '听一听，Star 是哪一个？', options: ['⭐', '🌙', '☀️'], answer: 0 },
+        { prompt: 'Car', speech: '听一听，Car 是哪一个？', options: ['🚗', '🚌', '🚲'], answer: 0 }
+      ] : diff === 'L2' ? [
+        { prompt: 'Red', speech: '英文单词 Red 代表什么颜色？', options: ['🔴 红色', '🔵 蓝色', '🟢 绿色'], answer: 0 },
+        { prompt: 'Three', speech: '英文单词 Three 是数字几？', options: ['3', '2', '5'], answer: 0 },
+        { prompt: 'Sun', speech: '英文单词 Sun 是什么？', options: ['☀️ 太阳', '🌧️ 下雨', '❄️ 下雪'], answer: 0 },
+        { prompt: 'Fish', speech: '听一听，Fish 是哪一个？', options: ['🐟', '🐦', '🐢'], answer: 0 }
+      ] : [
+        { prompt: '“宇宙”英文', speech: '“宇宙”的英文单词是哪一个？', options: ['Space', 'Ocean', 'Forest'], answer: 0 },
+        { prompt: 'Twelve', speech: '英文单词 Twelve 是数字几？', options: ['12', '20', '11'], answer: 0 },
+        { prompt: 'Fast 反义词', speech: 'Fast 的反义词是哪一个？', options: ['Slow', 'High', 'Big'], answer: 0 },
+        { prompt: 'Robot 意思', speech: '英文单词 Robot 是什么意思？', options: ['机器人', '小火箭', '宇航员'], answer: 0 }
+      ];
+      return shuffleOptions(engBank[Math.floor(Math.random() * engBank.length)]);
+    }
+
+    function makeNumOpts(ans, min, max) {
+      const set = new Set([ans]);
+      while (set.size < 3) {
+        const delta = (Math.floor(Math.random() * 5) - 2) || 1;
+        const candidate = Math.max(min, Math.min(max + 3, ans + delta));
+        set.add(candidate);
+      }
+      return Array.from(set).sort(() => Math.random() - 0.5);
+    }
+
+    function shuffleOptions(item) {
+      const correctVal = item.options[item.answer];
+      const shuffled = [...item.options].sort(() => Math.random() - 0.5);
+      return {
+        prompt: item.prompt,
+        speech: item.speech || item.prompt,
+        options: shuffled,
+        answer: shuffled.indexOf(correctVal)
+      };
+    }
+
+    /* ================= 4. 全局状态与持久化存档 ================= */
+    const state = {
+      mode: 'pvp',
+      pickTarget: 1,
+      stars: parseInt(localStorage.getItem('smc_stars') || '25', 10),
+      p1: { charId: 0, diff: 'L1', subj: 'all', customImg: null, hp: 100, sp: 0, score: 0, correct: 0, locked: false, q: null },
+      p2: { charId: 3, diff: 'L1', subj: 'all', customImg: null, hp: 100, sp: 0, score: 0, correct: 0, locked: false, q: null },
+      wrongLogs: [],
+      inBattle: false,
+      aiTimer: null
+    };
+
+    function updateStarUI() {
+      document.getElementById('total-stars').textContent = state.stars;
+      localStorage.setItem('smc_stars', String(state.stars));
+      const rank = state.stars >= 80 ? '银河大博士' : state.stars >= 50 ? '超级机甲王' : state.stars >= 30 ? '星际护卫队' : '见习机甲师';
+      document.getElementById('rank-title').textContent = rank;
+    }
+
+    /* ================= 5. 选人界面渲染与交互 ================= */
+    function initRoster() {
+      const grid = document.getElementById('roster-grid');
+      grid.innerHTML = '';
+      ROSTER.forEach(m => {
+        const card = document.createElement('div');
+        card.className = 'roster-card';
+        card.id = `card-${m.id}`;
+        card.innerHTML = `${buildMechaSVG(m)}<span>${m.name}</span>`;
+        card.onclick = () => selectCharacter(m.id);
+        grid.appendChild(card);
+      });
+      refreshSelectUI();
+      updateStarUI();
+      initVoices();
+    }
+
+    function setGameMode(m) {
+      state.mode = m;
+      document.getElementById('mode-pvp').classList.toggle('active', m === 'pvp');
+      document.getElementById('mode-pve').classList.toggle('active', m === 'pve');
+      document.getElementById('p2-role-label').textContent = m === 'pve' ? '2P 电脑 AI' : '2P 红方';
+    }
+
+    function togglePickTarget() {
+      state.pickTarget = state.pickTarget === 1 ? 2 : 1;
+      const btn = document.getElementById('pick-turn-btn');
+      btn.textContent = state.pickTarget === 1 ? '当前点击选人：1P 蓝方' : '当前点击选人：2P 红方';
+    }
+
+    function selectCharacter(id) {
+      if (state.pickTarget === 1) {
+        state.p1.charId = id;
+        state.p1.customImg = null;
+        state.pickTarget = 2;
+      } else {
+        state.p2.charId = id;
+        state.p2.customImg = null;
+        state.pickTarget = 1;
+      }
+      document.getElementById('pick-turn-btn').textContent = state.pickTarget === 1 ? '当前点击选人：1P 蓝方' : '当前点击选人：2P 红方';
+      refreshSelectUI();
+    }
+
+    function setPlayerDiff(p, diff) {
+      const obj = p === 1 ? state.p1 : state.p2;
+      obj.diff = diff;
+      const row = document.getElementById(`p${p}-diff-row`);
+      Array.from(row.children).forEach(btn => {
+        btn.classList.toggle('active', btn.textContent.startsWith(diff));
+      });
+    }
+
+    function setPlayerSubj(p, subj) {
+      const obj = p === 1 ? state.p1 : state.p2;
+      obj.subj = subj;
+      const map = { all: '全科', math: '算术', logic: '逻辑', eng: '英语' };
+      const row = document.getElementById(`p${p}-subj-row`);
+      Array.from(row.children).forEach(btn => {
+        btn.classList.toggle('active', btn.textContent === map[subj]);
+      });
+    }
+
+    function handleCustomArt(p, ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const obj = p === 1 ? state.p1 : state.p2;
+        obj.customImg = reader.result;
+        refreshSelectUI();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function getArtHTML(pObj) {
+      if (pObj.customImg) return `<img src="${pObj.customImg}" alt="mecha" />`;
+      return buildMechaSVG(ROSTER[pObj.charId]);
+    }
+
+    function refreshSelectUI() {
+      ROSTER.forEach(m => {
+        const card = document.getElementById(`card-${m.id}`);
+        card.classList.remove('sel-1p', 'sel-2p', 'sel-both');
+        card.querySelectorAll('.cursor-badge').forEach(b => b.remove());
+        const is1 = state.p1.charId === m.id;
+        const is2 = state.p2.charId === m.id;
+        if (is1 && is2) card.classList.add('sel-both');
+        else if (is1) card.classList.add('sel-1p');
+        else if (is2) card.classList.add('sel-2p');
+        if (is1) card.insertAdjacentHTML('beforeend', '<div class="cursor-badge badge-1p">1P</div>');
+        if (is2) card.insertAdjacentHTML('beforeend', '<div class="cursor-badge badge-2p">2P</div>');
+      });
+
+      const m1 = ROSTER[state.p1.charId];
+      const m2 = ROSTER[state.p2.charId];
+      document.getElementById('p1-preview-art').innerHTML = getArtHTML(state.p1);
+      document.getElementById('p1-preview-name').textContent = m1.name;
+      document.getElementById('p2-preview-art').innerHTML = getArtHTML(state.p2);
+      document.getElementById('p2-preview-name').textContent = m2.name;
+    }
+
+    /* ================= 6. 核心战斗与答题调度逻辑 ================= */
+    function startBattle() {
+      state.inBattle = true;
+      state.wrongLogs = [];
+      [state.p1, state.p2].forEach(p => {
+        p.hp = 100;
+        p.sp = 0;
+        p.score = 0;
+        p.correct = 0;
+        p.locked = false;
+      });
+
+      const m1 = ROSTER[state.p1.charId];
+      const m2 = ROSTER[state.p2.charId];
+      document.getElementById('hud-p1-name').textContent = `1P ${m1.name}`;
+      document.getElementById('hud-p2-name').textContent = `${state.mode === 'pve' ? 'AI' : '2P'} ${m2.name}`;
+      document.getElementById('battle-art-1p').innerHTML = getArtHTML(state.p1);
+      document.getElementById('battle-art-2p').innerHTML = getArtHTML(state.p2);
+
+      const subjNames = { all: '全科', math: '算术', logic: '逻辑', eng: '英语' };
+      document.getElementById('q1-tag').textContent = `1P · ${state.p1.diff} ${subjNames[state.p1.subj]}`;
+      document.getElementById('q2-tag').textContent = `${state.mode === 'pve' ? 'AI' : '2P'} · ${state.p2.diff} ${subjNames[state.p2.subj]}`;
+
+      document.getElementById('overheat-1p').classList.add('hidden');
+      document.getElementById('overheat-2p').classList.add('hidden');
+      document.getElementById('super-banner').classList.add('hidden');
+      document.getElementById('result-modal').classList.add('hidden');
+      document.getElementById('select-screen').classList.add('hidden');
+      document.getElementById('battle-screen').classList.remove('hidden');
+
+      updateHUD();
+      // 先刷新 2P（静音），再刷新 1P 并朗读 1P 题目，避免开场声音叠加
+      nextQuestion(2, false);
+      nextQuestion(1, true);
+
+      clearInterval(state.aiTimer);
+      if (state.mode === 'pve') {
+        state.aiTimer = setInterval(() => {
+          if (!state.inBattle || state.p2.locked) return;
+          const success = Math.random() < 0.78;
+          const pickIdx = success ? state.p2.q.answer : (state.p2.q.answer + 1) % 3;
+          submitAnswer(2, pickIdx);
+        }, 3400);
+      }
+    }
+
+    function returnToSelect() {
+      state.inBattle = false;
+      clearInterval(state.aiTimer);
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      document.getElementById('result-modal').classList.add('hidden');
+      document.getElementById('battle-screen').classList.add('hidden');
+      document.getElementById('select-screen').classList.remove('hidden');
+      updateStarUI();
+    }
+
+    function nextQuestion(p, shouldSpeak = true) {
+      const pObj = p === 1 ? state.p1 : state.p2;
+      pObj.q = generateQuestion(pObj.diff, pObj.subj);
+      document.getElementById(`q${p}-prompt`).textContent = pObj.q.prompt;
+
+      const row = document.getElementById(`q${p}-answers`);
+      const keys = p === 1 ? ['A', 'S', 'D'] : ['J', 'K', 'L'];
+      Array.from(row.children).forEach((btn, idx) => {
+        const optText = pObj.q.options[idx];
+        btn.classList.remove('correct-flash', 'wrong-flash', 'text-opt');
+        // 包含汉字或长英文单词时微调字号，纯数字或单个Emoji保持巨无霸字号
+        if (optText.length >= 4) btn.classList.add('text-opt');
+        btn.innerHTML = `${optText}<span class="key-tip">${keys[idx]}</span>`;
+      });
+
+      // 单人闯关模式下 AI 刷题不抢语音；双人模式下最新刷出题目的玩家优先朗读
+      if (shouldSpeak && !(state.mode === 'pve' && p === 2)) {
+        speakText(pObj.q.speech);
+      }
+    }
+
+    function updateHUD() {
+      document.getElementById('hud-p1-hp').style.width = `${Math.max(0, state.p1.hp)}%`;
+      document.getElementById('hud-p2-hp').style.width = `${Math.max(0, state.p2.hp)}%`;
+      document.getElementById('hud-p1-hp-text').textContent = `${Math.max(0, state.p1.hp)} / 100`;
+      document.getElementById('hud-p2-hp-text').textContent = `${Math.max(0, state.p2.hp)} / 100`;
+
+      for (let i = 1; i <= 3; i++) {
+        document.getElementById(`p1-pip-${i}`).classList.toggle('filled', state.p1.sp >= i);
+        document.getElementById(`p2-pip-${i}`).classList.toggle('filled', state.p2.sp >= i);
+      }
+      document.getElementById('q1-combo').textContent = `能量: ${state.p1.sp} / 3`;
+      document.getElementById('q2-combo').textContent = `能量: ${state.p2.sp} / 3`;
+    }
+
+    function submitAnswer(p, idx) {
+      if (!state.inBattle) return;
+      const attacker = p === 1 ? state.p1 : state.p2;
+      const defender = p === 1 ? state.p2 : state.p1;
+      if (attacker.locked || !attacker.q) return;
+
+      const btn = document.getElementById(`q${p}-answers`).children[idx];
+      if (!btn) return;
+
+      if (idx === attacker.q.answer) {
+        btn.classList.add('correct-flash');
+        attacker.correct += 1;
+        attacker.sp += 1;
+        const isSuper = attacker.sp >= 3;
+        const dmg = isSuper ? 35 : 15;
+        attacker.score += isSuper ? 400 : 120;
+        if (isSuper) attacker.sp = 0;
+
+        updateHUD();
+        triggerAttackAnimation(p, dmg, isSuper);
+
+        defender.hp = Math.max(0, defender.hp - dmg);
+        updateHUD();
+
+        if (defender.hp <= 0) {
+          setTimeout(() => endBattle(p), 550);
+          return;
+        }
+        setTimeout(() => {
+          if (state.inBattle) nextQuestion(p, true);
+        }, 200);
+      } else {
+        btn.classList.add('wrong-flash');
+        state.wrongLogs.push(attacker.q);
+        attacker.locked = true;
+        const fEl = document.getElementById(`fighter-${p}p`);
+        const ohEl = document.getElementById(`overheat-${p}p`);
+        fEl.classList.add('overheat-dim');
+        ohEl.classList.remove('hidden');
+
+        setTimeout(() => {
+          attacker.locked = false;
+          fEl.classList.remove('overheat-dim');
+          ohEl.classList.add('hidden');
+          if (state.inBattle) nextQuestion(p, true);
+        }, 1200);
+      }
+    }
+
+    function triggerAttackAnimation(p, dmg, isSuper) {
+      const atkEl = document.getElementById(`fighter-${p}p`);
+      const defNum = p === 1 ? 2 : 1;
+      const defEl = document.getElementById(`fighter-${defNum}p`);
+      const slash = document.getElementById('slash-fx');
+      const dmgEl = document.getElementById(`dmg-${defNum}p`);
+
+      atkEl.classList.remove('idle-breathe');
+      atkEl.classList.add('attack-dash');
+
+      setTimeout(() => {
+        slash.classList.remove('show');
+        void slash.offsetWidth;
+        slash.classList.add('show');
+
+        defEl.classList.add('hit-flash');
+        dmgEl.textContent = isSuper ? `超必杀 -${dmg}!` : `-${dmg}!`;
+        dmgEl.classList.remove('show');
+        void dmgEl.offsetWidth;
+        dmgEl.classList.add('show');
+      }, 110);
+
+      if (isSuper) {
+        const atkObj = p === 1 ? state.p1 : state.p2;
+        const m = ROSTER[atkObj.charId];
+        document.getElementById('super-art-slot').innerHTML = getArtHTML(atkObj);
+        document.getElementById('super-move-title').textContent = `${m.name} · ${m.skill}`;
+        const banner = document.getElementById('super-banner');
+        banner.classList.remove('hidden');
+        setTimeout(() => banner.classList.add('hidden'), 1100);
+      }
+
+      setTimeout(() => {
+        atkEl.classList.remove('attack-dash');
+        atkEl.classList.add('idle-breathe');
+        defEl.classList.remove('hit-flash');
+      }, 340);
+    }
+
+    /* ================= 7. 结算与错题机甲维修站 ================= */
+    function endBattle(winnerP) {
+      state.inBattle = false;
+      clearInterval(state.aiTimer);
+
+      const m1 = ROSTER[state.p1.charId];
+      const m2 = ROSTER[state.p2.charId];
+      const winName = winnerP === 1 ? `1P ${m1.name}` : `${state.mode === 'pve' ? 'AI' : '2P'} ${m2.name}`;
+      document.getElementById('winner-text').textContent = `🏆 ${winName} 赢得对决！`;
+      speakText(`太棒了，${winName} 赢得对决！`);
+
+      const earned = winnerP === 1 ? 5 : 2;
+      state.stars += earned;
+      updateStarUI();
+
+      document.getElementById('result-stats').innerHTML = `
+        <div class="stat-box">
+          <div class="p1-color" style="font-weight:900;">1P ${m1.name}</div>
+          <div>答对题数：<b>${state.p1.correct} 题</b></div>
+          <div>战绩总分：<b>${state.p1.score} 分</b></div>
+          <div>奖励星星：<b>+${winnerP === 1 ? 5 : 2} ⭐</b></div>
+        </div>
+        <div class="stat-box">
+          <div class="p2-color" style="font-weight:900;">${state.mode === 'pve' ? 'AI' : '2P'} ${m2.name}</div>
+          <div>答对题数：<b>${state.p2.correct} 题</b></div>
+          <div>战绩总分：<b>${state.p2.score} 分</b></div>
+          <div>奖励星星：<b>+${winnerP === 2 ? 5 : 2} ⭐</b></div>
+        </div>
+      `;
+
+      const repairSec = document.getElementById('repair-section');
+      if (state.wrongLogs.length > 0) {
+        repairSec.classList.remove('hidden');
+        renderRepairQuestion();
+      } else {
+        repairSec.classList.add('hidden');
+      }
+
+      document.getElementById('result-modal').classList.remove('hidden');
+    }
+
+    function renderRepairQuestion() {
+      const q = state.wrongLogs[0];
+      if (!q) {
+        document.getElementById('repair-section').innerHTML = `<div style="color:#4ade80;font-weight:900;font-size:18px;">✅ 机甲修复完成！额外获得 +2 ⭐ 智慧星！</div>`;
+        state.stars += 2;
+        updateStarUI();
+        speakText('机甲修复完成，获得两颗智慧星！');
+        return;
+      }
+      document.getElementById('repair-prompt').textContent = `${q.prompt} 🔊`;
+      const optsBox = document.getElementById('repair-opts');
+      optsBox.innerHTML = '';
+      q.options.forEach((opt, i) => {
+        const b = document.createElement('button');
+        b.className = 'repair-opt-btn';
+        b.textContent = opt;
+        b.onclick = () => {
+          if (i === q.answer) {
+            state.wrongLogs.shift();
+            renderRepairQuestion();
+          } else {
+            b.style.color = '#f87171';
+          }
+        };
+        optsBox.appendChild(b);
+      });
+    }
+
+    /* ================= 8. 双人触屏 pointerdown 与键盘并发绑定 ================= */
+    document.querySelectorAll('.clean-answer-btn').forEach(btn => {
+      btn.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        const p = Number(btn.dataset.p);
+        const idx = Number(btn.dataset.idx);
+        submitAnswer(p, idx);
+      });
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.repeat || !state.inBattle) return;
+      const k = e.key.toLowerCase();
+      if (k === 'a') submitAnswer(1, 0);
+      else if (k === 's') submitAnswer(1, 1);
+      else if (k === 'd') submitAnswer(1, 2);
+      else if (k === 'j') submitAnswer(2, 0);
+      else if (k === 'k') submitAnswer(2, 1);
+      else if (k === 'l') submitAnswer(2, 2);
+    });
+
+    initRoster();
+  </script>
+</body>
+</html>
