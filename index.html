@@ -322,14 +322,18 @@
 
     .start-btn:active { transform: scale(0.97); }
 
-    /* ================= 2. 战斗界面 (桌面 & iPad 横屏默认 12% / 44% / 44%) ================= */
+    /* ================= 2. 战斗界面 (桌面 & iPad 严格锁定 12% / 46% / 42%) ================= */
     #battle-screen {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
       display: flex;
       flex-direction: column;
       width: 100%;
-      height: 100dvh;
+      height: 100%;
+      max-height: 100dvh;
       background: #060a17;
       overflow: hidden;
     }
@@ -441,19 +445,41 @@
       color: #38bdf8;
     }
 
-    /* 中部 100%静止稳固的深空星际擂台 */
+    /* 中部 100%静止稳固的深空星际擂台（确保 iPad 人物清晰居中可见） */
     .arena-stage {
       position: relative;
-      height: 44%;
+      flex: 0 0 46%;
+      height: 46%;
+      min-height: 210px;
       width: 100%;
       overflow: hidden;
       background:
-        radial-gradient(circle at 22% 28%, rgba(56, 189, 248, 0.14) 0%, transparent 32%),
-        radial-gradient(circle at 78% 28%, rgba(244, 114, 182, 0.14) 0%, transparent 32%),
+        radial-gradient(circle at 22% 28%, rgba(56, 189, 248, 0.16) 0%, transparent 34%),
+        radial-gradient(circle at 78% 28%, rgba(244, 114, 182, 0.16) 0%, transparent 34%),
         linear-gradient(180deg, #070c1d 0%, #0e1836 68%, #152247 100%);
-      border-bottom: 2px solid rgba(56, 189, 248, 0.25);
-      flex-shrink: 0;
+      border-bottom: 2px solid rgba(56, 189, 248, 0.28);
     }
+
+    .duel-start-toast {
+      position: absolute;
+      top: 10%;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 6px 20px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(250, 204, 21, 0.55);
+      color: #fde047;
+      font-size: clamp(14px, 1.8vw, 20px);
+      font-weight: 900;
+      letter-spacing: 1px;
+      white-space: nowrap;
+      z-index: 9;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .duel-start-toast.show { opacity: 1; }
 
     .arena-planet {
       position: absolute;
@@ -489,9 +515,10 @@
 
     .fighter-slot {
       position: absolute;
-      bottom: 12%;
-      width: clamp(110px, 18vw, 220px);
-      height: clamp(110px, 29vh, 225px);
+      bottom: 10%;
+      width: clamp(135px, 20vw, 235px);
+      height: 76%;
+      max-height: 245px;
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -645,8 +672,8 @@
 
     /* ================= 底部 44% 超大题干 + 巨无霸无底色直接点选答题区 ================= */
     .quiz-deck {
-      flex: 1;
-      height: 44%;
+      flex: 1 1 42%;
+      height: 42%;
       width: 100%;
       display: grid;
       grid-template-columns: 1fr 2px 1fr;
@@ -1120,6 +1147,7 @@
 
       <div class="hud-center">
         <div class="vs-badge">VS</div>
+        <div id="round-progress" style="font-size:11px;font-weight:800;color:#94a3b8;">每轮 10 题决胜</div>
         <div class="hud-ctrl-row">
           <button class="back-mini-btn voice-on" id="voice-toggle-btn" onclick="toggleVoice()">🔊 语音开</button>
           <button class="back-mini-btn" onclick="returnToSelect()">返回选人</button>
@@ -1145,6 +1173,7 @@
     <section class="arena-stage">
       <div class="arena-planet"></div>
       <div class="arena-floor"></div>
+      <div class="duel-start-toast" id="duel-toast">1P VS 2P · 对决开始！</div>
 
       <div class="fighter-slot idle-breathe" id="fighter-1p">
         <div class="fighter-visual" id="battle-art-1p"></div>
@@ -1653,6 +1682,11 @@
       nextQuestion(2, false);
       nextQuestion(1, true);
 
+      const toast = document.getElementById('duel-toast');
+      toast.textContent = `1P ${m1.name}  VS  ${state.mode === 'pve' ? 'AI' : '2P'} ${m2.name} · 10题对决开始！`;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 1400);
+
       clearInterval(state.aiTimer);
       if (state.mode === 'pve') {
         state.aiTimer = setInterval(() => {
@@ -1703,8 +1737,9 @@
         document.getElementById(`p1-pip-${i}`).classList.toggle('filled', state.p1.sp >= i);
         document.getElementById(`p2-pip-${i}`).classList.toggle('filled', state.p2.sp >= i);
       }
-      document.getElementById('q1-combo').textContent = `能量: ${state.p1.sp} / 3`;
-      document.getElementById('q2-combo').textContent = `能量: ${state.p2.sp} / 3`;
+      document.getElementById('q1-combo').textContent = `已答对: ${state.p1.correct} / 10 题 · 能量 ${state.p1.sp}/3`;
+      document.getElementById('q2-combo').textContent = `已答对: ${state.p2.correct} / 10 题 · 能量 ${state.p2.sp}/3`;
+      document.getElementById('round-progress').textContent = `1P ${state.p1.correct}题 : ${state.p2.correct}题 (10题制)`;
     }
 
     function submitAnswer(p, idx) {
@@ -1721,18 +1756,20 @@
         attacker.correct += 1;
         attacker.sp += 1;
         const isSuper = attacker.sp >= 3;
-        const dmg = isSuper ? 35 : 15;
+        // 每轮10题制：普攻8点伤害、3连对超必杀14点伤害，第10题答对直接终结决胜
+        const isTenthWin = attacker.correct >= 10;
+        const dmg = isTenthWin ? defender.hp : (isSuper ? 14 : 8);
         attacker.score += isSuper ? 400 : 120;
         if (isSuper) attacker.sp = 0;
 
         updateHUD();
-        triggerAttackAnimation(p, dmg, isSuper);
+        triggerAttackAnimation(p, dmg, isSuper || isTenthWin);
 
         defender.hp = Math.max(0, defender.hp - dmg);
         updateHUD();
 
-        if (defender.hp <= 0) {
-          setTimeout(() => endBattle(p), 550);
+        if (defender.hp <= 0 || isTenthWin) {
+          setTimeout(() => endBattle(p), 600);
           return;
         }
         setTimeout(() => {
