@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="星际机甲格斗王" />
-  <title>星际机甲格斗王 V3.7 | STAR MECHA CLASH</title>
+  <title>星际机甲格斗王 V3.9 | STAR MECHA CLASH</title>
   <style>
     * {
       box-sizing: border-box;
@@ -535,6 +535,64 @@
     #fighter-1p { left: 15%; }
     #fighter-2p { right: 15%; }
 
+    /* 单人模式：左侧1P机甲炮台，正中间一个小僵尸，发射炮弹直击正中间 */
+    .arena-stage.single-zombie-mode #fighter-1p {
+      left: 14%;
+    }
+    .arena-stage.single-zombie-mode #fighter-2p {
+      left: 50%;
+      right: auto;
+      transform: translateX(-50%);
+      animation: zombieBob 1.8s ease-in-out infinite;
+    }
+    .arena-stage.single-zombie-mode #fighter-2p.hit-flash {
+      filter: brightness(2.5) saturate(0.2);
+      transform: translateX(-50%) scale(0.88) rotate(8deg) !important;
+    }
+    @keyframes zombieBob {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-5px); }
+    }
+
+    /* 发光炮弹样式与飞向正中间动画 */
+    .cannon-shell {
+      position: absolute;
+      left: 24%;
+      bottom: 34%;
+      width: 44px;
+      height: 22px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 70% 50%, #ffffff 0%, #fde047 45%, #f97316 100%);
+      box-shadow: 0 0 18px #fde047, 0 0 32px #f97316;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 8;
+    }
+    .cannon-shell::after {
+      content: "";
+      position: absolute;
+      right: 100%;
+      top: 4px;
+      width: 36px;
+      height: 14px;
+      background: linear-gradient(90deg, transparent, rgba(253, 224, 71, 0.75));
+      border-radius: 999px;
+    }
+    .cannon-shell.super-shell {
+      width: 64px;
+      height: 32px;
+      background: radial-gradient(circle at 70% 50%, #ffffff 0%, #38bdf8 45%, #2563eb 100%);
+      box-shadow: 0 0 24px #38bdf8, 0 0 42px #60a5fa;
+    }
+    .cannon-shell.fire {
+      animation: shellFlyCenter 0.24s cubic-bezier(0.18, 0.89, 0.32, 1.05) forwards;
+    }
+    @keyframes shellFlyCenter {
+      0% { opacity: 1; left: 24%; transform: scale(0.85); }
+      85% { opacity: 1; left: 47%; transform: scale(1.1); }
+      100% { opacity: 0; left: 50%; transform: scale(1.4); }
+    }
+
     .fighter-slot.idle-breathe {
       animation: gentleBreathe 2.8s ease-in-out infinite;
     }
@@ -691,6 +749,15 @@
       padding-bottom: env(safe-area-inset-bottom);
       min-height: 0;
       overflow: hidden;
+    }
+    .quiz-deck.single-pve {
+      grid-template-columns: minmax(0, 1fr);
+      padding-left: max(16px, 8vw);
+      padding-right: max(16px, 8vw);
+    }
+    .quiz-deck.single-pve .deck-divider,
+    .quiz-deck.single-pve #zone-2p {
+      display: none !important;
     }
 
     .deck-divider {
@@ -1232,6 +1299,7 @@
         <div class="fighter-visual" id="battle-art-2p"></div>
       </div>
 
+      <div class="cannon-shell" id="cannon-shell"></div>
       <svg class="slash-arc" id="slash-fx" viewBox="0 0 200 200">
         <path d="M 45 25 Q 175 100 45 175 Q 130 100 45 25 Z" fill="#fde047" />
         <path d="M 65 40 Q 160 100 65 160 Q 125 100 65 40 Z" fill="#ffffff" />
@@ -1381,6 +1449,45 @@
         </svg>`;
     }
 
+    function buildZombieSVG(stage = 1) {
+      const hat = stage >= 8
+        ? `<rect x="64" y="14" width="72" height="22" rx="6" fill="#475569" stroke="#090d16" stroke-width="4"/><rect x="56" y="32" width="88" height="8" rx="4" fill="#94a3b8" stroke="#090d16" stroke-width="3"/>`
+        : stage >= 4
+        ? `<polygon points="100,10 74,40 126,40" fill="#f97316" stroke="#090d16" stroke-width="4" stroke-linejoin="round"/><rect x="68" y="36" width="64" height="8" rx="4" fill="#fb923c" stroke="#090d16" stroke-width="3"/>`
+        : `<path d="M92 36 Q100 18 112 24" fill="none" stroke="#4ade80" stroke-width="4" stroke-linecap="round"/><circle cx="114" cy="24" r="5" fill="#fde047" stroke="#090d16" stroke-width="2.5"/>`;
+
+      return `
+        <svg viewBox="0 0 200 210" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="display:block;width:100%;height:100%;max-width:100%;max-height:100%;" xmlns="http://www.w3.org/2000/svg">
+          <!-- 破旧披风 -->
+          <path d="M62 96 L42 168 L158 168 L138 96 Z" fill="#312e81" stroke="#090d16" stroke-width="4" stroke-linejoin="round"/>
+          <!-- 双腿 -->
+          <rect x="70" y="150" width="22" height="34" rx="7" fill="#1e293b" stroke="#090d16" stroke-width="4"/>
+          <rect x="108" y="150" width="22" height="34" rx="7" fill="#1e293b" stroke="#090d16" stroke-width="4"/>
+          <rect x="64" y="178" width="32" height="16" rx="6" fill="#475569" stroke="#090d16" stroke-width="3.5"/>
+          <rect x="104" y="178" width="32" height="16" rx="6" fill="#475569" stroke="#090d16" stroke-width="3.5"/>
+          <!-- 身体（小西装） -->
+          <rect x="64" y="96" width="72" height="58" rx="14" fill="#334155" stroke="#090d16" stroke-width="4.5"/>
+          <polygon points="100,98 88,116 112,116" fill="#f8fafc"/>
+          <polygon points="100,104 95,134 100,142 105,134" fill="#ef4444" stroke="#090d16" stroke-width="2.5"/>
+          <!-- 向前伸出的僵尸双手（朝左侧1P机甲） -->
+          <rect x="26" y="102" width="44" height="18" rx="9" fill="#84cc16" stroke="#090d16" stroke-width="4"/>
+          <rect x="34" y="122" width="40" height="16" rx="8" fill="#65a30d" stroke="#090d16" stroke-width="4"/>
+          <!-- 头饰 -->
+          ${hat}
+          <!-- Q版小僵尸大脑袋 -->
+          <rect x="58" y="38" width="84" height="62" rx="22" fill="#84cc16" stroke="#090d16" stroke-width="4.5"/>
+          <!-- 呆萌大小眼 -->
+          <circle cx="82" cy="66" r="13" fill="#fef08a" stroke="#090d16" stroke-width="3.5"/>
+          <circle cx="80" cy="66" r="5" fill="#090d16"/>
+          <circle cx="114" cy="66" r="10" fill="#fef08a" stroke="#090d16" stroke-width="3.5"/>
+          <circle cx="112" cy="66" r="4" fill="#090d16"/>
+          <!-- 锯齿小牙 -->
+          <rect x="76" y="83" width="44" height="10" rx="5" fill="#365314" stroke="#090d16" stroke-width="3"/>
+          <rect x="84" y="83" width="7" height="6" fill="#ffffff"/>
+          <rect x="103" y="83" width="7" height="6" fill="#ffffff"/>
+        </svg>`;
+    }
+
     /* ================= 语音解说引擎 ================= */
     const voiceState = { enabled: true, zhVoice: null };
 
@@ -1402,11 +1509,21 @@
       if (!voiceState.enabled || !('speechSynthesis' in window) || !text) return;
       try {
         window.speechSynthesis.cancel();
+        const isPureEng = /^[A-Za-z0-9\s.,?!'’“-]+$/.test(text.trim());
         const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = 'zh-CN';
-        if (voiceState.zhVoice) utter.voice = voiceState.zhVoice;
-        utter.rate = 0.96;
-        utter.pitch = 1.08;
+        if (isPureEng) {
+          utter.lang = 'en-US';
+          const voices = window.speechSynthesis.getVoices();
+          const enV = voices.find(v => v.lang.startsWith('en'));
+          if (enV) utter.voice = enV;
+          utter.rate = 0.9;
+          utter.pitch = 1.02;
+        } else {
+          utter.lang = 'zh-CN';
+          if (voiceState.zhVoice) utter.voice = voiceState.zhVoice;
+          utter.rate = 0.96;
+          utter.pitch = 1.08;
+        }
         window.speechSynthesis.speak(utter);
       } catch (e) {}
     }
@@ -1598,6 +1715,8 @@
       campaignClearedTotal: parseInt(localStorage.getItem('smc_cleared') || '0', 10),
       p1: { charId: 0, diff: 'L1', subj: 'all', customImg: null, hp: 100, sp: 0, score: 0, correct: 0, locked: false, q: null },
       p2: { charId: 3, diff: 'L1', subj: 'all', customImg: null, hp: 100, sp: 0, score: 0, correct: 0, locked: false, q: null },
+      swapLeft: { 1: 3, 2: 3 },
+      swapCooldown: { 1: 0, 2: 0 },
       wrongLogs: [],
       inBattle: false,
       aiTimer: null
@@ -1606,7 +1725,7 @@
     function updateStarUI() {
       document.getElementById('total-stars').textContent = state.stars;
       localStorage.setItem('smc_stars', String(state.stars));
-      const rank = state.stars >= 80 ? '银河大博士' : state.stars >= 50 ? '超级机甲王' : state.stars >= 30 ? '星际护卫队' : '见习机甲师';
+      const rank = state.stars >= 100 ? '👑 银河大博士' : state.stars >= 60 ? '🌌 星云机甲王' : state.stars >= 30 ? '🥇 黄金护卫队' : '🔰 见习机甲师';
       document.getElementById('rank-title').textContent = rank;
     }
 
@@ -1621,6 +1740,12 @@
         card.onclick = () => selectCharacter(m.id);
         grid.appendChild(card);
       });
+      try {
+        const saved1 = localStorage.getItem('smc_art_p1');
+        const saved2 = localStorage.getItem('smc_art_p2');
+        if (saved1) state.p1.customImg = saved1;
+        if (saved2) state.p2.customImg = saved2;
+      } catch (e) {}
       refreshSelectUI();
       updateStarUI();
       initVoices();
@@ -1653,6 +1778,10 @@
       document.getElementById('stage-badge-btn').textContent = `🚩 闯关：第 ${state.campaignStage}/10 关 (已通 ${state.campaignClearedTotal}/100 题)`;
       document.getElementById('main-start-btn').textContent = `挑战第 ${state.campaignStage} 关！`;
       refreshSelectUI();
+      if (state.mode === 'pve') {
+        document.getElementById('p2-preview-art').innerHTML = buildZombieSVG(state.campaignStage);
+        document.getElementById('p2-preview-name').textContent = `第${state.campaignStage}关 · 星际小僵尸`;
+      }
     }
 
     function resetCampaignStage() {
@@ -1663,10 +1792,24 @@
       syncCampaignStageUI();
     }
 
+    function updateSwapUI(p) {
+      const btn = document.querySelector(`#zone-${p}p .quiz-meta button`);
+      if (!btn) return;
+      const left = state.swapLeft[p];
+      btn.textContent = `🔄 换题 (${left})`;
+      btn.style.opacity = left > 0 ? '1' : '0.45';
+    }
+
     function skipQuestion(p) {
       if (!state.inBattle) return;
       const pObj = p === 1 ? state.p1 : state.p2;
       if (pObj.locked) return;
+      const now = Date.now();
+      if (now - state.swapCooldown[p] < 2000) return;
+      if (state.swapLeft[p] <= 0) return;
+      state.swapLeft[p] -= 1;
+      state.swapCooldown[p] = now;
+      updateSwapUI(p);
       nextQuestion(p, true);
     }
 
@@ -1716,6 +1859,9 @@
       reader.onload = () => {
         const obj = p === 1 ? state.p1 : state.p2;
         obj.customImg = reader.result;
+        try {
+          localStorage.setItem(`smc_art_p${p}`, reader.result);
+        } catch (e) {}
         refreshSelectUI();
       };
       reader.readAsDataURL(file);
@@ -1755,6 +1901,10 @@
       recentPrompts[1] = [];
       recentPrompts[2] = [];
 
+      state.swapLeft = { 1: 3, 2: 3 };
+      state.swapCooldown = { 1: 0, 2: 0 };
+      updateSwapUI(1);
+      updateSwapUI(2);
       [state.p1, state.p2].forEach(p => {
         p.hp = 100;
         p.sp = 0;
@@ -1764,19 +1914,29 @@
       });
 
       const deck = document.getElementById('quiz-deck');
+      const arena = document.querySelector('.arena-stage');
       deck.classList.toggle('single-pve', state.mode === 'pve');
       deck.classList.toggle('dual-pvp', state.mode === 'pvp');
+      arena.classList.toggle('single-zombie-mode', state.mode === 'pve');
 
-      if (state.mode === 'pve') {
-        const cfg = CAMPAIGN_STAGES[Math.max(0, Math.min(9, state.campaignStage - 1))];
-        state.p2.charId = cfg.bossId;
-      }
       const m1 = ROSTER[state.p1.charId];
       const m2 = ROSTER[state.p2.charId];
       document.getElementById('hud-p1-name').textContent = `1P ${m1.name}`;
-      document.getElementById('hud-p2-name').textContent = `${state.mode === 'pve' ? `第${state.campaignStage}关 Boss·` : '2P '}${m2.name}`;
       document.getElementById('battle-art-1p').innerHTML = getArtHTML(state.p1);
-      document.getElementById('battle-art-2p').innerHTML = getArtHTML(state.p2);
+
+      if (state.mode === 'pve') {
+        document.getElementById('hud-p2-name').textContent = `第${state.campaignStage}关 · 星际小僵尸`;
+        document.getElementById('battle-art-2p').innerHTML = buildZombieSVG(state.campaignStage);
+        document.getElementById('dmg-2p').style.left = '50%';
+        document.getElementById('dmg-2p').style.right = 'auto';
+        document.getElementById('dmg-2p').style.transform = 'translateX(-50%)';
+      } else {
+        document.getElementById('hud-p2-name').textContent = `2P ${m2.name}`;
+        document.getElementById('battle-art-2p').innerHTML = getArtHTML(state.p2);
+        document.getElementById('dmg-2p').style.left = 'auto';
+        document.getElementById('dmg-2p').style.right = '18%';
+        document.getElementById('dmg-2p').style.transform = 'none';
+      }
 
       const subjNames = { all: '全科', math: '数学', logic: '逻辑', eng: '英语' };
       document.getElementById('q1-tag').textContent = `1P · ${state.p1.diff} ${subjNames[state.p1.subj]}`;
@@ -1795,20 +1955,12 @@
 
       const toast = document.getElementById('duel-toast');
       toast.textContent = state.mode === 'pve'
-        ? `🚩 第 ${state.campaignStage} / 10 关 · 迎战 ${m2.name} (本关10题)！`
+        ? `🚩 第 ${state.campaignStage} / 10 关 · 炮击正中间小僵尸 (10发炮弹通关)！`
         : `1P ${m1.name}  VS  2P ${m2.name} · 10题对决开始！`;
       toast.classList.add('show');
       setTimeout(() => toast.classList.remove('show'), 1400);
 
       clearInterval(state.aiTimer);
-      if (state.mode === 'pve') {
-        state.aiTimer = setInterval(() => {
-          if (!state.inBattle || state.p2.locked) return;
-          const success = Math.random() < 0.78;
-          const pickIdx = success ? state.p2.q.answer : (state.p2.q.answer + 1) % 3;
-          submitAnswer(2, pickIdx);
-        }, 3500);
-      }
     }
 
     function returnToSelect() {
@@ -1921,6 +2073,35 @@
       const slash = document.getElementById('slash-fx');
       const dmgEl = document.getElementById(`dmg-${defNum}p`);
 
+      if (state.mode === 'pve' && p === 1) {
+        // 单人模式：1P 机甲发出一枚发光炮弹飞向正中间的小僵尸
+        const shell = document.getElementById('cannon-shell');
+        shell.classList.remove('fire', 'super-shell');
+        if (isSuper) shell.classList.add('super-shell');
+        void shell.offsetWidth;
+        shell.classList.add('fire');
+
+        atkEl.style.transform = 'translateX(-10px) scale(1.04)';
+        setTimeout(() => { atkEl.style.transform = ''; }, 160);
+
+        setTimeout(() => {
+          slash.classList.remove('show');
+          void slash.offsetWidth;
+          slash.classList.add('show');
+
+          defEl.classList.add('hit-flash');
+          dmgEl.textContent = isSuper ? `巨炮轰击 -${dmg}!` : `炮弹命中 -${dmg}!`;
+          dmgEl.classList.remove('show');
+          void dmgEl.offsetWidth;
+          dmgEl.classList.add('show');
+        }, 170);
+
+        setTimeout(() => {
+          defEl.classList.remove('hit-flash');
+        }, 380);
+        return;
+      }
+
       atkEl.classList.remove('idle-breathe');
       atkEl.classList.add('attack-dash');
 
@@ -1995,10 +2176,10 @@
           <div>奖励星星：<b>+${winnerP === 1 ? 5 : 2} ⭐</b></div>
         </div>
         <div class="stat-box">
-          <div class="p2-color" style="font-weight:900;">${state.mode === 'pve' ? 'AI' : '2P'} ${m2.name}</div>
-          <div>答对题数：<b>${state.p2.correct} 题</b></div>
-          <div>战绩总分：<b>${state.p2.score} 分</b></div>
-          <div>奖励星星：<b>+${winnerP === 2 ? 5 : 2} ⭐</b></div>
+          <div class="p2-color" style="font-weight:900;">${state.mode === 'pve' ? `第${state.campaignStage}关 · 星际小僵尸` : `2P ${m2.name}`}</div>
+          <div>${state.mode === 'pve' ? `承受炮弹：<b>${state.p1.correct} 发</b>` : `答对题数：<b>${state.p2.correct} 题</b>`}</div>
+          <div>${state.mode === 'pve' ? `剩余血量：<b>${Math.max(0, state.p2.hp)}</b>` : `战绩总分：<b>${state.p2.score} 分</b>`}</div>
+          <div>${state.mode === 'pve' ? '状态：<b>已被击退</b>' : `奖励星星：<b>+${winnerP === 2 ? 5 : 2} ⭐</b>`}</div>
         </div>
       `;
 
