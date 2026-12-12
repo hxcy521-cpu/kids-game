@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="星际机甲格斗王" />
-  <title>星际机甲格斗王 V3.9 | STAR MECHA CLASH</title>
+  <title>星际机甲格斗王 V3.10 | STAR MECHA CLASH</title>
   <style>
     * {
       box-sizing: border-box;
@@ -121,12 +121,65 @@
       padding: 10px;
       border-radius: 16px;
       background: rgba(15, 23, 42, 0.72);
-      border: 2px solid rgba(56, 189, 248, 0.4);
+      border: 2px solid rgba(56, 189, 248, 0.32);
       min-width: 0;
+      cursor: pointer;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
     .preview-panel.p2 {
-      border-color: rgba(244, 114, 182, 0.4);
+      border-color: rgba(244, 114, 182, 0.32);
+    }
+
+    .preview-panel.p1.pick-active {
+      border-color: #38bdf8;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.45), inset 0 0 14px rgba(56, 189, 248, 0.16);
+    }
+
+    .preview-panel.p2.pick-active {
+      border-color: #f472b6;
+      box-shadow: 0 0 18px rgba(244, 114, 182, 0.45), inset 0 0 14px rgba(244, 114, 182, 0.16);
+    }
+
+    /* 单人模式右侧小僵尸动态呼吸与可点击换色 */
+    .mecha-art-box.zombie-alive svg {
+      animation: previewZombieIdle 1.6s ease-in-out infinite;
+      transform: none !important;
+      cursor: pointer;
+    }
+
+    @keyframes previewZombieIdle {
+      0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+      25% { transform: translateY(-6px) rotate(-3deg) scale(1.03); }
+      75% { transform: translateY(-4px) rotate(3deg) scale(1.02); }
+    }
+
+    .zombie-color-btn {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(163, 230, 53, 0.65);
+      background: linear-gradient(90deg, rgba(101, 163, 13, 0.35), rgba(168, 85, 247, 0.35));
+      color: #ecfccb;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.1s ease;
+    }
+    .zombie-color-btn:active { transform: scale(0.96); }
+
+    .target-btn.active-p1 {
+      border-color: #38bdf8;
+      background: rgba(2, 132, 199, 0.35);
+      color: #e0f2fe;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+    }
+    .target-btn.active-p2 {
+      border-color: #f472b6;
+      background: rgba(219, 39, 119, 0.35);
+      color: #fce7f3;
+      box-shadow: 0 0 12px rgba(244, 114, 182, 0.4);
     }
 
     .player-tag {
@@ -926,6 +979,244 @@
       padding: 8px;
     }
 
+    /* ================= 2.5 赢得比赛后：满屏炫酷双人对战终结演出 ================= */
+    #victory-showcase {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 50%, #1e1b4b 0%, #090d1f 55%, #020617 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .vs-rays {
+      position: absolute;
+      width: 180vmax;
+      height: 180vmax;
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(56, 189, 248, 0.14) 0deg 8deg,
+        transparent 8deg 18deg,
+        rgba(250, 204, 21, 0.12) 18deg 24deg,
+        transparent 24deg 36deg
+      );
+      animation: spinRays 7s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes spinRays {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .vs-horizon {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 4px;
+      background: linear-gradient(90deg, #38bdf8, #fde047, #f472b6);
+      box-shadow: 0 0 24px #38bdf8, 0 0 42px #fde047;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .vs-fighter {
+      position: absolute;
+      width: clamp(160px, 30vw, 330px);
+      height: clamp(160px, 42vh, 330px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, filter 0.15s ease;
+    }
+
+    .vs-fighter svg, .vs-fighter img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.8));
+    }
+
+    #vs-f1 {
+      left: 10%;
+      transform: translateX(-120%);
+    }
+
+    #vs-f2 {
+      right: 10%;
+      transform: translateX(120%);
+    }
+
+    #vs-f2.flip-mecha svg, #vs-f2.flip-mecha img {
+      transform: scaleX(-1);
+    }
+
+    #vs-f1.enter { transform: translateX(0); }
+    #vs-f2.enter { transform: translateX(0); }
+
+    #vs-f1.clash { transform: translateX(22vw) scale(1.12) rotate(5deg); }
+    #vs-f2.clash { transform: translateX(-22vw) scale(1.12) rotate(-5deg); }
+
+    #vs-f1.winner-pose {
+      left: 50%;
+      transform: translateX(-50%) scale(1.28);
+      filter: drop-shadow(0 0 32px rgba(250, 204, 21, 0.95));
+      z-index: 9;
+    }
+
+    #vs-f2.winner-pose {
+      right: 50%;
+      transform: translateX(50%) scale(1.28);
+      filter: drop-shadow(0 0 32px rgba(244, 114, 182, 0.95));
+      z-index: 9;
+    }
+
+    #vs-f1.loser-ko {
+      transform: translateX(-85vw) translateY(-12vh) rotate(-42deg) scale(0.65);
+      opacity: 0;
+      filter: brightness(2.5);
+    }
+
+    #vs-f2.loser-ko {
+      transform: translateX(85vw) translateY(-12vh) rotate(42deg) scale(0.65);
+      opacity: 0;
+      filter: brightness(2.5);
+    }
+
+    .vs-beam {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 0;
+      transform: translateY(-50%);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.2), #ffffff 48%, #fde047 52%, rgba(244, 114, 182, 0.2));
+      box-shadow: 0 0 40px #38bdf8, 0 0 70px #fde047;
+      opacity: 0;
+      z-index: 7;
+      pointer-events: none;
+    }
+
+    .vs-beam.fire {
+      animation: megaBeam 0.65s ease-out forwards;
+    }
+
+    @keyframes megaBeam {
+      0% { opacity: 1; height: 14px; }
+      35% { opacity: 1; height: 110px; }
+      100% { opacity: 0; height: 18px; }
+    }
+
+    .vs-shockwave {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 8px solid #fde047;
+      box-shadow: 0 0 36px #38bdf8, inset 0 0 24px #ffffff;
+      opacity: 0;
+      z-index: 8;
+      pointer-events: none;
+    }
+
+    .vs-shockwave.pop {
+      animation: shockPop 0.55s ease-out forwards;
+    }
+
+    @keyframes shockPop {
+      0% { opacity: 1; transform: scale(0.4); border-width: 12px; }
+      100% { opacity: 0; transform: scale(11); border-width: 1px; }
+    }
+
+    .vs-clash-fx {
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      opacity: 0;
+      z-index: 8;
+      pointer-events: none;
+    }
+
+    .vs-clash-fx.pop {
+      animation: clashFlash 0.28s ease-out forwards;
+    }
+
+    @keyframes clashFlash {
+      0% { opacity: 1; transform: scale(0.5) rotate(-18deg); }
+      55% { opacity: 1; transform: scale(1.25) rotate(8deg); }
+      100% { opacity: 0; transform: scale(1.45) rotate(20deg); }
+    }
+
+    .vs-banner-wrap {
+      position: absolute;
+      top: 10%;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      z-index: 12;
+      pointer-events: none;
+      width: 92%;
+    }
+
+    .vs-kicker {
+      font-size: clamp(14px, 2vw, 22px);
+      font-weight: 900;
+      letter-spacing: 4px;
+      color: #38bdf8;
+      text-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+    }
+
+    .vs-headline {
+      font-size: clamp(30px, 5.5vw, 66px);
+      font-weight: 900;
+      color: #fde047;
+      text-shadow: 0 5px 0 #b45309, 0 0 28px rgba(250, 204, 21, 0.9);
+      line-height: 1.15;
+      margin-top: 4px;
+    }
+
+    .vs-sparks {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+      overflow: hidden;
+    }
+
+    .spark-dot {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      animation: sparkFly 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes sparkFly {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.2); }
+    }
+
+    .vs-skip-btn {
+      position: absolute;
+      top: max(14px, env(safe-area-inset-top));
+      right: max(16px, env(safe-area-inset-right));
+      z-index: 15;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(15, 23, 42, 0.78);
+      color: #f8fafc;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
     /* ================= 3. 结算与错题维修站弹窗 ================= */
     #result-modal {
       position: fixed;
@@ -1069,7 +1360,7 @@
         bottom: 10%;
       }
       #fighter-1p { left: 8%; }
-      #fighter-2p { right: 8%; }
+      .arena-stage:not(.single-zombie-mode) #fighter-2p { right: 8%; }
       #fighter-1p.attack-dash { transform: translateX(30vw) scale(1.06) !important; }
       #fighter-2p.attack-dash { transform: translateX(-30vw) scale(1.06) !important; }
 
@@ -1178,7 +1469,7 @@
 
     <div class="sel-main">
       <!-- 1P 预览与独立设置 -->
-      <div class="preview-panel p1">
+      <div class="preview-panel p1 pick-active" id="panel-p1" onclick="setPickTarget(1)">
         <div class="player-tag">
           <span class="p1-color">1P 蓝方</span>
           <span style="font-size:11px;color:#94a3b8;">A / S / D</span>
@@ -1209,7 +1500,7 @@
       <div class="roster-grid" id="roster-grid"></div>
 
       <!-- 2P 预览与独立设置 -->
-      <div class="preview-panel p2">
+      <div class="preview-panel p2" id="panel-p2" onclick="handleP2PanelClick()">
         <div class="player-tag">
           <span class="p2-color" id="p2-role-label">2P 红方</span>
           <span style="font-size:11px;color:#94a3b8;">J / K / L</span>
@@ -1229,7 +1520,8 @@
             <button class="pill-btn" onclick="setPlayerSubj(2,'logic')">逻辑</button>
             <button class="pill-btn" onclick="setPlayerSubj(2,'eng')">英语</button>
           </div>
-          <label class="upload-label">
+          <button class="zombie-color-btn hidden" id="zombie-color-btn" onclick="event.stopPropagation(); cycleZombieColor()">🎨 换僵尸颜色：经典绿</button>
+          <label class="upload-label" id="p2-upload-label" onclick="event.stopPropagation()">
             🖼️ 导入 2P 立绘 (PNG/JPG)
             <input type="file" accept="image/*" class="hidden" onchange="handleCustomArt(2, event)" />
           </label>
@@ -1238,9 +1530,10 @@
     </div>
 
     <footer class="sel-footer">
-      <button class="target-btn" id="pick-turn-btn" onclick="togglePickTarget()">当前选人：1P 蓝方</button>
+      <button class="target-btn active-p1" id="pick-1p-btn" onclick="setPickTarget(1)">✅ 选 1P 蓝方</button>
       <button class="target-btn hidden" id="stage-badge-btn" onclick="resetCampaignStage()" title="点击可重置回第1关">🚩 闯关进度：第 1 / 10 关 (累计 0/100 题)</button>
       <button class="start-btn" id="main-start-btn" onclick="startBattle()">开始对决 FIGHT!</button>
+      <button class="target-btn" id="pick-2p-btn" onclick="setPickTarget(2)">选 2P 红方</button>
     </footer>
   </section>
 
@@ -1265,6 +1558,7 @@
         <div class="vs-badge">VS</div>
         <div id="round-progress" style="font-size:11px;font-weight:800;color:#94a3b8;">每轮 10 题决胜</div>
         <div class="hud-ctrl-row">
+          <button class="back-mini-btn voice-on" id="sfx-toggle-btn" onclick="toggleSFX()">🎵 音效开</button>
           <button class="back-mini-btn voice-on" id="voice-toggle-btn" onclick="toggleVoice()">🔊 语音开</button>
           <button class="back-mini-btn" onclick="returnToSelect()">返回选人</button>
         </div>
@@ -1369,6 +1663,26 @@
     </section>
   </main>
 
+  <!-- ==================== 2.5 满屏炫酷双人对战终结演出 ==================== -->
+  <div id="victory-showcase" class="hidden">
+    <div class="vs-rays"></div>
+    <div class="vs-horizon"></div>
+    <button class="vs-skip-btn" onclick="skipVictoryShowcase()">跳过 ⏭️</button>
+    <div class="vs-banner-wrap">
+      <div class="vs-kicker" id="vs-kicker">FINAL CLASH · 终极对决</div>
+      <div class="vs-headline" id="vs-headline">巅峰爆发！</div>
+    </div>
+    <div class="vs-fighter" id="vs-f1"></div>
+    <div class="vs-fighter" id="vs-f2"></div>
+    <div class="vs-beam" id="vs-beam"></div>
+    <div class="vs-shockwave" id="vs-shockwave"></div>
+    <svg class="vs-clash-fx" id="vs-clash-fx" viewBox="0 0 200 200">
+      <path d="M 20 20 L 180 180 M 180 20 L 20 180" stroke="#fde047" stroke-width="18" stroke-linecap="round"/>
+      <path d="M 20 20 L 180 180 M 180 20 L 20 180" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+    </svg>
+    <div class="vs-sparks" id="vs-sparks"></div>
+  </div>
+
   <!-- ==================== 3. 结算与错题维修站 ==================== -->
   <div id="result-modal" class="hidden">
     <div class="result-card">
@@ -1449,7 +1763,16 @@
         </svg>`;
     }
 
-    function buildZombieSVG(stage = 1) {
+    const ZOMBIE_THEMES = [
+      { name: '经典绿', skin: '#84cc16', arm2: '#65a30d', mouth: '#365314', cape: '#312e81', suit: '#334155', tie: '#ef4444' },
+      { name: '毒液紫', skin: '#a855f7', arm2: '#7e22ce', mouth: '#3b0764', cape: '#1e1b4b', suit: '#4c1d95', tie: '#fde047' },
+      { name: '熔岩红', skin: '#f87171', arm2: '#dc2626', mouth: '#450a0a', cape: '#7f1d1d', suit: '#292524', tie: '#fb923c' },
+      { name: '冰霜蓝', skin: '#38bdf8', arm2: '#0284c7', mouth: '#0c4a6e', cape: '#1e3a8a', suit: '#1e293b', tie: '#f472b6' },
+      { name: '黄金王', skin: '#facc15', arm2: '#ca8a04', mouth: '#422006', cape: '#713f12', suit: '#1f2937', tie: '#38bdf8' }
+    ];
+
+    function buildZombieSVG(stage = 1, colorIdx = 0) {
+      const th = ZOMBIE_THEMES[colorIdx % ZOMBIE_THEMES.length] || ZOMBIE_THEMES[0];
       const hat = stage >= 8
         ? `<rect x="64" y="14" width="72" height="22" rx="6" fill="#475569" stroke="#090d16" stroke-width="4"/><rect x="56" y="32" width="88" height="8" rx="4" fill="#94a3b8" stroke="#090d16" stroke-width="3"/>`
         : stage >= 4
@@ -1458,38 +1781,133 @@
 
       return `
         <svg viewBox="0 0 200 210" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="display:block;width:100%;height:100%;max-width:100%;max-height:100%;" xmlns="http://www.w3.org/2000/svg">
-          <!-- 破旧披风 -->
-          <path d="M62 96 L42 168 L158 168 L138 96 Z" fill="#312e81" stroke="#090d16" stroke-width="4" stroke-linejoin="round"/>
-          <!-- 双腿 -->
+          <path d="M62 96 L42 168 L158 168 L138 96 Z" fill="${th.cape}" stroke="#090d16" stroke-width="4" stroke-linejoin="round"/>
           <rect x="70" y="150" width="22" height="34" rx="7" fill="#1e293b" stroke="#090d16" stroke-width="4"/>
           <rect x="108" y="150" width="22" height="34" rx="7" fill="#1e293b" stroke="#090d16" stroke-width="4"/>
           <rect x="64" y="178" width="32" height="16" rx="6" fill="#475569" stroke="#090d16" stroke-width="3.5"/>
           <rect x="104" y="178" width="32" height="16" rx="6" fill="#475569" stroke="#090d16" stroke-width="3.5"/>
-          <!-- 身体（小西装） -->
-          <rect x="64" y="96" width="72" height="58" rx="14" fill="#334155" stroke="#090d16" stroke-width="4.5"/>
+          <rect x="64" y="96" width="72" height="58" rx="14" fill="${th.suit}" stroke="#090d16" stroke-width="4.5"/>
           <polygon points="100,98 88,116 112,116" fill="#f8fafc"/>
-          <polygon points="100,104 95,134 100,142 105,134" fill="#ef4444" stroke="#090d16" stroke-width="2.5"/>
-          <!-- 向前伸出的僵尸双手（朝左侧1P机甲） -->
-          <rect x="26" y="102" width="44" height="18" rx="9" fill="#84cc16" stroke="#090d16" stroke-width="4"/>
-          <rect x="34" y="122" width="40" height="16" rx="8" fill="#65a30d" stroke="#090d16" stroke-width="4"/>
-          <!-- 头饰 -->
+          <polygon points="100,104 95,134 100,142 105,134" fill="${th.tie}" stroke="#090d16" stroke-width="2.5"/>
+          <rect x="26" y="102" width="44" height="18" rx="9" fill="${th.skin}" stroke="#090d16" stroke-width="4"/>
+          <rect x="34" y="122" width="40" height="16" rx="8" fill="${th.arm2}" stroke="#090d16" stroke-width="4"/>
           ${hat}
-          <!-- Q版小僵尸大脑袋 -->
-          <rect x="58" y="38" width="84" height="62" rx="22" fill="#84cc16" stroke="#090d16" stroke-width="4.5"/>
-          <!-- 呆萌大小眼 -->
+          <rect x="58" y="38" width="84" height="62" rx="22" fill="${th.skin}" stroke="#090d16" stroke-width="4.5"/>
           <circle cx="82" cy="66" r="13" fill="#fef08a" stroke="#090d16" stroke-width="3.5"/>
           <circle cx="80" cy="66" r="5" fill="#090d16"/>
           <circle cx="114" cy="66" r="10" fill="#fef08a" stroke="#090d16" stroke-width="3.5"/>
           <circle cx="112" cy="66" r="4" fill="#090d16"/>
-          <!-- 锯齿小牙 -->
-          <rect x="76" y="83" width="44" height="10" rx="5" fill="#365314" stroke="#090d16" stroke-width="3"/>
+          <rect x="76" y="83" width="44" height="10" rx="5" fill="${th.mouth}" stroke="#090d16" stroke-width="3"/>
           <rect x="84" y="83" width="7" height="6" fill="#ffffff"/>
           <rect x="103" y="83" width="7" height="6" fill="#ffffff"/>
         </svg>`;
     }
 
-    /* ================= 语音解说引擎 ================= */
-    const voiceState = { enabled: true, zhVoice: null };
+    /* ================= 离线 Web Audio 音效引擎 ================= */
+    const SFX = {
+      enabled: true,
+      ctx: null,
+      ensure() {
+        if (!this.enabled) return null;
+        try {
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) this.ctx = new AC();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+          return this.ctx;
+        } catch (e) { return null; }
+      },
+      tone(freq1, freq2, dur, type = 'sine', gainVal = 0.14, delay = 0) {
+        const ctx = this.ensure();
+        if (!ctx) return;
+        const t = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq1, t);
+        if (freq2 !== freq1) osc.frequency.exponentialRampToValueAtTime(Math.max(20, freq2), t + dur);
+        g.gain.setValueAtTime(0.001, t);
+        g.gain.linearRampToValueAtTime(gainVal, t + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + dur + 0.02);
+      },
+      noise(dur, gainVal = 0.12, delay = 0, highpass = 500) {
+        const ctx = this.ensure();
+        if (!ctx) return;
+        const t = ctx.currentTime + delay;
+        const bufSize = Math.floor(ctx.sampleRate * dur);
+        const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(highpass, t);
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(gainVal, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        src.connect(filter);
+        filter.connect(g);
+        g.connect(ctx.destination);
+        src.start(t);
+        src.stop(t + dur + 0.02);
+      },
+      click() {
+        this.tone(680, 920, 0.05, 'triangle', 0.09);
+      },
+      correct() {
+        this.tone(523.25, 523.25, 0.09, 'sine', 0.14, 0);
+        this.tone(659.25, 659.25, 0.09, 'sine', 0.14, 0.06);
+        this.tone(783.99, 1046.5, 0.16, 'triangle', 0.15, 0.12);
+      },
+      wrong() {
+        this.tone(240, 145, 0.22, 'triangle', 0.16, 0);
+      },
+      cannon(isSuper = false) {
+        this.tone(isSuper ? 960 : 760, 170, 0.18, 'sawtooth', isSuper ? 0.14 : 0.1, 0);
+        this.noise(0.18, isSuper ? 0.18 : 0.12, 0.15, isSuper ? 320 : 520);
+        this.tone(isSuper ? 160 : 120, 38, 0.26, 'sine', isSuper ? 0.24 : 0.18, 0.15);
+      },
+      slash(isSuper = false) {
+        this.noise(0.14, isSuper ? 0.18 : 0.12, 0.04, 1400);
+        this.tone(isSuper ? 880 : 620, 210, 0.15, 'triangle', 0.14, 0.05);
+        if (isSuper) {
+          this.tone(180, 50, 0.3, 'sawtooth', 0.18, 0.12);
+        }
+      },
+      clash() {
+        this.noise(0.12, 0.2, 0, 1800);
+        this.tone(920, 240, 0.14, 'sawtooth', 0.14, 0);
+        this.tone(150, 45, 0.18, 'sine', 0.22, 0.02);
+      },
+      megaFinish() {
+        this.tone(220, 880, 0.28, 'sawtooth', 0.14, 0);
+        this.noise(0.42, 0.24, 0.2, 420);
+        this.tone(180, 34, 0.48, 'sine', 0.28, 0.2);
+      },
+      victoryFanfare() {
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((n, i) => this.tone(n, n, i === 3 ? 0.45 : 0.14, 'triangle', 0.16, i * 0.11));
+      }
+    };
+
+    function toggleSFX() {
+      SFX.enabled = !SFX.enabled;
+      const btn = document.getElementById('sfx-toggle-btn');
+      if (btn) {
+        btn.textContent = SFX.enabled ? '🎵 音效开' : '🔇 音效关';
+        btn.classList.toggle('voice-on', SFX.enabled);
+      }
+      if (SFX.enabled) SFX.click();
+    }
+
+    /* ================= 中英分离双语语音解说引擎 ================= */
+    const voiceState = { enabled: true, zhVoice: null, enVoice: null, seqId: 0 };
 
     function initVoices() {
       if (!('speechSynthesis' in window)) return;
@@ -1500,31 +1918,64 @@
           list.find(v => v.lang.includes('zh') && (v.name.includes('Ting-Ting') || v.name.includes('Xiaoxiao') || v.name.includes('Siri'))) ||
           list.find(v => v.lang.includes('zh-CN')) ||
           list.find(v => v.lang.includes('zh'));
+        voiceState.enVoice =
+          list.find(v => v.lang === 'en-US' && (v.name.includes('Samantha') || v.name.includes('Siri') || v.name.includes('Google US'))) ||
+          list.find(v => v.lang === 'en-US') ||
+          list.find(v => v.lang.startsWith('en'));
       };
       pickBestVoice();
       window.speechSynthesis.onvoiceschanged = pickBestVoice;
     }
 
+    function splitBilingualSegments(text) {
+      const regex = /([A-Za-z][A-Za-z0-9\s'’-]*[A-Za-z]|[A-Za-z])/g;
+      const out = [];
+      let lastIdx = 0;
+      let m;
+      while ((m = regex.exec(text)) !== null) {
+        if (m.index > lastIdx) {
+          const zhPart = text.slice(lastIdx, m.index).trim();
+          if (zhPart) out.push({ text: zhPart, isEn: false });
+        }
+        const enPart = m[0].trim();
+        if (enPart) out.push({ text: enPart, isEn: true });
+        lastIdx = regex.lastIndex;
+      }
+      if (lastIdx < text.length) {
+        const tail = text.slice(lastIdx).trim();
+        if (tail) out.push({ text: tail, isEn: false });
+      }
+      return out.length ? out : [{ text: text.trim(), isEn: false }];
+    }
+
     function speakText(text) {
       if (!voiceState.enabled || !('speechSynthesis' in window) || !text) return;
       try {
+        voiceState.seqId += 1;
+        const mySeq = voiceState.seqId;
         window.speechSynthesis.cancel();
-        const isPureEng = /^[A-Za-z0-9\s.,?!'’“-]+$/.test(text.trim());
-        const utter = new SpeechSynthesisUtterance(text);
-        if (isPureEng) {
-          utter.lang = 'en-US';
-          const voices = window.speechSynthesis.getVoices();
-          const enV = voices.find(v => v.lang.startsWith('en'));
-          if (enV) utter.voice = enV;
-          utter.rate = 0.9;
-          utter.pitch = 1.02;
-        } else {
-          utter.lang = 'zh-CN';
-          if (voiceState.zhVoice) utter.voice = voiceState.zhVoice;
-          utter.rate = 0.96;
-          utter.pitch = 1.08;
-        }
-        window.speechSynthesis.speak(utter);
+        const segments = splitBilingualSegments(text);
+        let idx = 0;
+        const speakNext = () => {
+          if (mySeq !== voiceState.seqId || !voiceState.enabled || idx >= segments.length) return;
+          const seg = segments[idx++];
+          const utter = new SpeechSynthesisUtterance(seg.text);
+          if (seg.isEn) {
+            utter.lang = 'en-US';
+            if (voiceState.enVoice) utter.voice = voiceState.enVoice;
+            utter.rate = 0.86;
+            utter.pitch = 1.0;
+          } else {
+            utter.lang = 'zh-CN';
+            if (voiceState.zhVoice) utter.voice = voiceState.zhVoice;
+            utter.rate = 0.96;
+            utter.pitch = 1.06;
+          }
+          utter.onend = () => speakNext();
+          utter.onerror = () => speakNext();
+          window.speechSynthesis.speak(utter);
+        };
+        speakNext();
       } catch (e) {}
     }
 
@@ -1713,6 +2164,9 @@
       stars: parseInt(localStorage.getItem('smc_stars') || '25', 10),
       campaignStage: parseInt(localStorage.getItem('smc_stage') || '1', 10),
       campaignClearedTotal: parseInt(localStorage.getItem('smc_cleared') || '0', 10),
+      zombieColorIdx: parseInt(localStorage.getItem('smc_zombie_color') || '0', 10),
+      showcaseTimers: [],
+      pendingResultFn: null,
       p1: { charId: 0, diff: 'L1', subj: 'all', customImg: null, hp: 100, sp: 0, score: 0, correct: 0, locked: false, q: null },
       p2: { charId: 3, diff: 'L1', subj: 'all', customImg: null, hp: 100, sp: 0, score: 0, correct: 0, locked: false, q: null },
       swapLeft: { 1: 3, 2: 3 },
@@ -1752,20 +2206,32 @@
     }
 
     function setGameMode(m) {
+      SFX.click();
       state.mode = m;
       document.getElementById('mode-pvp').classList.toggle('active', m === 'pvp');
       document.getElementById('mode-pve').classList.toggle('active', m === 'pve');
-      document.getElementById('p2-role-label').textContent = m === 'pve' ? '守关 Boss (AI)' : '2P 红方';
+      document.getElementById('p2-role-label').textContent = m === 'pve' ? '守关小僵尸 (点我换色)' : '2P 红方';
       const stageBtn = document.getElementById('stage-badge-btn');
       const startBtn = document.getElementById('main-start-btn');
+      const pick2Btn = document.getElementById('pick-2p-btn');
+      const zColorBtn = document.getElementById('zombie-color-btn');
+      const p2UpLabel = document.getElementById('p2-upload-label');
       if (m === 'pve') {
+        state.pickTarget = 1;
         stageBtn.classList.remove('hidden');
+        pick2Btn.classList.add('hidden');
+        zColorBtn.classList.remove('hidden');
+        p2UpLabel.classList.add('hidden');
         syncCampaignStageUI();
-        startBtn.textContent = `开始第 ${state.campaignStage} 关！`;
       } else {
         stageBtn.classList.add('hidden');
+        pick2Btn.classList.remove('hidden');
+        zColorBtn.classList.add('hidden');
+        p2UpLabel.classList.remove('hidden');
         startBtn.textContent = '开始对决 FIGHT!';
+        refreshSelectUI();
       }
+      updatePickTargetUI();
     }
 
     function syncCampaignStageUI() {
@@ -1778,13 +2244,25 @@
       document.getElementById('stage-badge-btn').textContent = `🚩 闯关：第 ${state.campaignStage}/10 关 (已通 ${state.campaignClearedTotal}/100 题)`;
       document.getElementById('main-start-btn').textContent = `挑战第 ${state.campaignStage} 关！`;
       refreshSelectUI();
+    }
+
+    function cycleZombieColor() {
+      SFX.click();
+      state.zombieColorIdx = (state.zombieColorIdx + 1) % ZOMBIE_THEMES.length;
+      localStorage.setItem('smc_zombie_color', String(state.zombieColorIdx));
+      refreshSelectUI();
+    }
+
+    function handleP2PanelClick() {
       if (state.mode === 'pve') {
-        document.getElementById('p2-preview-art').innerHTML = buildZombieSVG(state.campaignStage);
-        document.getElementById('p2-preview-name').textContent = `第${state.campaignStage}关 · 星际小僵尸`;
+        cycleZombieColor();
+      } else {
+        setPickTarget(2);
       }
     }
 
     function resetCampaignStage() {
+      SFX.click();
       state.campaignStage = 1;
       state.campaignClearedTotal = 0;
       localStorage.setItem('smc_stage', '1');
@@ -1807,33 +2285,53 @@
       const now = Date.now();
       if (now - state.swapCooldown[p] < 2000) return;
       if (state.swapLeft[p] <= 0) return;
+      SFX.click();
       state.swapLeft[p] -= 1;
       state.swapCooldown[p] = now;
       updateSwapUI(p);
       nextQuestion(p, true);
     }
 
-    function togglePickTarget() {
-      state.pickTarget = state.pickTarget === 1 ? 2 : 1;
-      const btn = document.getElementById('pick-turn-btn');
-      btn.textContent = state.pickTarget === 1 ? '当前选人：1P 蓝方' : '当前选人：2P 红方';
+    function setPickTarget(p) {
+      if (state.mode === 'pve') p = 1;
+      if (state.pickTarget !== p) SFX.click();
+      state.pickTarget = p;
+      updatePickTargetUI();
+    }
+
+    function updatePickTargetUI() {
+      const p1Btn = document.getElementById('pick-1p-btn');
+      const p2Btn = document.getElementById('pick-2p-btn');
+      const panel1 = document.getElementById('panel-p1');
+      const panel2 = document.getElementById('panel-p2');
+      const is1 = state.pickTarget === 1;
+      if (p1Btn) {
+        p1Btn.classList.toggle('active-p1', is1);
+        p1Btn.textContent = is1 ? '✅ 选 1P 蓝方' : '选 1P 蓝方';
+      }
+      if (p2Btn) {
+        p2Btn.classList.toggle('active-p2', !is1 && state.mode === 'pvp');
+        p2Btn.textContent = (!is1 && state.mode === 'pvp') ? '✅ 选 2P 红方' : '选 2P 红方';
+      }
+      if (panel1) panel1.classList.toggle('pick-active', is1);
+      if (panel2) panel2.classList.toggle('pick-active', !is1 && state.mode === 'pvp');
     }
 
     function selectCharacter(id) {
-      if (state.pickTarget === 1) {
+      SFX.click();
+      // 严格锁定当前选人方：选中 1P 就一直给 1P 换机甲，选中 2P 就一直给 2P 换机甲；单人模式永远只换 1P
+      if (state.mode === 'pve' || state.pickTarget === 1) {
         state.p1.charId = id;
         state.p1.customImg = null;
-        state.pickTarget = 2;
       } else {
         state.p2.charId = id;
         state.p2.customImg = null;
-        state.pickTarget = 1;
       }
-      document.getElementById('pick-turn-btn').textContent = state.pickTarget === 1 ? '当前选人：1P 蓝方' : '当前选人：2P 红方';
       refreshSelectUI();
     }
 
     function setPlayerDiff(p, diff) {
+      if (typeof event !== 'undefined' && event && event.stopPropagation) event.stopPropagation();
       const obj = p === 1 ? state.p1 : state.p2;
       obj.diff = diff;
       const row = document.getElementById(`p${p}-diff-row`);
@@ -1843,6 +2341,8 @@
     }
 
     function setPlayerSubj(p, subj) {
+      if (typeof event !== 'undefined' && event && event.stopPropagation) event.stopPropagation();
+      SFX.click();
       const obj = p === 1 ? state.p1 : state.p2;
       obj.subj = subj;
       const map = { all: '全科', math: '数学', logic: '逻辑', eng: '英语' };
@@ -1878,7 +2378,7 @@
         card.classList.remove('sel-1p', 'sel-2p', 'sel-both');
         card.querySelectorAll('.cursor-badge').forEach(b => b.remove());
         const is1 = state.p1.charId === m.id;
-        const is2 = state.p2.charId === m.id;
+        const is2 = state.mode === 'pvp' && state.p2.charId === m.id;
         if (is1 && is2) card.classList.add('sel-both');
         else if (is1) card.classList.add('sel-1p');
         else if (is2) card.classList.add('sel-2p');
@@ -1890,8 +2390,20 @@
       const m2 = ROSTER[state.p2.charId];
       document.getElementById('p1-preview-art').innerHTML = getArtHTML(state.p1);
       document.getElementById('p1-preview-name').textContent = m1.name;
-      document.getElementById('p2-preview-art').innerHTML = getArtHTML(state.p2);
-      document.getElementById('p2-preview-name').textContent = m2.name;
+      const p2Art = document.getElementById('p2-preview-art');
+      if (state.mode === 'pve') {
+        const th = ZOMBIE_THEMES[state.zombieColorIdx % ZOMBIE_THEMES.length];
+        p2Art.classList.add('zombie-alive');
+        p2Art.innerHTML = buildZombieSVG(state.campaignStage, state.zombieColorIdx);
+        document.getElementById('p2-preview-name').textContent = `第${state.campaignStage}关 · ${th.name}小僵尸`;
+        const zBtn = document.getElementById('zombie-color-btn');
+        if (zBtn) zBtn.textContent = `🎨 换僵尸颜色：${th.name}`;
+      } else {
+        p2Art.classList.remove('zombie-alive');
+        p2Art.innerHTML = getArtHTML(state.p2);
+        document.getElementById('p2-preview-name').textContent = m2.name;
+      }
+      updatePickTargetUI();
     }
 
     /* ================= 战斗与答题调度逻辑 ================= */
@@ -1924,9 +2436,12 @@
       document.getElementById('hud-p1-name').textContent = `1P ${m1.name}`;
       document.getElementById('battle-art-1p').innerHTML = getArtHTML(state.p1);
 
+      SFX.ensure();
+      SFX.click();
       if (state.mode === 'pve') {
-        document.getElementById('hud-p2-name').textContent = `第${state.campaignStage}关 · 星际小僵尸`;
-        document.getElementById('battle-art-2p').innerHTML = buildZombieSVG(state.campaignStage);
+        const th = ZOMBIE_THEMES[state.zombieColorIdx % ZOMBIE_THEMES.length];
+        document.getElementById('hud-p2-name').textContent = `第${state.campaignStage}关 · ${th.name}小僵尸`;
+        document.getElementById('battle-art-2p').innerHTML = buildZombieSVG(state.campaignStage, state.zombieColorIdx);
         document.getElementById('dmg-2p').style.left = '50%';
         document.getElementById('dmg-2p').style.right = 'auto';
         document.getElementById('dmg-2p').style.transform = 'translateX(-50%)';
@@ -2025,6 +2540,7 @@
       if (!btn) return;
 
       if (idx === attacker.q.answer) {
+        SFX.correct();
         btn.classList.add('correct-flash');
         attacker.correct += 1;
         attacker.sp += 1;
@@ -2049,6 +2565,7 @@
           if (state.inBattle) nextQuestion(p, true);
         }, 200);
       } else {
+        SFX.wrong();
         btn.classList.add('wrong-flash');
         state.wrongLogs.push(attacker.q);
         attacker.locked = true;
@@ -2075,6 +2592,7 @@
 
       if (state.mode === 'pve' && p === 1) {
         // 单人模式：1P 机甲发出一枚发光炮弹飞向正中间的小僵尸
+        SFX.cannon(isSuper);
         const shell = document.getElementById('cannon-shell');
         shell.classList.remove('fire', 'super-shell');
         if (isSuper) shell.classList.add('super-shell');
@@ -2102,6 +2620,7 @@
         return;
       }
 
+      SFX.slash(isSuper);
       atkEl.classList.remove('idle-breathe');
       atkEl.classList.add('attack-dash');
 
@@ -2134,15 +2653,123 @@
       }, 340);
     }
 
+    function spawnVictorySparks(count = 26) {
+      const box = document.getElementById('vs-sparks');
+      box.innerHTML = '';
+      const colors = ['#fde047', '#38bdf8', '#f472b6', '#4ade80', '#ffffff', '#fb923c'];
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'spark-dot';
+        const ang = (Math.PI * 2 * i) / count + (Math.random() * 0.25);
+        const dist = 160 + Math.random() * 280;
+        dot.style.setProperty('--dx', `${Math.cos(ang) * dist}px`);
+        dot.style.setProperty('--dy', `${Math.sin(ang) * dist}px`);
+        dot.style.background = colors[i % colors.length];
+        dot.style.boxShadow = `0 0 12px ${colors[i % colors.length]}`;
+        box.appendChild(dot);
+      }
+    }
+
+    function skipVictoryShowcase() {
+      state.showcaseTimers.forEach(t => clearTimeout(t));
+      state.showcaseTimers = [];
+      document.getElementById('victory-showcase').classList.add('hidden');
+      if (typeof state.pendingResultFn === 'function') {
+        const fn = state.pendingResultFn;
+        state.pendingResultFn = null;
+        fn();
+      }
+    }
+
+    function playVictoryShowcase(winnerP, winName, onComplete) {
+      state.showcaseTimers.forEach(t => clearTimeout(t));
+      state.showcaseTimers = [];
+      state.pendingResultFn = onComplete;
+
+      const ov = document.getElementById('victory-showcase');
+      const f1 = document.getElementById('vs-f1');
+      const f2 = document.getElementById('vs-f2');
+      const beam = document.getElementById('vs-beam');
+      const shock = document.getElementById('vs-shockwave');
+      const clashFx = document.getElementById('vs-clash-fx');
+      const kicker = document.getElementById('vs-kicker');
+      const headline = document.getElementById('vs-headline');
+
+      f1.className = 'vs-fighter';
+      f2.className = state.mode === 'pve' ? 'vs-fighter' : 'vs-fighter flip-mecha';
+      beam.className = 'vs-beam';
+      shock.className = 'vs-shockwave';
+      clashFx.className = 'vs-clash-fx';
+      document.getElementById('vs-sparks').innerHTML = '';
+
+      f1.innerHTML = getArtHTML(state.p1);
+      f2.innerHTML = state.mode === 'pve'
+        ? buildZombieSVG(state.campaignStage, state.zombieColorIdx)
+        : getArtHTML(state.p2);
+
+      kicker.textContent = 'FINAL CLASH · 终极对决';
+      headline.textContent = '双雄交锋！';
+      ov.classList.remove('hidden');
+
+      const schedule = (ms, fn) => state.showcaseTimers.push(setTimeout(fn, ms));
+
+      // 进场对峙
+      schedule(40, () => {
+        f1.classList.add('enter');
+        f2.classList.add('enter');
+        SFX.slash(false);
+      });
+
+      // 三段高速交锋火花碰撞
+      [480, 900, 1320].forEach((t, idx) => {
+        schedule(t, () => {
+          f1.classList.add('clash');
+          f2.classList.add('clash');
+          clashFx.classList.remove('pop');
+          void clashFx.offsetWidth;
+          clashFx.classList.add('pop');
+          spawnVictorySparks(14);
+          SFX.clash();
+          headline.textContent = idx === 0 ? '⚡ 极速交锋！' : idx === 1 ? '🔥 能量碰撞！' : '💥 终极决胜！';
+          schedule(190, () => {
+            f1.classList.remove('clash');
+            f2.classList.remove('clash');
+          });
+        });
+      });
+
+      // 终结一击满屏光束 + 冲击波 + 胜者特写 + 胜利和弦
+      schedule(1780, () => {
+        SFX.megaFinish();
+        beam.classList.add('fire');
+        shock.classList.add('pop');
+        spawnVictorySparks(32);
+        kicker.textContent = 'K.O.!! VICTORY SHOWCASE';
+        headline.textContent = `🏆 ${winName} 胜利！`;
+        if (winnerP === 1) {
+          f1.classList.add('winner-pose');
+          f2.classList.add('loser-ko');
+        } else {
+          f2.classList.add('winner-pose');
+          f1.classList.add('loser-ko');
+        }
+        schedule(280, () => SFX.victoryFanfare());
+      });
+
+      // 演出结束自动进入结算卡片
+      schedule(3250, () => skipVictoryShowcase());
+    }
+
     function endBattle(winnerP) {
       state.inBattle = false;
       clearInterval(state.aiTimer);
 
+      const clearedStage = state.campaignStage;
       const m1 = ROSTER[state.p1.charId];
       const m2 = ROSTER[state.p2.charId];
-      const winName = winnerP === 1 ? `1P ${m1.name}` : `${state.mode === 'pve' ? 'AI' : '2P'} ${m2.name}`;
+      const th = ZOMBIE_THEMES[state.zombieColorIdx % ZOMBIE_THEMES.length];
+      const winName = winnerP === 1 ? `1P ${m1.name}` : `${state.mode === 'pve' ? '小僵尸' : `2P ${m2.name}`}`;
       document.getElementById('winner-text').textContent = `🏆 ${winName} 赢得对决！`;
-      speakText(`太棒了，${winName} 赢得对决！`);
 
       const earned = winnerP === 1 ? 5 : 2;
       state.stars += earned;
@@ -2150,12 +2777,12 @@
 
       const nextBtn = document.getElementById('modal-next-btn');
       if (state.mode === 'pve' && winnerP === 1) {
-        state.campaignClearedTotal = Math.min(100, Math.max(state.campaignClearedTotal, state.campaignStage * 10));
+        state.campaignClearedTotal = Math.min(100, Math.max(state.campaignClearedTotal, clearedStage * 10));
         localStorage.setItem('smc_cleared', String(state.campaignClearedTotal));
-        if (state.campaignStage < 10) {
-          state.campaignStage += 1;
+        if (clearedStage < 10) {
+          state.campaignStage = clearedStage + 1;
           localStorage.setItem('smc_stage', String(state.campaignStage));
-          document.getElementById('winner-text').textContent = `🎉 第 ${state.campaignStage - 1} 关通关！(累计 ${state.campaignClearedTotal}/100 题)`;
+          document.getElementById('winner-text').textContent = `🎉 第 ${clearedStage} 关通关！(累计 ${state.campaignClearedTotal}/100 题)`;
           nextBtn.textContent = `进入第 ${state.campaignStage} 关 ▶`;
           syncCampaignStageUI();
         } else {
@@ -2165,7 +2792,7 @@
           localStorage.setItem('smc_stage', '1');
         }
       } else {
-        nextBtn.textContent = state.mode === 'pve' ? `重新挑战第 ${state.campaignStage} 关` : '再来一局';
+        nextBtn.textContent = state.mode === 'pve' ? `重新挑战第 ${clearedStage} 关` : '再来一局';
       }
 
       document.getElementById('result-stats').innerHTML = `
@@ -2176,7 +2803,7 @@
           <div>奖励星星：<b>+${winnerP === 1 ? 5 : 2} ⭐</b></div>
         </div>
         <div class="stat-box">
-          <div class="p2-color" style="font-weight:900;">${state.mode === 'pve' ? `第${state.campaignStage}关 · 星际小僵尸` : `2P ${m2.name}`}</div>
+          <div class="p2-color" style="font-weight:900;">${state.mode === 'pve' ? `第${clearedStage}关 · ${th.name}小僵尸` : `2P ${m2.name}`}</div>
           <div>${state.mode === 'pve' ? `承受炮弹：<b>${state.p1.correct} 发</b>` : `答对题数：<b>${state.p2.correct} 题</b>`}</div>
           <div>${state.mode === 'pve' ? `剩余血量：<b>${Math.max(0, state.p2.hp)}</b>` : `战绩总分：<b>${state.p2.score} 分</b>`}</div>
           <div>${state.mode === 'pve' ? '状态：<b>已被击退</b>' : `奖励星星：<b>+${winnerP === 2 ? 5 : 2} ⭐</b>`}</div>
@@ -2191,7 +2818,11 @@
         repairSec.classList.add('hidden');
       }
 
-      document.getElementById('result-modal').classList.remove('hidden');
+      // 赢得比赛后先播放满屏炫酷双人对战终结演出（带音效），再弹出战绩结算与错题维修站
+      playVictoryShowcase(winnerP, winName, () => {
+        speakText(`太棒了，${winName} 赢得对决！`);
+        document.getElementById('result-modal').classList.remove('hidden');
+      });
     }
 
     function renderRepairQuestion() {
