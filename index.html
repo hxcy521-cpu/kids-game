@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="星际机甲格斗王" />
-  <title>星际机甲格斗王 V3.10 | STAR MECHA CLASH</title>
+  <title>星际机甲格斗王 V3.11 | STAR MECHA CLASH</title>
   <style>
     * {
       box-sizing: border-box;
@@ -1449,6 +1449,501 @@
       .clean-answer-btn.text-opt { font-size: 20px; }
       .key-tip { display: none; }
     }
+
+    /* ================= 6. 全新独立页面：🦖 恐龙大战（零题目·纯爽快炫酷乱斗） ================= */
+    .mode-btn.dino-entry-btn {
+      background: linear-gradient(90deg, #ea580c, #eab308);
+      color: #fff;
+      font-weight: 900;
+      box-shadow: 0 0 12px rgba(234, 88, 12, 0.55);
+    }
+
+    #dino-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 35;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100dvh;
+      background: radial-gradient(circle at 50% 20%, #3b170e 0%, #1a0d12 52%, #090812 100%);
+      color: #fef3c7;
+      overflow: hidden;
+    }
+
+    .dino-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: max(8px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 8px max(14px, env(safe-area-inset-left));
+      background: rgba(15, 10, 18, 0.88);
+      border-bottom: 2px solid rgba(251, 146, 60, 0.38);
+      flex-shrink: 0;
+      z-index: 10;
+    }
+
+    .dino-logo {
+      font-size: clamp(16px, 2.2vw, 26px);
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      background: linear-gradient(90deg, #fde047, #fb923c, #f43f5e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .dino-scale-switch {
+      display: flex;
+      gap: 6px;
+      background: rgba(30, 20, 35, 0.9);
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid rgba(251, 146, 60, 0.4);
+    }
+
+    .dino-scale-btn {
+      border: none;
+      background: transparent;
+      color: #fed7aa;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .dino-scale-btn.active {
+      background: linear-gradient(90deg, #ea580c, #dc2626);
+      color: #fff;
+      box-shadow: 0 0 10px rgba(234, 88, 12, 0.6);
+    }
+
+    .dino-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* 选龙视图 */
+    #dino-select-view {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px max(14px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+      min-height: 0;
+      gap: 10px;
+      overflow-y: auto;
+    }
+
+    .dino-teams-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: 10px;
+      align-items: stretch;
+      flex-shrink: 0;
+    }
+
+    .dino-team-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 14px;
+      background: rgba(20, 14, 28, 0.82);
+      border: 2px solid rgba(148, 163, 184, 0.25);
+      cursor: pointer;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .dino-team-box.left.pick-focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.45);
+    }
+
+    .dino-team-box.right.pick-focus {
+      border-color: #fb7185;
+      box-shadow: 0 0 16px rgba(251, 113, 133, 0.45);
+    }
+
+    .dino-team-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .dino-slots-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .dino-slots-row.one-v-one {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .dino-slot-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      border-radius: 10px;
+      background: rgba(30, 22, 42, 0.9);
+      border: 2px solid rgba(148, 163, 184, 0.28);
+      height: 82px;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .dino-slot-pill.slot-active {
+      border-color: #fde047;
+      box-shadow: 0 0 10px rgba(250, 204, 21, 0.55);
+    }
+
+    .dino-slot-pill svg {
+      width: 68%;
+      height: 68%;
+      max-width: 72px;
+      max-height: 54px;
+    }
+
+    .dino-team-box.right .dino-slot-pill svg {
+      transform: scaleX(-1);
+    }
+
+    .dino-slot-pill span {
+      font-size: 11px;
+      font-weight: 800;
+      color: #fef3c7;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .dino-vs-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(22px, 3vw, 34px);
+      font-weight: 900;
+      color: #fde047;
+      text-shadow: 0 3px 0 #9a3412;
+      padding: 0 4px;
+    }
+
+    .dino-roster-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 2px;
+    }
+
+    .dino-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 6px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(38, 22, 34, 0.92), rgba(18, 12, 24, 0.95));
+      border: 2px solid rgba(251, 146, 60, 0.3);
+      cursor: pointer;
+      min-height: 108px;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .dino-card:active { transform: scale(0.95); }
+    .dino-card.picked-l { border-color: #38bdf8; box-shadow: inset 0 0 12px rgba(56, 189, 248, 0.4); }
+    .dino-card.picked-r { border-color: #fb7185; box-shadow: inset 0 0 12px rgba(251, 113, 133, 0.4); }
+    .dino-card.picked-both { border-color: #fde047; box-shadow: inset 0 0 14px rgba(250, 204, 21, 0.45); }
+
+    .dino-card-art {
+      width: 100%;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dino-card-name {
+      font-size: clamp(12px, 1.3vw, 15px);
+      font-weight: 900;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .dino-card-skill {
+      font-size: 11px;
+      font-weight: 700;
+      color: #fdba74;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .dino-sel-footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .dino-start-btn {
+      padding: 11px 36px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(90deg, #ea580c, #ef4444, #eab308);
+      color: #fff;
+      font-size: clamp(17px, 2vw, 22px);
+      font-weight: 900;
+      letter-spacing: 2px;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(234, 88, 12, 0.6);
+    }
+    .dino-start-btn:active { transform: scale(0.96); }
+
+    /* 全自动炫酷恐龙战斗舞台 */
+    #dino-battle-view {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dino-stage {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      min-height: 240px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(251, 146, 60, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 20% 75%, rgba(220, 38, 38, 0.18) 0%, transparent 40%),
+        linear-gradient(180deg, #1b0c1e 0%, #3a1622 48%, #281818 76%, #142214 100%);
+    }
+
+    .dino-stage.shake-now {
+      animation: dinoStageShake 0.22s ease-in-out;
+    }
+
+    @keyframes dinoStageShake {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(-6px, 4px); }
+      50% { transform: translate(6px, -4px); }
+      75% { transform: translate(-4px, -3px); }
+    }
+
+    .dino-volcano-bg {
+      position: absolute;
+      bottom: 22%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 340px;
+      height: 170px;
+      background: linear-gradient(180deg, #57251d 0%, #261214 100%);
+      clip-path: polygon(38% 0%, 62% 0%, 100% 100%, 0% 100%);
+      opacity: 0.65;
+      pointer-events: none;
+    }
+
+    .dino-volcano-glow {
+      position: absolute;
+      bottom: calc(22% + 145px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: 110px;
+      height: 46px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fde047 0%, #f97316 45%, transparent 75%);
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .dino-ground {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 24%;
+      background: linear-gradient(180deg, #2d3f1e 0%, #172312 100%);
+      border-top: 3px solid rgba(163, 230, 53, 0.35);
+      pointer-events: none;
+    }
+
+    #dino-fx-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 8;
+      pointer-events: none;
+    }
+
+    #dino-actors-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .dino-actor {
+      position: absolute;
+      width: clamp(104px, 14vw, 172px);
+      height: clamp(104px, 18vh, 172px);
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      transition: filter 0.1s ease, opacity 0.3s ease;
+    }
+
+    .dino-actor.hit {
+      filter: brightness(2.5) saturate(0.2);
+    }
+
+    .dino-actor.ko {
+      opacity: 0.22;
+      filter: grayscale(1);
+    }
+
+    .dino-actor-hp {
+      width: 82%;
+      height: 8px;
+      background: rgba(15, 23, 42, 0.85);
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      overflow: hidden;
+      margin-bottom: 3px;
+    }
+
+    .dino-actor-hp-fill {
+      height: 100%;
+      width: 100%;
+      transition: width 0.16s ease-out;
+    }
+
+    .dino-actor.team-l .dino-actor-hp-fill { background: linear-gradient(90deg, #0284c7, #38bdf8); }
+    .dino-actor.team-r .dino-actor-hp-fill { background: linear-gradient(90deg, #f43f5e, #fb923c); }
+
+    .dino-actor-name {
+      font-size: 11px;
+      font-weight: 900;
+      color: #fff;
+      text-shadow: 0 2px 4px #000;
+      white-space: nowrap;
+      margin-bottom: 2px;
+    }
+
+    .dino-actor-body {
+      width: 100%;
+      flex: 1;
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dino-actor.team-r .dino-actor-body svg {
+      transform: scaleX(-1);
+    }
+
+    .dino-skill-toast {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 12;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: rgba(15, 10, 22, 0.82);
+      border: 2px solid rgba(250, 204, 21, 0.7);
+      color: #fde047;
+      font-size: clamp(14px, 2vw, 22px);
+      font-weight: 900;
+      white-space: nowrap;
+      pointer-events: none;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+    }
+
+    .dino-win-banner {
+      position: absolute;
+      inset: 0;
+      z-index: 16;
+      background: rgba(10, 6, 16, 0.78);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      text-align: center;
+      padding: 16px;
+    }
+
+    .dino-win-title {
+      font-size: clamp(28px, 5vw, 56px);
+      font-weight: 900;
+      color: #fde047;
+      text-shadow: 0 4px 0 #b45309, 0 0 26px rgba(250, 204, 21, 0.85);
+    }
+
+    /* 底部手痒狂点炫酷技能加料栏 */
+    .dino-chaos-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px max(12px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+      background: rgba(12, 8, 18, 0.94);
+      border-top: 2px solid rgba(251, 146, 60, 0.35);
+      flex-shrink: 0;
+      z-index: 12;
+    }
+
+    .chaos-btn {
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 2px solid rgba(251, 146, 60, 0.55);
+      background: linear-gradient(180deg, rgba(67, 20, 7, 0.9), rgba(30, 14, 20, 0.95));
+      color: #fef3c7;
+      font-size: clamp(12px, 1.4vw, 15px);
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.08s ease, box-shadow 0.12s ease;
+    }
+
+    .chaos-btn:active { transform: scale(0.92); }
+    .chaos-btn.turbo-on {
+      border-color: #fde047;
+      background: linear-gradient(90deg, #dc2626, #ea580c);
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.7);
+    }
+
+    @media (max-width: 767px) and (orientation: portrait) {
+      .dino-roster-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .dino-teams-bar { grid-template-columns: 1fr; gap: 6px; }
+      .dino-vs-center { display: none; }
+      .dino-slot-pill { height: 64px; }
+      .dino-actor { width: 92px; height: 92px; }
+      .chaos-btn { padding: 7px 10px; font-size: 12px; }
+    }
   </style>
 </head>
 <body>
@@ -1460,6 +1955,7 @@
       <div class="mode-switch">
         <button class="mode-btn active" id="mode-pvp" onclick="setGameMode('pvp')">双人同屏对战</button>
         <button class="mode-btn" id="mode-pve" onclick="setGameMode('pve')">单人100题闯关</button>
+        <button class="mode-btn dino-entry-btn" id="mode-dino" onclick="openDinoPage()">🦖 恐龙大战</button>
       </div>
       <div class="star-badge">
         <span>⭐ 智慧星: <b id="total-stars">25</b></span>
@@ -1702,6 +2198,80 @@
     </div>
   </div>
 
+  <!-- ==================== 4. 全新独立页面：🦖 恐龙大战 ==================== -->
+  <section id="dino-screen" class="hidden">
+    <header class="dino-topbar">
+      <div class="dino-logo">🦖 恐龙大乱斗 · DINO CHAOS</div>
+      <div class="dino-scale-switch">
+        <button class="dino-scale-btn" id="dino-scale-1v1" onclick="setDinoScale(1)">1v1 巨兽单挑</button>
+        <button class="dino-scale-btn active" id="dino-scale-3v3" onclick="setDinoScale(3)">3v3 恐龙大乱斗</button>
+      </div>
+      <div class="dino-top-actions">
+        <button class="back-mini-btn voice-on" id="dino-sfx-btn" onclick="toggleSFX()">🎵 音效开</button>
+        <button class="back-mini-btn" onclick="closeDinoPage()">返回机甲答题</button>
+      </div>
+    </header>
+
+    <!-- 选恐龙视图 -->
+    <div id="dino-select-view">
+      <div class="dino-teams-bar">
+        <div class="dino-team-box left pick-focus" id="dino-team-l" onclick="setDinoPickSide('L')">
+          <div class="dino-team-head">
+            <span style="color:#38bdf8;">🔵 蓝队恐龙军团</span>
+            <span style="font-size:11px;color:#94a3b8;" id="dino-pick-tip-l">✅ 正在选蓝队</span>
+          </div>
+          <div class="dino-slots-row" id="dino-slots-l"></div>
+        </div>
+
+        <div class="dino-vs-center">VS</div>
+
+        <div class="dino-team-box right" id="dino-team-r" onclick="setDinoPickSide('R')">
+          <div class="dino-team-head">
+            <span style="color:#fb7185;">🔴 红队恐龙军团</span>
+            <span style="font-size:11px;color:#94a3b8;" id="dino-pick-tip-r">点此选红队</span>
+          </div>
+          <div class="dino-slots-row" id="dino-slots-r"></div>
+        </div>
+      </div>
+
+      <div class="dino-roster-grid" id="dino-roster-grid"></div>
+
+      <footer class="dino-sel-footer">
+        <button class="target-btn" onclick="randomizeDinoTeams()">🎲 随机阵容</button>
+        <button class="dino-start-btn" onclick="startDinoBattle()">🔥 开始恐龙大战！</button>
+      </footer>
+    </div>
+
+    <!-- 全自动炫酷恐龙战斗视图 -->
+    <div id="dino-battle-view" class="hidden">
+      <div class="dino-stage" id="dino-stage">
+        <div class="dino-volcano-bg"></div>
+        <div class="dino-volcano-glow"></div>
+        <div class="dino-ground"></div>
+        <div class="dino-skill-toast" id="dino-skill-toast">🔥 恐龙大乱斗开始！</div>
+        <div id="dino-actors-layer"></div>
+        <canvas id="dino-fx-canvas"></canvas>
+
+        <div class="dino-win-banner hidden" id="dino-win-banner">
+          <div class="dino-win-title" id="dino-win-title">🏆 蓝队恐龙大获全胜！</div>
+          <div style="display:flex;gap:12px;">
+            <button class="target-btn" onclick="backToDinoSelect()">🦖 重选恐龙</button>
+            <button class="dino-start-btn" style="padding:10px 28px;font-size:18px;" onclick="startDinoBattle()">🔥 再打一场！</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dino-chaos-bar">
+        <button class="chaos-btn" onclick="triggerManualChaos('fire')">🔥 全场喷火</button>
+        <button class="chaos-btn" onclick="triggerManualChaos('meteor')">☄️ 天降陨石</button>
+        <button class="chaos-btn" onclick="triggerManualChaos('lightning')">⚡ 全屏雷暴</button>
+        <button class="chaos-btn" onclick="triggerManualChaos('laser')">🌈 彩虹激光</button>
+        <button class="chaos-btn" id="dino-turbo-btn" onclick="toggleDinoTurbo()">⏩ 2倍速狂暴</button>
+        <button class="target-btn" style="padding:8px 12px;" onclick="backToDinoSelect()">🦖 换恐龙</button>
+      </div>
+    </div>
+  </section>
+
   <script>
     const ROSTER = [
       { id: 0,  name: '音速小飞',   team: 'jet',    c1: '#ef4444', c2: '#f8fafc', visor: '#38bdf8', skill: '音速流星冲！' },
@@ -1893,16 +2463,42 @@
       victoryFanfare() {
         const notes = [523.25, 659.25, 783.99, 1046.5];
         notes.forEach((n, i) => this.tone(n, n, i === 3 ? 0.45 : 0.14, 'triangle', 0.16, i * 0.11));
+      },
+      dinoRoar() {
+        this.tone(160, 72, 0.32, 'sawtooth', 0.16, 0);
+        this.noise(0.28, 0.14, 0.04, 340);
+      },
+      dinoFire() {
+        this.noise(0.32, 0.18, 0, 620);
+        this.tone(240, 95, 0.28, 'sawtooth', 0.08, 0);
+      },
+      dinoThunder() {
+        this.noise(0.22, 0.22, 0, 1900);
+        this.tone(720, 110, 0.24, 'square', 0.1, 0);
+      },
+      dinoMeteor() {
+        this.tone(420, 55, 0.34, 'sawtooth', 0.14, 0);
+        this.noise(0.3, 0.22, 0.12, 260);
+      },
+      dinoLaser() {
+        this.tone(1280, 320, 0.26, 'sine', 0.13, 0);
+        this.tone(960, 1480, 0.22, 'triangle', 0.1, 0.04);
+      },
+      dinoWind() {
+        this.noise(0.28, 0.14, 0, 1100);
+        this.tone(360, 620, 0.24, 'sine', 0.09, 0);
       }
     };
 
     function toggleSFX() {
       SFX.enabled = !SFX.enabled;
-      const btn = document.getElementById('sfx-toggle-btn');
-      if (btn) {
-        btn.textContent = SFX.enabled ? '🎵 音效开' : '🔇 音效关';
-        btn.classList.toggle('voice-on', SFX.enabled);
-      }
+      ['sfx-toggle-btn', 'dino-sfx-btn'].forEach(id => {
+        const btn = document.getElementById(id);
+        if (btn) {
+          btn.textContent = SFX.enabled ? '🎵 音效开' : '🔇 音效关';
+          btn.classList.toggle('voice-on', SFX.enabled);
+        }
+      });
       if (SFX.enabled) SFX.click();
     }
 
@@ -2872,6 +3468,684 @@
       else if (k === 'k') submitAnswer(2, 1);
       else if (k === 'l') submitAnswer(2, 2);
     });
+
+
+    /* ================= 6. 全新独立页面：🦖 恐龙大战引擎 ================= */
+    const DINO_ROSTER = [
+      { id: 0,  name: '烈焰霸王龙', type: 'trex',     c1: '#ef4444', c2: '#fde047', accent: '#f97316', skill: 'fire',      skillName: '🔥 超级烈焰喷射' },
+      { id: 1,  name: '雷霆三角龙', type: 'tri',      c1: '#eab308', c2: '#fef08a', accent: '#38bdf8', skill: 'lightning', skillName: '⚡ 天降雷霆轰击' },
+      { id: 2,  name: '巨浪棘背龙', type: 'spino',    c1: '#0284c7', c2: '#bae6fd', accent: '#38bdf8', skill: 'water',     skillName: '🌊 螺旋高压水炮' },
+      { id: 3,  name: '风暴翼龙',   type: 'ptero',    c1: '#8b5cf6', c2: '#ddd6fe', accent: '#38bdf8', skill: 'tornado',   skillName: '🌪️ 超级龙卷风暴' },
+      { id: 4,  name: '陨石甲龙',   type: 'ankylo',   c1: '#d97706', c2: '#fed7aa', accent: '#ef4444', skill: 'meteor',    skillName: '☄️ 灭世陨石火雨' },
+      { id: 5,  name: '飞刃剑龙',   type: 'stego',    c1: '#16a34a', c2: '#bbf7d0', accent: '#facc15', skill: 'blade',     skillName: '🗡️ 漫天飞刺背刃' },
+      { id: 6,  name: '闪电迅猛龙', type: 'raptor',   c1: '#f97316', c2: '#ffedd5', accent: '#fde047', skill: 'dash',      skillName: '💨 极速残影连斩' },
+      { id: 7,  name: '地震腕龙',   type: 'brachio',  c1: '#14b8a6', c2: '#ccfbf1', accent: '#a3e635', skill: 'quake',     skillName: '🌍 泰山全屏地震' },
+      { id: 8,  name: '音波副栉龙', type: 'para',     c1: '#ec4899', c2: '#fbcfe8', accent: '#fde047', skill: 'sonic',     skillName: '🎵 炫彩超声波环' },
+      { id: 9,  name: '旋风牛龙',   type: 'carno',    c1: '#b91c1c', c2: '#fca5a5', accent: '#fb923c', skill: 'spin',      skillName: '🔥 烈焰大风车撞' },
+      { id: 10, name: '极寒冰霜龙', type: 'ice',      c1: '#06b6d4', c2: '#e0f2fe', accent: '#ffffff', skill: 'ice',       skillName: '❄️ 绝对零度冰雨' },
+      { id: 11, name: '机械星际龙', type: 'mecha',    c1: '#6366f1', c2: '#e0e7ff', accent: '#f43f5e', skill: 'laser',     skillName: '🌈 彩虹激光扫射' }
+    ];
+
+    function buildDinoSVG(d) {
+      let extra = '';
+      if (d.type === 'tri') {
+        extra = `<polygon points="154,60 188,44 166,76" fill="${d.c2}" stroke="#090d16" stroke-width="4"/>
+                 <polygon points="146,74 182,66 156,88" fill="${d.c2}" stroke="#090d16" stroke-width="4"/>
+                 <path d="M110 42 Q128 18 148 48 Z" fill="${d.accent}" stroke="#090d16" stroke-width="4"/>`;
+      } else if (d.type === 'spino') {
+        extra = `<path d="M58 92 Q95 16 132 92 Z" fill="${d.accent}" stroke="#090d16" stroke-width="4.5"/>`;
+      } else if (d.type === 'ptero') {
+        extra = `<path d="M88 86 L12 36 L44 116 Z M108 86 L186 24 L154 106 Z" fill="${d.accent}" fill-opacity="0.88" stroke="#090d16" stroke-width="4" stroke-linejoin="round"/>
+                 <polygon points="130,52 190,66 134,78" fill="${d.c2}" stroke="#090d16" stroke-width="4"/>`;
+      } else if (d.type === 'stego' || d.type === 'ice') {
+        extra = `<polygon points="62,92 74,56 88,90" fill="${d.accent}" stroke="#090d16" stroke-width="3.5"/>
+                 <polygon points="86,86 102,48 116,86" fill="${d.accent}" stroke="#090d16" stroke-width="3.5"/>
+                 <polygon points="112,88 128,54 140,90" fill="${d.accent}" stroke="#090d16" stroke-width="3.5"/>`;
+      } else if (d.type === 'ankylo') {
+        extra = `<ellipse cx="96" cy="96" rx="48" ry="26" fill="${d.accent}" stroke="#090d16" stroke-width="4.5"/>
+                 <circle cx="22" cy="126" r="16" fill="${d.c2}" stroke="#090d16" stroke-width="4"/>`;
+      } else if (d.type === 'brachio') {
+        extra = `<rect x="114" y="24" width="26" height="74" rx="12" fill="${d.c1}" stroke="#090d16" stroke-width="4.5"/>`;
+      } else if (d.type === 'para') {
+        extra = `<path d="M126 48 Q98 18 82 32 Q108 46 126 60 Z" fill="${d.accent}" stroke="#090d16" stroke-width="4"/>`;
+      } else if (d.type === 'carno') {
+        extra = `<polygon points="132,46 122,20 144,42" fill="${d.c2}" stroke="#090d16" stroke-width="3.5"/>
+                 <polygon points="148,46 164,22 156,48" fill="${d.c2}" stroke="#090d16" stroke-width="3.5"/>`;
+      } else if (d.type === 'mecha') {
+        extra = `<rect x="70" y="64" width="52" height="22" rx="6" fill="${d.accent}" stroke="#090d16" stroke-width="4"/>
+                 <circle cx="152" cy="58" r="8" fill="#38bdf8" stroke="#090d16" stroke-width="3"/>`;
+      } else {
+        extra = `<polygon points="74,88 86,66 96,88" fill="${d.accent}" stroke="#090d16" stroke-width="3"/>
+                 <polygon points="98,84 110,62 120,84" fill="${d.accent}" stroke="#090d16" stroke-width="3"/>`;
+      }
+
+      const headY = d.type === 'brachio' ? 20 : 42;
+      return `
+        <svg viewBox="0 0 200 200" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="display:block;width:100%;height:100%;max-width:100%;max-height:100%;" xmlns="http://www.w3.org/2000/svg">
+          <!-- 粗壮恐龙尾 -->
+          <path d="M68 122 Q28 134 14 102 Q36 106 72 100 Z" fill="${d.c1}" stroke="#090d16" stroke-width="4.5" stroke-linejoin="round"/>
+          <!-- 背部装饰 / 翅膀 / 装甲 -->
+          ${extra}
+          <!-- 强壮双腿 -->
+          <rect x="68" y="138" width="24" height="40" rx="10" fill="${d.c1}" stroke="#090d16" stroke-width="4.5"/>
+          <rect x="108" y="138" width="24" height="40" rx="10" fill="${d.c1}" stroke="#090d16" stroke-width="4.5"/>
+          <rect x="64" y="170" width="34" height="14" rx="6" fill="${d.c2}" stroke="#090d16" stroke-width="3.5"/>
+          <rect x="104" y="170" width="34" height="14" rx="6" fill="${d.c2}" stroke="#090d16" stroke-width="3.5"/>
+          <!-- 恐龙身体与肚皮 -->
+          <ellipse cx="98" cy="116" rx="44" ry="34" fill="${d.c1}" stroke="#090d16" stroke-width="4.5"/>
+          <ellipse cx="106" cy="122" rx="28" ry="22" fill="${d.c2}"/>
+          <!-- 小爪子 -->
+          <rect x="128" y="106" width="24" height="12" rx="6" fill="${d.c1}" stroke="#090d16" stroke-width="3.5"/>
+          <!-- 霸气恐龙头 -->
+          <rect x="114" y="${headY}" width="64" height="44" rx="16" fill="${d.c1}" stroke="#090d16" stroke-width="4.5"/>
+          <!-- 凶萌大眼睛 -->
+          <circle cx="144" cy="${headY + 16}" r="9" fill="#ffffff" stroke="#090d16" stroke-width="3"/>
+          <circle cx="147" cy="${headY + 16}" r="4" fill="#090d16"/>
+          <!-- 锯齿恐龙牙 -->
+          <path d="M138 ${headY + 34} H176" stroke="#090d16" stroke-width="4" stroke-linecap="round"/>
+          <polygon points="144,${headY + 34} 148,${headY + 42} 152,${headY + 34}" fill="#ffffff"/>
+          <polygon points="156,${headY + 34} 160,${headY + 42} 164,${headY + 34}" fill="#ffffff"/>
+          <polygon points="166,${headY + 34} 170,${headY + 42} 174,${headY + 34}" fill="#ffffff"/>
+        </svg>`;
+    }
+
+    const dinoState = {
+      scale: 3, // 1 = 1v1, 3 = 3v3
+      pickSide: 'L',
+      pickSlot: 0,
+      teamL: [0, 3, 4],
+      teamR: [1, 2, 11],
+      turbo: false,
+      running: false,
+      actors: [],
+      effects: [],
+      particles: [],
+      floatTexts: [],
+      rafId: null,
+      lastTime: 0,
+      initialized: false
+    };
+
+    function openDinoPage() {
+      SFX.ensure();
+      SFX.dinoRoar();
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      state.inBattle = false;
+      clearInterval(state.aiTimer);
+      document.getElementById('select-screen').classList.add('hidden');
+      document.getElementById('battle-screen').classList.add('hidden');
+      document.getElementById('result-modal').classList.add('hidden');
+      document.getElementById('dino-screen').classList.remove('hidden');
+      document.getElementById('dino-battle-view').classList.add('hidden');
+      document.getElementById('dino-select-view').classList.remove('hidden');
+      if (!dinoState.initialized) {
+        initDinoRosterUI();
+        dinoState.initialized = true;
+      }
+      renderDinoSelectUI();
+    }
+
+    function closeDinoPage() {
+      SFX.click();
+      stopDinoLoop();
+      document.getElementById('dino-screen').classList.add('hidden');
+      document.getElementById('select-screen').classList.remove('hidden');
+    }
+
+    function setDinoScale(n) {
+      SFX.click();
+      dinoState.scale = n;
+      dinoState.pickSlot = 0;
+      document.getElementById('dino-scale-1v1').classList.toggle('active', n === 1);
+      document.getElementById('dino-scale-3v3').classList.toggle('active', n === 3);
+      renderDinoSelectUI();
+    }
+
+    function setDinoPickSide(side, slotIdx = null) {
+      SFX.click();
+      dinoState.pickSide = side;
+      if (slotIdx !== null) dinoState.pickSlot = slotIdx;
+      else if (dinoState.pickSlot >= dinoState.scale) dinoState.pickSlot = 0;
+      renderDinoSelectUI();
+    }
+
+    function initDinoRosterUI() {
+      const grid = document.getElementById('dino-roster-grid');
+      grid.innerHTML = '';
+      DINO_ROSTER.forEach(d => {
+        const card = document.createElement('div');
+        card.className = 'dino-card';
+        card.id = `dino-card-${d.id}`;
+        card.innerHTML = `
+          <div class="dino-card-art">${buildDinoSVG(d)}</div>
+          <div class="dino-card-name">${d.name}</div>
+          <div class="dino-card-skill">${d.skillName}</div>
+        `;
+        card.onclick = () => pickDino(d.id);
+        grid.appendChild(card);
+      });
+    }
+
+    function pickDino(dinoId) {
+      SFX.click();
+      if (dinoState.pickSide === 'L') {
+        dinoState.teamL[dinoState.pickSlot] = dinoId;
+      } else {
+        dinoState.teamR[dinoState.pickSlot] = dinoId;
+      }
+      if (dinoState.scale > 1) {
+        dinoState.pickSlot = (dinoState.pickSlot + 1) % dinoState.scale;
+      }
+      renderDinoSelectUI();
+    }
+
+    function randomizeDinoTeams() {
+      SFX.dinoRoar();
+      const shuffled = [...DINO_ROSTER].sort(() => Math.random() - 0.5);
+      dinoState.teamL = [shuffled[0].id, shuffled[1].id, shuffled[2].id];
+      dinoState.teamR = [shuffled[3].id, shuffled[4].id, shuffled[5].id];
+      renderDinoSelectUI();
+    }
+
+    function renderDinoSelectUI() {
+      const isL = dinoState.pickSide === 'L';
+      document.getElementById('dino-team-l').classList.toggle('pick-focus', isL);
+      document.getElementById('dino-team-r').classList.toggle('pick-focus', !isL);
+      document.getElementById('dino-pick-tip-l').textContent = isL ? '✅ 正在选蓝队' : '点此选蓝队';
+      document.getElementById('dino-pick-tip-r').textContent = !isL ? '✅ 正在选红队' : '点此选红队';
+
+      const activeL = dinoState.teamL.slice(0, dinoState.scale);
+      const activeR = dinoState.teamR.slice(0, dinoState.scale);
+
+      const renderSlots = (containerId, ids, side) => {
+        const box = document.getElementById(containerId);
+        box.classList.toggle('one-v-one', dinoState.scale === 1);
+        box.innerHTML = '';
+        ids.forEach((id, idx) => {
+          const d = DINO_ROSTER[id];
+          const pill = document.createElement('div');
+          pill.className = 'dino-slot-pill' + (dinoState.pickSide === side && dinoState.pickSlot === idx ? ' slot-active' : '');
+          pill.innerHTML = `${buildDinoSVG(d)}<span>${d.name}</span>`;
+          pill.onclick = (e) => {
+            e.stopPropagation();
+            setDinoPickSide(side, idx);
+          };
+          box.appendChild(pill);
+        });
+      };
+
+      renderSlots('dino-slots-l', activeL, 'L');
+      renderSlots('dino-slots-r', activeR, 'R');
+
+      DINO_ROSTER.forEach(d => {
+        const card = document.getElementById(`dino-card-${d.id}`);
+        if (!card) return;
+        const inL = activeL.includes(d.id);
+        const inR = activeR.includes(d.id);
+        card.classList.remove('picked-l', 'picked-r', 'picked-both');
+        if (inL && inR) card.classList.add('picked-both');
+        else if (inL) card.classList.add('picked-l');
+        else if (inR) card.classList.add('picked-r');
+      });
+    }
+
+    function backToDinoSelect() {
+      SFX.click();
+      stopDinoLoop();
+      document.getElementById('dino-battle-view').classList.add('hidden');
+      document.getElementById('dino-select-view').classList.remove('hidden');
+      renderDinoSelectUI();
+    }
+
+    function toggleDinoTurbo() {
+      SFX.click();
+      dinoState.turbo = !dinoState.turbo;
+      const btn = document.getElementById('dino-turbo-btn');
+      btn.classList.toggle('turbo-on', dinoState.turbo);
+      btn.textContent = dinoState.turbo ? '🔥 2倍速狂暴中!' : '⏩ 2倍速狂暴';
+    }
+
+    function stopDinoLoop() {
+      dinoState.running = false;
+      if (dinoState.rafId) {
+        cancelAnimationFrame(dinoState.rafId);
+        dinoState.rafId = null;
+      }
+    }
+
+    function startDinoBattle() {
+      SFX.ensure();
+      SFX.dinoRoar();
+      stopDinoLoop();
+
+      document.getElementById('dino-select-view').classList.add('hidden');
+      document.getElementById('dino-battle-view').classList.remove('hidden');
+      document.getElementById('dino-win-banner').classList.add('hidden');
+
+      const layer = document.getElementById('dino-actors-layer');
+      layer.innerHTML = '';
+      dinoState.actors = [];
+      dinoState.effects = [];
+      dinoState.particles = [];
+      dinoState.floatTexts = [];
+
+      const count = dinoState.scale;
+      const ySlots = count === 1 ? [62] : [40, 62, 80];
+      const leftIds = dinoState.teamL.slice(0, count);
+      const rightIds = dinoState.teamR.slice(0, count);
+
+      const spawnActor = (dinoId, team, idx) => {
+        const d = DINO_ROSTER[dinoId];
+        const baseX = team === 'L' ? (count === 1 ? 22 : 16 + (idx % 2) * 8) : (count === 1 ? 78 : 84 - (idx % 2) * 8);
+        const baseY = ySlots[idx];
+        const el = document.createElement('div');
+        el.className = `dino-actor team-${team.toLowerCase()}`;
+        el.innerHTML = `
+          <div class="dino-actor-name">${d.name}</div>
+          <div class="dino-actor-hp"><div class="dino-actor-hp-fill"></div></div>
+          <div class="dino-actor-body">${buildDinoSVG(d)}</div>
+        `;
+        layer.appendChild(el);
+        const maxHp = count === 1 ? 260 : 180;
+        dinoState.actors.push({
+          uid: `${team}-${idx}`,
+          dino: d,
+          team,
+          x: baseX,
+          y: baseY,
+          baseX,
+          baseY,
+          vx: 0,
+          vy: 0,
+          hp: maxHp,
+          maxHp,
+          cd: 0.35 + Math.random() * 0.55,
+          bobPhase: Math.random() * Math.PI * 2,
+          hitTimer: 0,
+          spinTimer: 0,
+          el,
+          hpEl: el.querySelector('.dino-actor-hp-fill')
+        });
+      };
+
+      leftIds.forEach((id, i) => spawnActor(id, 'L', i));
+      rightIds.forEach((id, i) => spawnActor(id, 'R', i));
+
+      document.getElementById('dino-skill-toast').textContent = count === 1 ? '🔥 巨兽单挑开始！技能狂飙！' : '🔥 3v3 恐龙大乱斗！满屏大招开炸！';
+      dinoState.running = true;
+      dinoState.lastTime = performance.now();
+      dinoState.rafId = requestAnimationFrame(dinoLoop);
+    }
+
+    function shakeDinoStage() {
+      const st = document.getElementById('dino-stage');
+      st.classList.remove('shake-now');
+      void st.offsetWidth;
+      st.classList.add('shake-now');
+    }
+
+    function spawnDinoParticles(x, y, color, count = 16, speed = 220) {
+      for (let i = 0; i < count; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const sp = speed * (0.35 + Math.random() * 0.85);
+        dinoState.particles.push({
+          x, y,
+          vx: Math.cos(a) * sp,
+          vy: Math.sin(a) * sp - 40,
+          r: 3 + Math.random() * 6,
+          color,
+          life: 0.45 + Math.random() * 0.35,
+          maxLife: 0.8
+        });
+      }
+    }
+
+    function damageDinoActor(target, dmg, color = '#fde047', label = null) {
+      if (!target || target.hp <= 0) return;
+      target.hp = Math.max(0, target.hp - dmg);
+      target.hitTimer = 0.18;
+      target.hpEl.style.width = `${(target.hp / target.maxHp) * 100}%`;
+      const canvas = document.getElementById('dino-fx-canvas');
+      const px = (target.x / 100) * canvas.width;
+      const py = (target.y / 100) * canvas.height;
+      spawnDinoParticles(px, py, color, 14, 240);
+      dinoState.floatTexts.push({
+        x: px + (Math.random() - 0.5) * 30,
+        y: py - 35,
+        text: label || `-${dmg}!`,
+        color,
+        life: 0.72
+      });
+      if (target.hp <= 0) {
+        target.el.classList.add('ko');
+        spawnDinoParticles(px, py, '#fde047', 28, 320);
+        SFX.megaFinish();
+        checkDinoWinner();
+      }
+    }
+
+    function checkDinoWinner() {
+      const aliveL = dinoState.actors.some(a => a.team === 'L' && a.hp > 0);
+      const aliveR = dinoState.actors.some(a => a.team === 'R' && a.hp > 0);
+      if (!aliveL || !aliveR) {
+        dinoState.running = false;
+        SFX.victoryFanfare();
+        const title = document.getElementById('dino-win-title');
+        title.textContent = aliveL ? '🏆 蓝队恐龙军团大获全胜！' : '🏆 红队恐龙军团大获全胜！';
+        document.getElementById('dino-win-banner').classList.remove('hidden');
+      }
+    }
+
+    function castDinoSkill(atk, target) {
+      const canvas = document.getElementById('dino-fx-canvas');
+      const W = canvas.width || 800;
+      const H = canvas.height || 400;
+      const sx = (atk.x / 100) * W;
+      const sy = (atk.y / 100) * H;
+      const tx = (target.x / 100) * W;
+      const ty = (target.y / 100) * H;
+      const sk = atk.dino.skill;
+      const dmg = 14 + Math.floor(Math.random() * 14);
+
+      document.getElementById('dino-skill-toast').textContent = `${atk.dino.name} 释放 ${atk.dino.skillName}！`;
+
+      if (sk === 'fire') {
+        SFX.dinoFire();
+        dinoState.effects.push({ type: 'fire', sx, sy, tx, ty, life: 0.42, maxLife: 0.42 });
+        damageDinoActor(target, dmg, '#f97316', `🔥 -${dmg}`);
+      } else if (sk === 'lightning') {
+        SFX.dinoThunder();
+        dinoState.effects.push({ type: 'lightning', tx, ty, life: 0.34, maxLife: 0.34 });
+        shakeDinoStage();
+        damageDinoActor(target, dmg + 3, '#38bdf8', `⚡ -${dmg + 3}`);
+      } else if (sk === 'water') {
+        SFX.dinoWind();
+        dinoState.effects.push({ type: 'beam', sx, sy, tx, ty, color: '#38bdf8', life: 0.38, maxLife: 0.38 });
+        damageDinoActor(target, dmg, '#38bdf8', `🌊 -${dmg}`);
+      } else if (sk === 'tornado') {
+        SFX.dinoWind();
+        dinoState.effects.push({ type: 'tornado', sx, sy, tx, ty, life: 0.52, maxLife: 0.52 });
+        damageDinoActor(target, dmg, '#c084fc', `🌪️ -${dmg}`);
+      } else if (sk === 'meteor') {
+        SFX.dinoMeteor();
+        for (let i = 0; i < 3; i++) {
+          dinoState.effects.push({
+            type: 'meteor',
+            sx: tx - 140 + i * 70,
+            sy: -30 - i * 25,
+            tx: tx + (Math.random() - 0.5) * 80,
+            ty: ty + (Math.random() - 0.5) * 40,
+            life: 0.44,
+            maxLife: 0.44
+          });
+        }
+        shakeDinoStage();
+        damageDinoActor(target, dmg + 4, '#ef4444', `☄️ -${dmg + 4}`);
+      } else if (sk === 'laser') {
+        SFX.dinoLaser();
+        dinoState.effects.push({ type: 'rainbow', sx, sy, tx, ty, life: 0.42, maxLife: 0.42 });
+        shakeDinoStage();
+        damageDinoActor(target, dmg + 4, '#f472b6', `🌈 -${dmg + 4}`);
+      } else if (sk === 'sonic') {
+        SFX.dinoLaser();
+        dinoState.effects.push({ type: 'sonic', sx, sy, color: '#f472b6', life: 0.46, maxLife: 0.46 });
+        damageDinoActor(target, dmg, '#f472b6', `🎵 -${dmg}`);
+      } else if (sk === 'ice' || sk === 'blade') {
+        SFX.slash(false);
+        const col = sk === 'ice' ? '#7dd3fc' : '#facc15';
+        for (let i = 0; i < 4; i++) {
+          dinoState.effects.push({
+            type: 'shard',
+            sx, sy: sy + (i - 1.5) * 14,
+            tx: tx + (Math.random() - 0.5) * 30,
+            ty: ty + (Math.random() - 0.5) * 30,
+            color: col,
+            life: 0.34,
+            maxLife: 0.34
+          });
+        }
+        damageDinoActor(target, dmg, col, sk === 'ice' ? `❄️ -${dmg}` : `🗡️ -${dmg}`);
+      } else {
+        // dash / spin / quake 近战猛冲
+        SFX.clash();
+        atk.x += (atk.team === 'L' ? 18 : -18);
+        if (sk === 'spin') atk.spinTimer = 0.42;
+        if (sk === 'quake') {
+          shakeDinoStage();
+          dinoState.effects.push({ type: 'sonic', sx: tx, sy: ty + 25, color: '#a3e635', life: 0.44, maxLife: 0.44 });
+        }
+        damageDinoActor(target, dmg + 2, '#fde047', `💥 -${dmg + 2}`);
+      }
+    }
+
+    function triggerManualChaos(kind) {
+      if (!dinoState.running) return;
+      SFX.ensure();
+      const canvas = document.getElementById('dino-fx-canvas');
+      const W = canvas.width || 800;
+      const H = canvas.height || 400;
+      const alive = dinoState.actors.filter(a => a.hp > 0);
+      if (!alive.length) return;
+
+      if (kind === 'fire') {
+        SFX.dinoFire();
+        document.getElementById('dino-skill-toast').textContent = '🔥 全场超级喷火狂潮！！';
+        alive.forEach(a => {
+          const enemies = alive.filter(e => e.team !== a.team);
+          const t = enemies[Math.floor(Math.random() * enemies.length)];
+          if (t) {
+            dinoState.effects.push({ type: 'fire', sx: (a.x / 100) * W, sy: (a.y / 100) * H, tx: (t.x / 100) * W, ty: (t.y / 100) * H, life: 0.48, maxLife: 0.48 });
+            damageDinoActor(t, 12, '#f97316', '🔥 -12');
+          }
+        });
+      } else if (kind === 'meteor') {
+        SFX.dinoMeteor();
+        shakeDinoStage();
+        document.getElementById('dino-skill-toast').textContent = '☄️ 天降超级陨石雨！！';
+        for (let i = 0; i < 7; i++) {
+          const tx = W * (0.15 + Math.random() * 0.7);
+          const ty = H * (0.35 + Math.random() * 0.48);
+          dinoState.effects.push({ type: 'meteor', sx: tx - 160, sy: -40 - i * 20, tx, ty, life: 0.48, maxLife: 0.48 });
+          spawnDinoParticles(tx, ty, '#f97316', 10, 200);
+        }
+        alive.forEach(a => damageDinoActor(a, 10, '#ef4444', '☄️ -10'));
+      } else if (kind === 'lightning') {
+        SFX.dinoThunder();
+        shakeDinoStage();
+        document.getElementById('dino-skill-toast').textContent = '⚡ 全屏万伏雷暴降临！！';
+        alive.forEach(a => {
+          dinoState.effects.push({ type: 'lightning', tx: (a.x / 100) * W, ty: (a.y / 100) * H, life: 0.38, maxLife: 0.38 });
+          damageDinoActor(a, 11, '#38bdf8', '⚡ -11');
+        });
+      } else if (kind === 'laser') {
+        SFX.dinoLaser();
+        shakeDinoStage();
+        document.getElementById('dino-skill-toast').textContent = '🌈 终极彩虹激光全屏扫射！！';
+        dinoState.effects.push({ type: 'rainbow', sx: 0, sy: H * 0.52, tx: W, ty: H * 0.52, life: 0.55, maxLife: 0.55 });
+        alive.forEach(a => damageDinoActor(a, 12, '#f472b6', '🌈 -12'));
+      }
+    }
+
+    function dinoLoop(now) {
+      if (!dinoState.running) return;
+      const rawDt = Math.min(0.05, (now - dinoState.lastTime) / 1000);
+      dinoState.lastTime = now;
+      const dt = rawDt * (dinoState.turbo ? 1.85 : 1);
+
+      const canvas = document.getElementById('dino-fx-canvas');
+      const rect = canvas.parentElement.getBoundingClientRect();
+      if (canvas.width !== Math.floor(rect.width) || canvas.height !== Math.floor(rect.height)) {
+        canvas.width = Math.max(300, Math.floor(rect.width));
+        canvas.height = Math.max(200, Math.floor(rect.height));
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // 1. 更新所有恐龙位置与自动释放炫酷技能
+      dinoState.actors.forEach(a => {
+        if (a.hp <= 0) return;
+        a.bobPhase += dt * 7;
+        // 弹性回位 + 动态游走
+        const targetX = a.baseX + Math.sin(a.bobPhase * 0.45) * 4.5;
+        const targetY = a.baseY + Math.cos(a.bobPhase * 0.9) * 2.2;
+        a.x += (targetX - a.x) * Math.min(1, dt * 5.5);
+        a.y += (targetY - a.y) * Math.min(1, dt * 5.5);
+
+        if (a.hitTimer > 0) {
+          a.hitTimer -= dt;
+          a.el.classList.toggle('hit', a.hitTimer > 0);
+        }
+        if (a.spinTimer > 0) a.spinTimer -= dt;
+
+        a.el.style.left = `${a.x}%`;
+        a.el.style.top = `${a.y}%`;
+        const spinDeg = a.spinTimer > 0 ? (a.spinTimer * 1200) : 0;
+        a.el.style.transform = `translate(-50%, -50%) rotate(${spinDeg}deg)`;
+
+        a.cd -= dt;
+        if (a.cd <= 0) {
+          const enemies = dinoState.actors.filter(e => e.team !== a.team && e.hp > 0);
+          if (enemies.length > 0) {
+            const target = enemies[Math.floor(Math.random() * enemies.length)];
+            castDinoSkill(a, target);
+          }
+          a.cd = 0.55 + Math.random() * 0.65;
+        }
+      });
+
+      // 2. 绘制满屏炫酷技能特效
+      for (let i = dinoState.effects.length - 1; i >= 0; i--) {
+        const ef = dinoState.effects[i];
+        ef.life -= dt;
+        if (ef.life <= 0) { dinoState.effects.splice(i, 1); continue; }
+        const p = 1 - ef.life / ef.maxLife;
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, (ef.life / ef.maxLife) * 1.4);
+
+        if (ef.type === 'fire') {
+          const grad = ctx.createLinearGradient(ef.sx, ef.sy, ef.tx, ef.ty);
+          grad.addColorStop(0, '#fef08a');
+          grad.addColorStop(0.45, '#f97316');
+          grad.addColorStop(1, 'rgba(239, 68, 68, 0.25)');
+          ctx.fillStyle = grad;
+          const dx = ef.tx - ef.sx, dy = ef.ty - ef.sy;
+          const ang = Math.atan2(dy, dx);
+          const dist = Math.hypot(dx, dy) * Math.min(1, p * 1.7);
+          ctx.translate(ef.sx, ef.sy);
+          ctx.rotate(ang);
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(dist, -36 - Math.sin(p * 18) * 10);
+          ctx.lineTo(dist, 36 + Math.sin(p * 18) * 10);
+          ctx.closePath();
+          ctx.fill();
+        } else if (ef.type === 'lightning') {
+          ctx.strokeStyle = '#e0f2fe';
+          ctx.shadowColor = '#38bdf8';
+          ctx.shadowBlur = 22;
+          ctx.lineWidth = 7;
+          ctx.beginPath();
+          ctx.moveTo(ef.tx + (Math.random() - 0.5) * 40, 0);
+          for (let s = 1; s <= 6; s++) {
+            ctx.lineTo(ef.tx + (Math.random() - 0.5) * 44, (ef.ty / 6) * s);
+          }
+          ctx.stroke();
+        } else if (ef.type === 'beam') {
+          ctx.strokeStyle = ef.color;
+          ctx.shadowColor = ef.color;
+          ctx.shadowBlur = 20;
+          ctx.lineWidth = 22 * (ef.life / ef.maxLife) + 6;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(ef.sx, ef.sy);
+          ctx.lineTo(ef.tx, ef.ty);
+          ctx.stroke();
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 7;
+          ctx.stroke();
+        } else if (ef.type === 'rainbow') {
+          const cols = ['#ef4444', '#f97316', '#facc15', '#4ade80', '#38bdf8', '#a855f7'];
+          cols.forEach((c, ci) => {
+            ctx.strokeStyle = c;
+            ctx.lineWidth = 9;
+            ctx.beginPath();
+            ctx.moveTo(ef.sx, ef.sy + (ci - 2.5) * 8);
+            ctx.lineTo(ef.tx, ef.ty + (ci - 2.5) * 8);
+            ctx.stroke();
+          });
+        } else if (ef.type === 'tornado') {
+          const cx = ef.sx + (ef.tx - ef.sx) * p;
+          const cy = ef.sy + (ef.ty - ef.sy) * p;
+          ctx.strokeStyle = '#e9d5ff';
+          ctx.lineWidth = 5;
+          for (let r = 0; r < 5; r++) {
+            ctx.beginPath();
+            ctx.ellipse(cx + Math.sin(p * 24 + r) * 8, cy - 40 + r * 18, 12 + r * 7, 7, 0, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+        } else if (ef.type === 'meteor') {
+          const cx = ef.sx + (ef.tx - ef.sx) * p;
+          const cy = ef.sy + (ef.ty - ef.sy) * p;
+          ctx.fillStyle = '#f97316';
+          ctx.shadowColor = '#ef4444';
+          ctx.shadowBlur = 22;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 18, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#fef08a';
+          ctx.beginPath();
+          ctx.arc(cx, cy, 9, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (ef.type === 'sonic') {
+          ctx.strokeStyle = ef.color;
+          ctx.lineWidth = 7;
+          ctx.beginPath();
+          ctx.arc(ef.sx, ef.sy, 20 + p * 180, 0, Math.PI * 2);
+          ctx.stroke();
+        } else if (ef.type === 'shard') {
+          const cx = ef.sx + (ef.tx - ef.sx) * p;
+          const cy = ef.sy + (ef.ty - ef.sy) * p;
+          ctx.fillStyle = ef.color;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // 3. 绘制火星粒子与暴击飘字
+      for (let i = dinoState.particles.length - 1; i >= 0; i--) {
+        const pt = dinoState.particles[i];
+        pt.life -= dt;
+        if (pt.life <= 0) { dinoState.particles.splice(i, 1); continue; }
+        pt.x += pt.vx * dt;
+        pt.y += pt.vy * dt;
+        pt.vy += 320 * dt;
+        ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+        ctx.fillStyle = pt.color;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.globalAlpha = 1;
+      ctx.font = '900 22px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+      ctx.textAlign = 'center';
+      for (let i = dinoState.floatTexts.length - 1; i >= 0; i--) {
+        const ft = dinoState.floatTexts[i];
+        ft.life -= dt;
+        if (ft.life <= 0) { dinoState.floatTexts.splice(i, 1); continue; }
+        ft.y -= 52 * dt;
+        ctx.globalAlpha = Math.min(1, ft.life * 2);
+        ctx.fillStyle = '#090d16';
+        ctx.fillText(ft.text, ft.x + 2, ft.y + 2);
+        ctx.fillStyle = ft.color;
+        ctx.fillText(ft.text, ft.x, ft.y);
+      }
+      ctx.globalAlpha = 1;
+
+      dinoState.rafId = requestAnimationFrame(dinoLoop);
+    }
 
     initRoster();
   </script>
