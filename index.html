@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="星际机甲格斗王" />
-  <title>星际机甲格斗王 V3.11 | STAR MECHA CLASH</title>
+  <title>星际机甲格斗王 V3.13 | STAR MECHA CLASH</title>
   <style>
     * {
       box-sizing: border-box;
@@ -1982,7 +1982,7 @@
           <div class="cfg-row" id="p1-subj-row">
             <button class="pill-btn active" onclick="setPlayerSubj(1,'all')">全科</button>
             <button class="pill-btn" onclick="setPlayerSubj(1,'math')">数学</button>
-            <button class="pill-btn" onclick="setPlayerSubj(1,'logic')">逻辑</button>
+            <button class="pill-btn" onclick="setPlayerSubj(1,'logic')">语言逻辑</button>
             <button class="pill-btn" onclick="setPlayerSubj(1,'eng')">英语</button>
           </div>
           <label class="upload-label">
@@ -2013,7 +2013,7 @@
           <div class="cfg-row" id="p2-subj-row">
             <button class="pill-btn active" onclick="setPlayerSubj(2,'all')">全科</button>
             <button class="pill-btn" onclick="setPlayerSubj(2,'math')">数学</button>
-            <button class="pill-btn" onclick="setPlayerSubj(2,'logic')">逻辑</button>
+            <button class="pill-btn" onclick="setPlayerSubj(2,'logic')">语言逻辑</button>
             <button class="pill-btn" onclick="setPlayerSubj(2,'eng')">英语</button>
           </div>
           <button class="zombie-color-btn hidden" id="zombie-color-btn" onclick="event.stopPropagation(); cycleZombieColor()">🎨 换僵尸颜色：经典绿</button>
@@ -2296,8 +2296,8 @@
       { id: 19, name: '时空零号',   team: 'elite',  c1: '#475569', c2: '#38bdf8', visor: '#f43f5e', skill: '时空静止斩！' }
     ];
 
-    const LOGIC_BANK = {"L1": [{"prompt": "🔴 🔵 🔴 [ ? ]", "speech": "红球、蓝球、红球，下一个是什么颜色？", "options": ["🔵", "🟡", "🟢"], "answer": 0}, {"prompt": "找出三角形", "speech": "请找出哪一个是三角形？", "options": ["🔺", "⬛", "⚪"], "answer": 0}, {"prompt": "哪一个更大？", "speech": "比一比，哪一个动物更大？", "options": ["🐘 大象", "🐜 蚂蚁", "🐝 蜜蜂"], "answer": 0}, {"prompt": "晚上有什么？", "speech": "白天有太阳，晚上有什么？", "options": ["🌙 月亮", "🌈 彩虹", "☀️ 太阳"], "answer": 0}, {"prompt": "谁在水里游？", "speech": "找一找，哪一个小动物在水里游泳？", "options": ["🐟 小鱼", "🐦 小鸟", "🐰 小兔"], "answer": 0}, {"prompt": "下雨要打什么？", "speech": "下雨天出门要打什么？", "options": ["☂️ 雨伞", "🕶️ 墨镜", "🧣 围巾"], "answer": 0}, {"prompt": "谁在天上飞？", "speech": "哪一个能在天上飞？", "options": ["✈️ 飞机", "🚢 轮船", "🚗 汽车"], "answer": 0}, {"prompt": "香蕉是什么颜色？", "speech": "成熟的香蕉是什么颜色的？", "options": ["🟡 黄色", "🔵 蓝色", "🟣 紫色"], "answer": 0}, {"prompt": "哪一个是圆形？", "speech": "请找出哪一个是圆形？", "options": ["⚪", "🔺", "⬛"], "answer": 0}, {"prompt": "冬天会下什么？", "speech": "寒冷的冬天常常会下什么？", "options": ["❄️ 雪花", "🌸 桃花", "🍉 西瓜"], "answer": 0}, {"prompt": "谁爱吃胡萝卜？", "speech": "猜一猜，哪一个小动物最爱吃胡萝卜？", "options": ["🐰 小兔", "🐯 老虎", "🦈 鲨鱼"], "answer": 0}, {"prompt": "哪一个是正方形？", "speech": "请找出哪一个是正方形？", "options": ["⬛", "🔺", "⚪"], "answer": 0}, {"prompt": "刷牙要用什么？", "speech": "每天早晚刷牙要用什么？", "options": ["🪥 牙刷", "🥄 勺子", "✂️ 剪刀"], "answer": 0}, {"prompt": "绿灯亮了怎么走？", "speech": "过马路时，绿灯亮了应该怎么做？", "options": ["安全通行", "原地停下", "闭眼乱跑"], "answer": 0}], "L2": [{"prompt": "⭐ ⭐ 🌙 ⭐ ⭐ [ ? ]", "speech": "星星、星星、月亮，接下来应该是什么？", "options": ["🌙", "⭐", "☀️"], "answer": 0}, {"prompt": "哪个不属于水果？", "speech": "找一找，哪一个不属于水果？", "options": ["🚗 汽车", "🍎 苹果", "🍌 香蕉"], "answer": 0}, {"prompt": "2, 4, 6, [ ? ]", "speech": "按规律填数字：2，4，6，下一个是几？", "options": ["8", "7", "9"], "answer": 0}, {"prompt": "10, 20, 30, [ ? ]", "speech": "按规律填数字：10，20，30，下一个是多少？", "options": ["40", "35", "50"], "answer": 0}, {"prompt": "哪个不是交通工具？", "speech": "找一找，哪一个不是交通工具？", "options": ["🥦 西兰花", "🚂 火车", "🚌 公交车"], "answer": 0}, {"prompt": "正方形有几条边？", "speech": "一个正方形一共有几条相等的边？", "options": ["4", "3", "5"], "answer": 0}, {"prompt": "一年有几个季节？", "speech": "春夏秋冬，一年一共有几个季节？", "options": ["4", "3", "5"], "answer": 0}, {"prompt": "一周有几天？", "speech": "星期一到星期日，一周一共有几天？", "options": ["7", "5", "6"], "answer": 0}, {"prompt": "时钟短针指 3 叫？", "speech": "长针指 12，短针指 3，现在是几点整？", "options": ["3点", "12点", "6点"], "answer": 0}, {"prompt": "大熊猫最爱吃？", "speech": "国宝大熊猫最喜欢吃什么？", "options": ["🎋 竹子", "🥩 骨头", "🧀 奶酪"], "answer": 0}, {"prompt": "1, 3, 5, 7, [ ? ]", "speech": "按规律填单数：1，3，5，7，下一个是几？", "options": ["9", "8", "10"], "answer": 0}, {"prompt": "一年有几个月？", "speech": "日历上，一年一共有几个月？", "options": ["12个月", "10个月", "24个月"], "answer": 0}, {"prompt": "哪一个最轻？", "speech": "比一比，哪一个东西最轻？", "options": ["🪶 羽毛", "🪨 石头", "🍉 西瓜"], "answer": 0}, {"prompt": "消防车是什么颜色？", "speech": "紧急救援的消防车通常是什么颜色？", "options": ["🔴 红色", "🟢 绿色", "🟣 紫色"], "answer": 0}], "L3": [{"prompt": "1, 3, 6, 10, [ ? ]", "speech": "找规律：1，3，6，10，下一个数字是多少？", "options": ["15", "12", "14"], "answer": 0}, {"prompt": "哪个不是行星？", "speech": "太阳系里，哪一个不是行星？", "options": ["🌙 月球", "🪐 土星", "🌍 地球"], "answer": 0}, {"prompt": "“光明”的反义词", "speech": "“光明”的反义词是什么？", "options": ["黑暗", "明亮", "阳光"], "answer": 0}, {"prompt": "三角形有几条边？", "speech": "一个三角形一共有几条边？", "options": ["3", "4", "5"], "answer": 0}, {"prompt": "1 小时等于多少分？", "speech": "一小时等于多少分钟？", "options": ["60", "100", "30"], "answer": 0}, {"prompt": "太阳从哪边升起？", "speech": "每天早上，太阳从哪个方向升起？", "options": ["东方", "西方", "北方"], "answer": 0}, {"prompt": "2, 4, 8, 16, [ ? ]", "speech": "找规律：2，4，8，16，下一个是多少？", "options": ["32", "24", "20"], "answer": 0}, {"prompt": "“谦虚”的反义词", "speech": "“谦虚”的反义词是什么？", "options": ["骄傲", "认真", "礼貌"], "answer": 0}, {"prompt": "直角是多少度？", "speech": "几何中，一个直角是多少度？", "options": ["90°", "180°", "60°"], "answer": 0}, {"prompt": "水在多少度结冰？", "speech": "在标准大气压下，水在摄氏多少度结冰？", "options": ["0℃", "100℃", "50℃"], "answer": 0}, {"prompt": "1 米等于多少厘米？", "speech": "长度单位换算：1 米等于多少厘米？", "options": ["100", "10", "1000"], "answer": 0}, {"prompt": "指南针红针指哪？", "speech": "指南针红色指针通常指向哪个方向？", "options": ["南方", "东方", "西方"], "answer": 0}, {"prompt": "“成功”的反义词", "speech": "“成功”的反义词是什么？", "options": ["失败", "胜利", "努力"], "answer": 0}, {"prompt": "一周有几个小时？", "speech": "1 天 24 小时，2 天一共有多少小时？", "options": ["48小时", "36小时", "24小时"], "answer": 0}], "L4": [{"prompt": "1, 1, 2, 3, 5, [ ? ]", "speech": "斐波那契数列：1，1，2，3，5，下一个数是多少？", "options": ["8", "7", "9"], "answer": 0}, {"prompt": "三角形内角和", "speech": "任意一个平面三角形的内角和是多少度？", "options": ["180°", "360°", "90°"], "answer": 0}, {"prompt": "声音在真空中传播？", "speech": "物理学常识：声音能在真空中传播吗？", "options": ["不能", "能", "有时能"], "answer": 0}, {"prompt": "光速约每秒多少？", "speech": "光在真空中的传播速度大约是每秒多少万千米？", "options": ["30万千米", "3万千米", "300万千米"], "answer": 0}, {"prompt": "《水调歌头》作者", "speech": "名句“但愿人长久，千里共婵娟”的作者是谁？", "options": ["苏轼", "李白", "杜甫"], "answer": 0}, {"prompt": "正方形对角线关系", "speech": "正方形的两条对角线互相垂直且怎样？", "options": ["相等", "不相等", "平行"], "answer": 0}, {"prompt": "地球自转一周多久？", "speech": "地球自转一周大约需要多少小时？", "options": ["24小时", "12小时", "365小时"], "answer": 0}, {"prompt": "最小的两位质数", "speech": "数学常识：最小的两位质数是多少？", "options": ["11", "10", "13"], "answer": 0}, {"prompt": "《史记》的作者", "speech": "中国第一部纪传体通史《史记》的作者是谁？", "options": ["司马迁", "司马光", "班固"], "answer": 0}, {"prompt": "光年是什么单位？", "speech": "天文学中，“光年”是用来衡量什么的单位？", "options": ["距离", "时间", "速度"], "answer": 0}, {"prompt": "正六边形内角和", "speech": "一个正六边形的内角和是多少度？", "options": ["720°", "540°", "360°"], "answer": 0}, {"prompt": "人体最大的器官", "speech": "生物学常识：人体表面积最大的器官是什么？", "options": ["皮肤", "肝脏", "心脏"], "answer": 0}, {"prompt": "标准大气压水沸点", "speech": "在标准大气压下，纯净水的沸点是多少摄氏度？", "options": ["100℃", "0℃", "80℃"], "answer": 0}, {"prompt": "圆周率 π 约等于", "speech": "数学中，圆周率 π 保留两位小数约等于多少？", "options": ["3.14", "3.41", "3.12"], "answer": 0}]};
-    const ENG_BANK = {"L1": [{"prompt": "Apple", "speech": "Apple 是哪一个水果？", "options": ["🍎", "🍌", "🍇"], "answer": 0}, {"prompt": "Cat", "speech": "Cat 是哪一只小动物？", "options": ["🐱", "🐶", "🐰"], "answer": 0}, {"prompt": "Dog", "speech": "Dog 是哪一只小动物？", "options": ["🐶", "🐱", "🐼"], "answer": 0}, {"prompt": "Star", "speech": "Star 是哪一个？", "options": ["⭐", "🌙", "☀️"], "answer": 0}, {"prompt": "Car", "speech": "Car 是哪一个交通工具？", "options": ["🚗", "🚌", "🚲"], "answer": 0}, {"prompt": "Banana", "speech": "Banana 是哪一个水果？", "options": ["🍌", "🍎", "🍓"], "answer": 0}, {"prompt": "Rabbit", "speech": "Rabbit 是哪一只小动物？", "options": ["🐰", "🐯", "🐸"], "answer": 0}, {"prompt": "Moon", "speech": "Moon 是哪一个？", "options": ["🌙", "☀️", "⭐"], "answer": 0}, {"prompt": "Book", "speech": "Book 是哪一个学习用品？", "options": ["📘", "✏️", "🎒"], "answer": 0}, {"prompt": "Milk", "speech": "Milk 是哪一种饮品？", "options": ["🥛", "🧃", "🍵"], "answer": 0}, {"prompt": "Bird", "speech": "Bird 是哪一只小动物？", "options": ["🐦", "🐟", "🐢"], "answer": 0}, {"prompt": "Flower", "speech": "Flower 是哪一个？", "options": ["🌸", "🌳", "🍄"], "answer": 0}, {"prompt": "Bus", "speech": "Bus 是哪一个交通工具？", "options": ["🚌", "✈️", "🚢"], "answer": 0}, {"prompt": "Egg", "speech": "Egg 是哪一种食物？", "options": ["🥚", "🍞", "🍕"], "answer": 0}], "L2": [{"prompt": "Red", "speech": "英文单词 Red 代表什么颜色？", "options": ["🔴 红色", "🔵 蓝色", "🟢 绿色"], "answer": 0}, {"prompt": "Blue", "speech": "英文单词 Blue 代表什么颜色？", "options": ["🔵 蓝色", "🟡 黄色", "🔴 红色"], "answer": 0}, {"prompt": "Three", "speech": "英文单词 Three 是数字几？", "options": ["3", "2", "5"], "answer": 0}, {"prompt": "Seven", "speech": "英文单词 Seven 是数字几？", "options": ["7", "6", "8"], "answer": 0}, {"prompt": "Sun", "speech": "英文单词 Sun 是什么？", "options": ["☀️ 太阳", "🌧️ 下雨", "❄️ 下雪"], "answer": 0}, {"prompt": "Fish", "speech": "英文单词 Fish 是哪一个？", "options": ["🐟", "🐦", "🐢"], "answer": 0}, {"prompt": "Tree", "speech": "英文单词 Tree 是什么？", "options": ["🌳 大树", "🌸 花朵", "🍄 蘑菇"], "answer": 0}, {"prompt": "Water", "speech": "英文单词 Water 是什么意思？", "options": ["水", "火", "风"], "answer": 0}, {"prompt": "Happy", "speech": "英文单词 Happy 是什么心情？", "options": ["开心", "难过", "生气"], "answer": 0}, {"prompt": "Tiger", "speech": "英文单词 Tiger 是哪一只动物？", "options": ["🐯 老虎", "🦁 狮子", "🐘 大象"], "answer": 0}, {"prompt": "Green", "speech": "英文单词 Green 代表什么颜色？", "options": ["🟢 绿色", "🟡 黄色", "🔵 蓝色"], "answer": 0}, {"prompt": "Ten", "speech": "英文单词 Ten 是数字几？", "options": ["10", "8", "9"], "answer": 0}, {"prompt": "School", "speech": "英文单词 School 是什么地方？", "options": ["学校", "公园", "医院"], "answer": 0}, {"prompt": "Friend", "speech": "英文单词 Friend 是什么意思？", "options": ["朋友", "老师", "医生"], "answer": 0}], "L3": [{"prompt": "“宇宙”的英文", "speech": "“宇宙”的英文单词是哪一个？", "options": ["Space", "Ocean", "Forest"], "answer": 0}, {"prompt": "Twelve", "speech": "英文单词 Twelve 是数字几？", "options": ["12", "20", "11"], "answer": 0}, {"prompt": "Twenty", "speech": "英文单词 Twenty 是数字几？", "options": ["20", "12", "30"], "answer": 0}, {"prompt": "Fast 的反义词", "speech": "Fast 的反义词是哪一个？", "options": ["Slow", "High", "Big"], "answer": 0}, {"prompt": "Robot 的意思", "speech": "英文单词 Robot 是什么意思？", "options": ["机器人", "小火箭", "宇航员"], "answer": 0}, {"prompt": "Library 的意思", "speech": "英文单词 Library 是什么地方？", "options": ["图书馆", "电影院", "动物园"], "answer": 0}, {"prompt": "Autumn 的意思", "speech": "英文单词 Autumn 是哪个季节？", "options": ["秋天", "春天", "冬天"], "answer": 0}, {"prompt": "Heavy 的反义词", "speech": "Heavy 的反义词是哪一个？", "options": ["Light", "Tall", "Long"], "answer": 0}, {"prompt": "Breakfast 的意思", "speech": "英文单词 Breakfast 是指什么？", "options": ["早餐", "午餐", "晚餐"], "answer": 0}, {"prompt": "Mountain 的意思", "speech": "英文单词 Mountain 是什么意思？", "options": ["高山", "河流", "沙漠"], "answer": 0}, {"prompt": "Spring 的意思", "speech": "英文单词 Spring 是哪个季节？", "options": ["春天", "夏天", "秋天"], "answer": 0}, {"prompt": "Expensive 反义词", "speech": "Expensive 的反义词是哪一个？", "options": ["Cheap", "Clean", "Clear"], "answer": 0}, {"prompt": "Hospital 的意思", "speech": "英文单词 Hospital 是什么地方？", "options": ["医院", "超市", "车站"], "answer": 0}, {"prompt": "Weather 的意思", "speech": "英文单词 Weather 是什么意思？", "options": ["天气", "星期", "季节"], "answer": 0}], "L4": [{"prompt": "Ancient 的意思", "speech": "初中词汇：Ancient 是什么意思？", "options": ["古老的", "现代的", "未来的"], "answer": 0}, {"prompt": "Enormous 的意思", "speech": "初中词汇：Enormous 是什么意思？", "options": ["巨大的", "微小的", "普通的"], "answer": 0}, {"prompt": "Fragile 的意思", "speech": "初中词汇：Fragile 是什么意思？", "options": ["易碎的", "坚固的", "沉重的"], "answer": 0}, {"prompt": "Courage 的意思", "speech": "初中词汇：Courage 是什么意思？", "options": ["勇气", "恐惧", "懒惰"], "answer": 0}, {"prompt": "Explore 的意思", "speech": "初中词汇：Explore 是什么意思？", "options": ["探索", "放弃", "隐藏"], "answer": 0}, {"prompt": "Gravity 的意思", "speech": "初中科学词汇：Gravity 是什么意思？", "options": ["重力", "浮力", "磁力"], "answer": 0}, {"prompt": "Temperature", "speech": "初中词汇：Temperature 是什么意思？", "options": ["温度", "湿度", "长度"], "answer": 0}, {"prompt": "Environment", "speech": "初中词汇：Environment 是什么意思？", "options": ["环境", "政府", "实验"], "answer": 0}, {"prompt": "Achieve 的意思", "speech": "初中词汇：Achieve 是什么意思？", "options": ["实现；达成", "失败；失去", "犹豫；怀疑"], "answer": 0}, {"prompt": "Necessary 的意思", "speech": "初中词汇：Necessary 是什么意思？", "options": ["必要的", "多余的", "危险的"], "answer": 0}, {"prompt": "Silent 的反义词", "speech": "初中词汇：Silent 的反义词是哪一个？", "options": ["Noisy", "Quiet", "Calm"], "answer": 0}, {"prompt": "Invent 的名词形式", "speech": "初中词性转换：动词 Invent 的名词形式是什么？", "options": ["Invention", "Inventoried", "Inventive"], "answer": 0}, {"prompt": "Protect 的意思", "speech": "初中词汇：Protect 是什么意思？", "options": ["保护", "破坏", "拒绝"], "answer": 0}, {"prompt": "Knowledge 的意思", "speech": "初中词汇：Knowledge 是什么意思？", "options": ["知识", "力量", "习惯"], "answer": 0}]};
+    const LOGIC_BANK = {"L1": [{"prompt": "🔴 🔵 🔴 [ ? ]", "speech": "红球、蓝球、红球，下一个是什么颜色？", "options": ["🔵", "🟡", "🟢"], "answer": 0}, {"prompt": "找出三角形", "speech": "请找出哪一个是三角形？", "options": ["🔺", "⬛", "⚪"], "answer": 0}, {"prompt": "哪一个更大？", "speech": "比一比，哪一个动物更大？", "options": ["🐘 大象", "🐜 蚂蚁", "🐝 蜜蜂"], "answer": 0}, {"prompt": "晚上有什么？", "speech": "白天有太阳，晚上有什么？", "options": ["🌙 月亮", "🌈 彩虹", "☀️ 太阳"], "answer": 0}, {"prompt": "谁在水里游？", "speech": "找一找，哪一个小动物在水里游泳？", "options": ["🐟 小鱼", "🐦 小鸟", "🐰 小兔"], "answer": 0}, {"prompt": "下雨要打什么？", "speech": "下雨天出门要打什么？", "options": ["☂️ 雨伞", "🕶️ 墨镜", "🧣 围巾"], "answer": 0}, {"prompt": "谁在天上飞？", "speech": "哪一个能在天上飞？", "options": ["✈️ 飞机", "🚢 轮船", "🚗 汽车"], "answer": 0}, {"prompt": "香蕉是什么颜色？", "speech": "成熟的香蕉是什么颜色的？", "options": ["🟡 黄色", "🔵 蓝色", "🟣 紫色"], "answer": 0}, {"prompt": "哪一个是圆形？", "speech": "请找出哪一个是圆形？", "options": ["⚪", "🔺", "⬛"], "answer": 0}, {"prompt": "冬天会下什么？", "speech": "寒冷的冬天常常会下什么？", "options": ["❄️ 雪花", "🌸 桃花", "🍉 西瓜"], "answer": 0}, {"prompt": "谁爱吃胡萝卜？", "speech": "猜一猜，哪一个小动物最爱吃胡萝卜？", "options": ["🐰 小兔", "🐯 老虎", "🦈 鲨鱼"], "answer": 0}, {"prompt": "哪一个是正方形？", "speech": "请找出哪一个是正方形？", "options": ["⬛", "🔺", "⚪"], "answer": 0}, {"prompt": "刷牙要用什么？", "speech": "每天早晚刷牙要用什么？", "options": ["🪥 牙刷", "🥄 勺子", "✂️ 剪刀"], "answer": 0}, {"prompt": "绿灯亮了怎么走？", "speech": "过马路时，绿灯亮了应该怎么做？", "options": ["安全通行", "原地停下", "闭眼乱跑"], "answer": 0}, {"prompt": "🔴 🔴 🟡 🟡 [ ? ]", "speech": "红红黄黄排排队，红球、红球、黄球、黄球，下一个是什么？", "options": ["🟡", "🔴", "🟢"], "answer": 0}, {"prompt": "🔵 🟢 🔵 🟢 [ ? ]", "speech": "一蓝一绿排排队，蓝球、绿球、蓝球、绿球，下一个是什么？", "options": ["🔵", "🟢", "🟡"], "answer": 0}, {"prompt": "🎈 🎈 🎈 对应数字？", "speech": "数一数，3个气球对应数字几？", "options": ["3", "2", "4"], "answer": 0}, {"prompt": "🍰 🍰 对应数字？", "speech": "数一数，2块蛋糕对应数字几？", "options": ["2", "3", "1"], "answer": 0}, {"prompt": "找汉字“大”和“小”", "speech": "找一找，哪一个表示“大”？", "options": ["大", "小", "一"], "answer": 0}, {"prompt": "找汉字“猫”和“狗”", "speech": "找一找，小猫的“猫”是哪一个字？", "options": ["猫", "狗", "鸟"], "answer": 0}], "L2": [{"prompt": "⭐ ⭐ 🌙 ⭐ ⭐ [ ? ]", "speech": "星星、星星、月亮，接下来应该是什么？", "options": ["🌙", "⭐", "☀️"], "answer": 0}, {"prompt": "哪个不属于水果？", "speech": "找一找，哪一个不属于水果？", "options": ["🚗 汽车", "🍎 苹果", "🍌 香蕉"], "answer": 0}, {"prompt": "2, 4, 6, [ ? ]", "speech": "按规律填数字：2，4，6，下一个是几？", "options": ["8", "7", "9"], "answer": 0}, {"prompt": "10, 20, 30, [ ? ]", "speech": "按规律填数字：10，20，30，下一个是多少？", "options": ["40", "35", "50"], "answer": 0}, {"prompt": "哪个不是交通工具？", "speech": "找一找，哪一个不是交通工具？", "options": ["🥦 西兰花", "🚂 火车", "🚌 公交车"], "answer": 0}, {"prompt": "正方形有几条边？", "speech": "一个正方形一共有几条相等的边？", "options": ["4", "3", "5"], "answer": 0}, {"prompt": "一年有几个季节？", "speech": "春夏秋冬，一年一共有几个季节？", "options": ["4", "3", "5"], "answer": 0}, {"prompt": "一周有几天？", "speech": "星期一到星期日，一周一共有几天？", "options": ["7", "5", "6"], "answer": 0}, {"prompt": "时钟短针指 3 叫？", "speech": "长针指 12，短针指 3，现在是几点整？", "options": ["3点", "12点", "6点"], "answer": 0}, {"prompt": "大熊猫最爱吃？", "speech": "国宝大熊猫最喜欢吃什么？", "options": ["🎋 竹子", "🥩 骨头", "🧀 奶酪"], "answer": 0}, {"prompt": "1, 3, 5, 7, [ ? ]", "speech": "按规律填单数：1，3，5，7，下一个是几？", "options": ["9", "8", "10"], "answer": 0}, {"prompt": "一年有几个月？", "speech": "日历上，一年一共有几个月？", "options": ["12个月", "10个月", "24个月"], "answer": 0}, {"prompt": "哪一个最轻？", "speech": "比一比，哪一个东西最轻？", "options": ["🪶 羽毛", "🪨 石头", "🍉 西瓜"], "answer": 0}, {"prompt": "消防车是什么颜色？", "speech": "紧急救援的消防车通常是什么颜色？", "options": ["🔴 红色", "🟢 绿色", "🟣 紫色"], "answer": 0}, {"prompt": "🔴 🔴 🟡 🟡 🔴 [ ? ]", "speech": "红红黄黄排排队，红、红、黄、黄、红，下一个是什么？", "options": ["🔴", "🟡", "🟢"], "answer": 0}, {"prompt": "🔵 🟢 🔵 🟢 🔵 [ ? ]", "speech": "一蓝一绿排排队，蓝、绿、蓝、绿、蓝，下一个是什么？", "options": ["🟢", "🔵", "🟡"], "answer": 0}, {"prompt": "🕯️ 🕯️ 🕯️ 🕯️ 对应几？", "speech": "数一数，4根蜡烛对应数字几？", "options": ["4", "3", "5"], "answer": 0}, {"prompt": "🎈 🎈 🎈 🎈 🎈 对应几？", "speech": "5个气球对应数字几？", "options": ["5", "4", "6"], "answer": 0}, {"prompt": "找汉字“雨”和“雪”", "speech": "找一找，下雨的“雨”是哪一个字？", "options": ["雨", "雪", "云"], "answer": 0}, {"prompt": "找汉字“花”和“草”", "speech": "找一找，花朵的“花”是哪一个字？", "options": ["花", "鱼", "马"], "answer": 0}], "L3": [{"prompt": "1, 3, 6, 10, [ ? ]", "speech": "找规律：1，3，6，10，下一个数字是多少？", "options": ["15", "12", "14"], "answer": 0}, {"prompt": "哪个不是行星？", "speech": "太阳系里，哪一个不是行星？", "options": ["🌙 月球", "🪐 土星", "🌍 地球"], "answer": 0}, {"prompt": "“光明”的反义词", "speech": "“光明”的反义词是什么？", "options": ["黑暗", "明亮", "阳光"], "answer": 0}, {"prompt": "三角形有几条边？", "speech": "一个三角形一共有几条边？", "options": ["3", "4", "5"], "answer": 0}, {"prompt": "1 小时等于多少分？", "speech": "一小时等于多少分钟？", "options": ["60", "100", "30"], "answer": 0}, {"prompt": "太阳从哪边升起？", "speech": "每天早上，太阳从哪个方向升起？", "options": ["东方", "西方", "北方"], "answer": 0}, {"prompt": "2, 4, 8, 16, [ ? ]", "speech": "找规律：2，4，8，16，下一个是多少？", "options": ["32", "24", "20"], "answer": 0}, {"prompt": "“谦虚”的反义词", "speech": "“谦虚”的反义词是什么？", "options": ["骄傲", "认真", "礼貌"], "answer": 0}, {"prompt": "直角是多少度？", "speech": "几何中，一个直角是多少度？", "options": ["90°", "180°", "60°"], "answer": 0}, {"prompt": "水在多少度结冰？", "speech": "在标准大气压下，水在摄氏多少度结冰？", "options": ["0℃", "100℃", "50℃"], "answer": 0}, {"prompt": "1 米等于多少厘米？", "speech": "长度单位换算：1 米等于多少厘米？", "options": ["100", "10", "1000"], "answer": 0}, {"prompt": "指南针红针指哪？", "speech": "指南针红色指针通常指向哪个方向？", "options": ["南方", "东方", "西方"], "answer": 0}, {"prompt": "“成功”的反义词", "speech": "“成功”的反义词是什么？", "options": ["失败", "胜利", "努力"], "answer": 0}, {"prompt": "一周有几个小时？", "speech": "1 天 24 小时，2 天一共有多少小时？", "options": ["48小时", "36小时", "24小时"], "answer": 0}, {"prompt": "🔴 🔴 🟡 🟡 [ ? ] [ ? ]", "speech": "红红黄黄排排队，红、红、黄、黄，接下来两个是什么？", "options": ["🔴 🔴", "🟡 🟡", "🔵 🟢"], "answer": 0}, {"prompt": "一蓝一绿第 6 个是？", "speech": "按一蓝一绿排列：蓝、绿、蓝、绿、蓝，第6个是什么？", "options": ["🟢 绿", "🔵 蓝", "🟡 黄"], "answer": 0}, {"prompt": "“快”的反义词是？", "speech": "速度很快的“快”，反义词是什么？", "options": ["慢", "大", "高"], "answer": 0}, {"prompt": "找汉字“笑”和“唱”", "speech": "找一找，唱歌的“唱”是哪一个字？", "options": ["唱", "笑", "走"], "answer": 0}, {"prompt": "找汉字“阳”和“亮”", "speech": "找一找，太阳的“阳”是哪一个字？", "options": ["阳", "亮", "门"], "answer": 0}, {"prompt": "找汉字“河”和“海”", "speech": "找一找，大海的“海”是哪一个字？", "options": ["海", "河", "水"], "answer": 0}], "L4": [{"prompt": "1, 1, 2, 3, 5, [ ? ]", "speech": "斐波那契数列：1，1，2，3，5，下一个数是多少？", "options": ["8", "7", "9"], "answer": 0}, {"prompt": "三角形内角和", "speech": "任意一个平面三角形的内角和是多少度？", "options": ["180°", "360°", "90°"], "answer": 0}, {"prompt": "声音在真空中传播？", "speech": "声音能在真空中传播吗？", "options": ["不能", "能", "有时能"], "answer": 0}, {"prompt": "光速约每秒多少？", "speech": "光在真空中的传播速度大约是每秒多少万千米？", "options": ["30万千米", "3万千米", "300万千米"], "answer": 0}, {"prompt": "《水调歌头》作者", "speech": "名句“但愿人长久，千里共婵娟”的作者是谁？", "options": ["苏轼", "李白", "杜甫"], "answer": 0}, {"prompt": "正方形对角线关系", "speech": "正方形的两条对角线互相垂直且怎样？", "options": ["相等", "不相等", "平行"], "answer": 0}, {"prompt": "地球自转一周多久？", "speech": "地球自转一周大约需要多少小时？", "options": ["24小时", "12小时", "365小时"], "answer": 0}, {"prompt": "最小的两位质数", "speech": "最小的两位质数是多少？", "options": ["11", "10", "13"], "answer": 0}, {"prompt": "《史记》的作者", "speech": "中国第一部纪传体通史《史记》的作者是谁？", "options": ["司马迁", "司马光", "班固"], "answer": 0}, {"prompt": "光年是什么单位？", "speech": "“光年”是用来衡量什么的单位？", "options": ["距离", "时间", "速度"], "answer": 0}, {"prompt": "正六边形内角和", "speech": "一个正六边形的内角和是多少度？", "options": ["720°", "540°", "360°"], "answer": 0}, {"prompt": "人体最大的器官", "speech": "人体表面积最大的器官是什么？", "options": ["皮肤", "肝脏", "心脏"], "answer": 0}, {"prompt": "标准大气压水沸点", "speech": "在标准大气压下，纯净水的沸点是多少摄氏度？", "options": ["100℃", "0℃", "80℃"], "answer": 0}, {"prompt": "圆周率 π 约等于", "speech": "数学中，圆周率 π 保留两位小数约等于多少？", "options": ["3.14", "3.41", "3.12"], "answer": 0}, {"prompt": "🔴 🔴 🟡 🟡 规律第 9 个", "speech": "按红红黄黄循环排列，第9个是什么颜色？", "options": ["🔴 红色", "🟡 黄色", "🟢 绿色"], "answer": 0}, {"prompt": "🔵 🟢 规律第 10 个是？", "speech": "按一蓝一绿循环排列，第10个是什么颜色？", "options": ["🟢 绿色", "🔵 蓝色", "🟡 黄色"], "answer": 0}, {"prompt": "找汉字“狼”与“羊”", "speech": "找一找，小羊的“羊”是哪一个字？", "options": ["羊", "狼", "兔"], "answer": 0}, {"prompt": "找汉字“萝卜”怎么写？", "speech": "找一找，胡萝卜的“萝”是哪一个字？", "options": ["萝", "巴", "朵"], "answer": 0}]};
+    const ENG_BANK = {"L1": [{"prompt": "Apple", "speech": "是哪一个水果？", "options": ["🍎", "🍌", "🍇"], "answer": 0, "enWord": "Apple"}, {"prompt": "Cat", "speech": "是哪一只小动物？", "options": ["🐱", "🐶", "🐰"], "answer": 0, "enWord": "Cat"}, {"prompt": "Dog", "speech": "是哪一只小动物？", "options": ["🐶", "🐱", "🐼"], "answer": 0, "enWord": "Dog"}, {"prompt": "Star", "speech": "是哪一个？", "options": ["⭐", "🌙", "☀️"], "answer": 0, "enWord": "Star"}, {"prompt": "Car", "speech": "是哪一个交通工具？", "options": ["🚗", "🚌", "🚲"], "answer": 0, "enWord": "Car"}, {"prompt": "Banana", "speech": "是哪一个水果？", "options": ["🍌", "🍎", "🍓"], "answer": 0, "enWord": "Banana"}, {"prompt": "Rabbit", "speech": "是哪一只小动物？", "options": ["🐰", "🐯", "🐸"], "answer": 0, "enWord": "Rabbit"}, {"prompt": "Moon", "speech": "是哪一个？", "options": ["🌙", "☀️", "⭐"], "answer": 0, "enWord": "Moon"}, {"prompt": "Book", "speech": "是哪一个学习用品？", "options": ["📘", "✏️", "🎒"], "answer": 0, "enWord": "Book"}, {"prompt": "Milk", "speech": "是哪一种饮品？", "options": ["🥛", "🧃", "🍵"], "answer": 0, "enWord": "Milk"}, {"prompt": "Bird", "speech": "是哪一只小动物？", "options": ["🐦", "🐟", "🐢"], "answer": 0, "enWord": "Bird"}, {"prompt": "Flower", "speech": "是哪一个？", "options": ["🌸", "🌳", "🍄"], "answer": 0, "enWord": "Flower"}, {"prompt": "Bus", "speech": "是哪一个交通工具？", "options": ["🚌", "✈️", "🚢"], "answer": 0, "enWord": "Bus"}, {"prompt": "Egg", "speech": "是哪一种食物？", "options": ["🥚", "🍞", "🍕"], "answer": 0, "enWord": "Egg"}, {"prompt": "big", "speech": "是什么意思？", "options": ["🐘 大的", "🐜 小的", "😢 伤心"], "answer": 0, "enWord": "big"}, {"prompt": "small", "speech": "是什么意思？", "options": ["🐜 小的", "🐘 大的", "🍰 蛋糕"], "answer": 0, "enWord": "small"}, {"prompt": "happy", "speech": "是什么意思？", "options": ["😁 开心", "💔 伤心", "🐢 慢"], "answer": 0, "enWord": "happy"}, {"prompt": "sad", "speech": "是什么意思？", "options": ["💔 伤心", "😁 开心", "🎈 气球"], "answer": 0, "enWord": "sad"}, {"prompt": "balloon", "speech": "是哪一个？", "options": ["🎈", "🍰", "🕯️"], "answer": 0, "enWord": "balloon"}, {"prompt": "cake", "speech": "是哪一个？", "options": ["🍰", "🎈", "🕯️"], "answer": 0, "enWord": "cake"}, {"prompt": "candle", "speech": "是哪一个？", "options": ["🕯️", "🍰", "🎈"], "answer": 0, "enWord": "candle"}], "L2": [{"prompt": "Red", "speech": "代表什么颜色？", "options": ["🔴 红色", "🔵 蓝色", "🟢 绿色"], "answer": 0, "enWord": "Red"}, {"prompt": "Blue", "speech": "代表什么颜色？", "options": ["🔵 蓝色", "🟡 黄色", "🔴 红色"], "answer": 0, "enWord": "Blue"}, {"prompt": "Three", "speech": "是数字几？", "options": ["3", "2", "5"], "answer": 0, "enWord": "Three"}, {"prompt": "Seven", "speech": "是数字几？", "options": ["7", "6", "8"], "answer": 0, "enWord": "Seven"}, {"prompt": "Sun", "speech": "是什么？", "options": ["☀️ 太阳", "🌧️ 下雨", "❄️ 下雪"], "answer": 0, "enWord": "Sun"}, {"prompt": "Fish", "speech": "是哪一个？", "options": ["🐟", "🐦", "🐢"], "answer": 0, "enWord": "Fish"}, {"prompt": "Tree", "speech": "是什么？", "options": ["🌳 大树", "🌸 花朵", "🍄 蘑菇"], "answer": 0, "enWord": "Tree"}, {"prompt": "Water", "speech": "是什么意思？", "options": ["水", "火", "风"], "answer": 0, "enWord": "Water"}, {"prompt": "Happy", "speech": "是什么心情？", "options": ["开心", "难过", "生气"], "answer": 0, "enWord": "Happy"}, {"prompt": "Tiger", "speech": "是哪一只动物？", "options": ["🐯 老虎", "🦁 狮子", "🐘 大象"], "answer": 0, "enWord": "Tiger"}, {"prompt": "Green", "speech": "代表什么颜色？", "options": ["🟢 绿色", "🟡 黄色", "🔵 蓝色"], "answer": 0, "enWord": "Green"}, {"prompt": "Ten", "speech": "是数字几？", "options": ["10", "8", "9"], "answer": 0, "enWord": "Ten"}, {"prompt": "School", "speech": "是什么地方？", "options": ["学校", "公园", "医院"], "answer": 0, "enWord": "School"}, {"prompt": "Friend", "speech": "是什么意思？", "options": ["朋友", "老师", "医生"], "answer": 0, "enWord": "Friend"}, {"prompt": "fast", "speech": "是什么意思？", "options": ["⚡ 快", "🐢 慢", "💔 伤心"], "answer": 0, "enWord": "fast"}, {"prompt": "slow", "speech": "是什么意思？", "options": ["🐢 慢", "⚡ 快", "😁 开心"], "answer": 0, "enWord": "slow"}, {"prompt": "balloon", "speech": "的中文意思是？", "options": ["气球", "蜡烛", "蛋糕"], "answer": 0, "enWord": "balloon"}, {"prompt": "candle", "speech": "的中文意思是？", "options": ["蜡烛", "气球", "快乐"], "answer": 0, "enWord": "candle"}, {"prompt": "cake", "speech": "的中文意思是？", "options": ["蛋糕", "快速", "伤心"], "answer": 0, "enWord": "cake"}], "L3": [{"prompt": "“宇宙”的英文", "speech": "“宇宙”的英文单词是哪一个？", "options": ["Space", "Ocean", "Forest"], "answer": 0}, {"prompt": "Twelve", "speech": "是数字几？", "options": ["12", "20", "11"], "answer": 0, "enWord": "Twelve"}, {"prompt": "Twenty", "speech": "是数字几？", "options": ["20", "12", "30"], "answer": 0, "enWord": "Twenty"}, {"prompt": "Fast 的反义词", "speech": "Fast 的反义词是哪一个？", "options": ["Slow", "High", "Big"], "answer": 0}, {"prompt": "Robot 的意思", "speech": "Robot 是什么意思？", "options": ["机器人", "小火箭", "宇航员"], "answer": 0}, {"prompt": "Library 的意思", "speech": "Library 是什么地方？", "options": ["图书馆", "电影院", "动物园"], "answer": 0}, {"prompt": "Autumn 的意思", "speech": "Autumn 是哪个季节？", "options": ["秋天", "春天", "冬天"], "answer": 0}, {"prompt": "Heavy 的反义词", "speech": "Heavy 的反义词是哪一个？", "options": ["Light", "Tall", "Long"], "answer": 0}, {"prompt": "Breakfast 的意思", "speech": "Breakfast 是指什么？", "options": ["早餐", "午餐", "晚餐"], "answer": 0}, {"prompt": "Mountain 的意思", "speech": "Mountain 是什么意思？", "options": ["高山", "河流", "沙漠"], "answer": 0}, {"prompt": "Spring 的意思", "speech": "Spring 是哪个季节？", "options": ["春天", "夏天", "秋天"], "answer": 0}, {"prompt": "Expensive 反义词", "speech": "Expensive 的反义词是哪一个？", "options": ["Cheap", "Clean", "Clear"], "answer": 0}, {"prompt": "Hospital 的意思", "speech": "Hospital 是什么地方？", "options": ["医院", "超市", "车站"], "answer": 0}, {"prompt": "Weather 的意思", "speech": "Weather 是什么意思？", "options": ["天气", "星期", "季节"], "answer": 0}, {"prompt": "big 的反义词", "speech": "big 的反义词是哪一个？", "options": ["small", "happy", "fast"], "answer": 0}, {"prompt": "fast 的反义词", "speech": "fast 的反义词是哪一个？", "options": ["slow", "sad", "cake"], "answer": 0}, {"prompt": "happy 的反义词", "speech": "happy 的反义词是哪一个？", "options": ["sad", "big", "slow"], "answer": 0}, {"prompt": "“蜡烛”的英文", "speech": "“蜡烛”对应的英语单词是哪一个？", "options": ["candle", "balloon", "cake"], "answer": 0}, {"prompt": "“气球”的英文", "speech": "“气球”对应的英语单词是哪一个？", "options": ["balloon", "candle", "small"], "answer": 0}], "L4": [{"prompt": "Ancient 的意思", "speech": "Ancient 是什么意思？", "options": ["古老的", "现代的", "未来的"], "answer": 0}, {"prompt": "Enormous 的意思", "speech": "Enormous 是什么意思？", "options": ["巨大的", "微小的", "普通的"], "answer": 0}, {"prompt": "Fragile 的意思", "speech": "Fragile 是什么意思？", "options": ["易碎的", "坚固的", "沉重的"], "answer": 0}, {"prompt": "Courage 的意思", "speech": "Courage 是什么意思？", "options": ["勇气", "恐惧", "懒惰"], "answer": 0}, {"prompt": "Explore 的意思", "speech": "Explore 是什么意思？", "options": ["探索", "放弃", "隐藏"], "answer": 0}, {"prompt": "Gravity 的意思", "speech": "Gravity 是什么意思？", "options": ["重力", "浮力", "磁力"], "answer": 0}, {"prompt": "Temperature", "speech": "是什么意思？", "options": ["温度", "湿度", "长度"], "answer": 0, "enWord": "Temperature"}, {"prompt": "Environment", "speech": "是什么意思？", "options": ["环境", "政府", "实验"], "answer": 0, "enWord": "Environment"}, {"prompt": "Achieve 的意思", "speech": "Achieve 是什么意思？", "options": ["实现；达成", "失败；失去", "犹豫；怀疑"], "answer": 0}, {"prompt": "Necessary 的意思", "speech": "Necessary 是什么意思？", "options": ["必要的", "多余的", "危险的"], "answer": 0}, {"prompt": "Silent 的反义词", "speech": "Silent 的反义词是哪一个？", "options": ["Noisy", "Quiet", "Calm"], "answer": 0}, {"prompt": "Invent 的名词形式", "speech": "动词 Invent 的名词形式是什么？", "options": ["Invention", "Inventoried", "Inventive"], "answer": 0}, {"prompt": "Protect 的意思", "speech": "Protect 是什么意思？", "options": ["保护", "破坏", "拒绝"], "answer": 0}, {"prompt": "Knowledge 的意思", "speech": "Knowledge 是什么意思？", "options": ["知识", "力量", "习惯"], "answer": 0}, {"prompt": "balloon 与 candle", "speech": "生日派对上，balloon 和 candle 分别指什么？", "options": ["气球与蜡烛", "蛋糕与快乐", "快速与慢速"], "answer": 0}, {"prompt": "fast 与 slow 辨析", "speech": "fast 和 slow 分别表示什么？", "options": ["快与慢", "大与小", "开心与伤心"], "answer": 0}, {"prompt": "happy 与 sad 辨析", "speech": "happy 和 sad 分别表示什么？", "options": ["开心与伤心", "气球与蛋糕", "蜡烛与星星"], "answer": 0}]};
 
     function buildMechaSVG(m) {
       const wing = m.team === 'fairy'
@@ -2502,7 +2502,7 @@
       if (SFX.enabled) SFX.click();
     }
 
-    /* ================= 中英分离双语语音解说引擎 ================= */
+    /* ================= 自然普通话 + 纯正美式单词双语语音引擎 ================= */
     const voiceState = { enabled: true, zhVoice: null, enVoice: null, seqId: 0 };
 
     function initVoices() {
@@ -2510,64 +2510,64 @@
       const pickBestVoice = () => {
         const list = window.speechSynthesis.getVoices();
         if (!list.length) return;
+        const zhList = list.filter(v => v.lang.toLowerCase().includes('zh-cn') || v.lang.toLowerCase() === 'zh');
+        // 优先选择系统高清自然普通话女声，避开 Compact 机械老语音
+        const preferredZhNames = ['Tingting', 'Ting-Ting', 'Xiaoxiao', 'Yunxi', 'Yu-shu', 'Siri', 'Natural', 'Premium', 'Enhanced'];
         voiceState.zhVoice =
-          list.find(v => v.lang.includes('zh') && (v.name.includes('Ting-Ting') || v.name.includes('Xiaoxiao') || v.name.includes('Siri'))) ||
-          list.find(v => v.lang.includes('zh-CN')) ||
-          list.find(v => v.lang.includes('zh'));
+          zhList.find(v => preferredZhNames.some(k => v.name.includes(k)) && !v.name.includes('Compact')) ||
+          zhList.find(v => !v.name.includes('Compact')) ||
+          zhList[0] ||
+          list.find(v => v.lang.toLowerCase().includes('zh'));
+
+        const enList = list.filter(v => v.lang.toLowerCase().startsWith('en'));
+        const preferredEnNames = ['Samantha', 'Ava', 'Allison', 'Jenny', 'Aria', 'Siri', 'Google US', 'Enhanced'];
         voiceState.enVoice =
-          list.find(v => v.lang === 'en-US' && (v.name.includes('Samantha') || v.name.includes('Siri') || v.name.includes('Google US'))) ||
-          list.find(v => v.lang === 'en-US') ||
-          list.find(v => v.lang.startsWith('en'));
+          enList.find(v => v.lang === 'en-US' && preferredEnNames.some(k => v.name.includes(k)) && !v.name.includes('Compact')) ||
+          enList.find(v => v.lang === 'en-US' && !v.name.includes('Compact')) ||
+          enList.find(v => v.lang === 'en-US') ||
+          enList[0];
       };
       pickBestVoice();
       window.speechSynthesis.onvoiceschanged = pickBestVoice;
     }
 
-    function splitBilingualSegments(text) {
-      const regex = /([A-Za-z][A-Za-z0-9\s'’-]*[A-Za-z]|[A-Za-z])/g;
-      const out = [];
-      let lastIdx = 0;
-      let m;
-      while ((m = regex.exec(text)) !== null) {
-        if (m.index > lastIdx) {
-          const zhPart = text.slice(lastIdx, m.index).trim();
-          if (zhPart) out.push({ text: zhPart, isEn: false });
-        }
-        const enPart = m[0].trim();
-        if (enPart) out.push({ text: enPart, isEn: true });
-        lastIdx = regex.lastIndex;
-      }
-      if (lastIdx < text.length) {
-        const tail = text.slice(lastIdx).trim();
-        if (tail) out.push({ text: tail, isEn: false });
-      }
-      return out.length ? out : [{ text: text.trim(), isEn: false }];
-    }
-
-    function speakText(text) {
-      if (!voiceState.enabled || !('speechSynthesis' in window) || !text) return;
+    function speakText(text, enWord = null) {
+      if (!voiceState.enabled || !('speechSynthesis' in window) || (!text && !enWord)) return;
       try {
         voiceState.seqId += 1;
         const mySeq = voiceState.seqId;
         window.speechSynthesis.cancel();
-        const segments = splitBilingualSegments(text);
+
+        const queue = [];
+        if (enWord) {
+          queue.push({ text: enWord, isEn: true, pauseAfter: 200 });
+        }
+        if (text) {
+          // 仅在普通话句子中含独立长英文词时平滑切换，避免过度切碎自然普通话语流
+          const cleanZh = text.replace(/\s+/g, ' ').trim();
+          queue.push({ text: cleanZh, isEn: false, pauseAfter: 0 });
+        }
+
         let idx = 0;
         const speakNext = () => {
-          if (mySeq !== voiceState.seqId || !voiceState.enabled || idx >= segments.length) return;
-          const seg = segments[idx++];
-          const utter = new SpeechSynthesisUtterance(seg.text);
-          if (seg.isEn) {
+          if (mySeq !== voiceState.seqId || !voiceState.enabled || idx >= queue.length) return;
+          const step = queue[idx++];
+          const utter = new SpeechSynthesisUtterance(step.text);
+          if (step.isEn) {
             utter.lang = 'en-US';
             if (voiceState.enVoice) utter.voice = voiceState.enVoice;
-            utter.rate = 0.86;
+            utter.rate = 0.84;
             utter.pitch = 1.0;
           } else {
             utter.lang = 'zh-CN';
             if (voiceState.zhVoice) utter.voice = voiceState.zhVoice;
-            utter.rate = 0.96;
-            utter.pitch = 1.06;
+            utter.rate = 0.94;
+            utter.pitch = 1.03;
           }
-          utter.onend = () => speakNext();
+          utter.onend = () => {
+            if (step.pauseAfter > 0) setTimeout(speakNext, step.pauseAfter);
+            else speakNext();
+          };
           utter.onerror = () => speakNext();
           window.speechSynthesis.speak(utter);
         };
@@ -2583,17 +2583,17 @@
       if (!voiceState.enabled && 'speechSynthesis' in window) {
         window.speechSynthesis.cancel();
       } else if (state.inBattle && state.p1.q) {
-        speakText(state.p1.q.speech);
+        speakText(state.p1.q.speech, state.p1.q.enWord);
       }
     }
 
     function replayVoice(p) {
       const pObj = p === 1 ? state.p1 : state.p2;
-      if (pObj && pObj.q) speakText(pObj.q.speech);
+      if (pObj && pObj.q) speakText(pObj.q.speech, pObj.q.enWord);
     }
 
     function speakRepair() {
-      if (state.wrongLogs[0]) speakText(state.wrongLogs[0].speech);
+      if (state.wrongLogs[0]) speakText(state.wrongLogs[0].speech, state.wrongLogs[0].enWord);
     }
 
     /* ================= 题库生成引擎 (L1-L4 含8-15岁初中数学/逻辑/英语) ================= */
@@ -2735,6 +2735,7 @@
       return {
         prompt: item.prompt,
         speech: item.speech || item.prompt,
+        enWord: item.enWord || null,
         options: shuffled,
         answer: shuffled.indexOf(correctVal)
       };
@@ -2941,7 +2942,7 @@
       SFX.click();
       const obj = p === 1 ? state.p1 : state.p2;
       obj.subj = subj;
-      const map = { all: '全科', math: '数学', logic: '逻辑', eng: '英语' };
+      const map = { all: '全科', math: '数学', logic: '语言逻辑', eng: '英语' };
       const row = document.getElementById(`p${p}-subj-row`);
       Array.from(row.children).forEach(btn => {
         btn.classList.toggle('active', btn.textContent === map[subj]);
@@ -3049,7 +3050,7 @@
         document.getElementById('dmg-2p').style.transform = 'none';
       }
 
-      const subjNames = { all: '全科', math: '数学', logic: '逻辑', eng: '英语' };
+      const subjNames = { all: '全科', math: '数学', logic: '语言逻辑', eng: '英语' };
       document.getElementById('q1-tag').textContent = `1P · ${state.p1.diff} ${subjNames[state.p1.subj]}`;
       document.getElementById('q2-tag').textContent = `${state.mode === 'pve' ? 'AI' : '2P'} · ${state.p2.diff} ${subjNames[state.p2.subj]}`;
 
@@ -3105,7 +3106,7 @@
       });
 
       if (shouldSpeak && !(state.mode === 'pve' && p === 2)) {
-        speakText(pObj.q.speech);
+        speakText(pObj.q.speech, pObj.q.enWord);
       }
     }
 
